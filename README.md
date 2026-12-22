@@ -2,7 +2,7 @@
 
 A portfolio that is a working AI agent. Visitors ask a question about you and watch the agent plan, call tools and answer from your own content, naming the items it used. Built with Next.js, the AI SDK and Claude.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshubooff%2Fagent-portfolio&project-name=agent-portfolio&repository-name=agent-portfolio&demo-title=Agent%20Portfolio&demo-description=A%20portfolio%20that%20is%20a%20working%20AI%20agent%2C%20built%20with%20Next.js%2C%20the%20AI%20SDK%20and%20Claude.&demo-url=https%3A%2F%2Fagent-portfolio-delta.vercel.app&demo-image=https%3A%2F%2Fagent-portfolio-delta.vercel.app%2Fopengraph-image)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshubooff%2Fagent-portfolio&project-name=agent-portfolio&repository-name=agent-portfolio&demo-title=Agent%20Portfolio&demo-description=A%20portfolio%20that%20is%20a%20working%20AI%20agent%2C%20built%20with%20Next.js%2C%20the%20AI%20SDK%20and%20Claude.&demo-url=https%3A%2F%2Fagent-portfolio-delta.vercel.app&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2Fshubooff%2Fagent-portfolio%2Fmain%2Fdocs%2Fpreview.png)
 
 **[Open the live demo](https://agent-portfolio-delta.vercel.app)**
 
