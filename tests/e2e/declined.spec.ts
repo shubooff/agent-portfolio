@@ -4,6 +4,7 @@ import type { Route } from "@playwright/test";
 import { expect, type Page, test } from "./helpers/boot-seen";
 import config from "../sample-site/agent.config";
 import { type AgentEvent, TraceSchema } from "@/lib/schema";
+import { stubBotIdChallenge } from "./helpers/bot-challenge";
 
 // A run the model's provider declines (the AI SDK's `content-filter`) reads as a refusal, not as an
 // answer. The same events, played as a replay and as a live run whose stream the test serves, must
@@ -59,18 +60,6 @@ async function sampleStatus(page: Page): Promise<void> {
 
 async function samples(page: Page): Promise<Sample[]> {
   return page.evaluate(() => (window as Sampled).__statusSamples ?? []);
-}
-
-const STUB_CHALLENGE = { b: 1, v: "e2e", e: "", d: 0 };
-
-async function stubBotIdChallenge(page: Page): Promise<void> {
-  await page.route(/\/a-4-a\/c\.js(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "text/javascript",
-      body: `window.V_C.push(${JSON.stringify(STUB_CHALLENGE)});`,
-    }),
-  );
 }
 
 // The events the server would stream for the typed question: a live run-start with no query, then

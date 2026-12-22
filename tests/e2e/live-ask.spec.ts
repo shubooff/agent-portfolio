@@ -4,6 +4,7 @@ import type { Route } from "@playwright/test";
 import { expect, type Page, test } from "./helpers/boot-seen";
 import config from "../sample-site/agent.config";
 import { type AgentEvent, TraceSchema } from "@/lib/schema";
+import { STUB_CHALLENGE, stubBotIdChallenge } from "./helpers/bot-challenge";
 
 // The ask box with live mode on, with `/api/agent` answered by the test as the route would. Most
 // tests open `/?live=on`, a test build's switch, so they do not depend on the config; the last
@@ -62,18 +63,6 @@ async function hydrated(page: Page): Promise<void> {
     const input = document.querySelector('[data-region="ask"] input');
     return input !== null && Object.keys(input).some((key) => key.startsWith("__reactProps"));
   });
-}
-
-const STUB_CHALLENGE = { b: 1, v: "e2e", e: "", d: 0 };
-
-async function stubBotIdChallenge(page: Page): Promise<void> {
-  await page.route(/\/a-4-a\/c\.js(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "text/javascript",
-      body: `window.V_C.push(${JSON.stringify(STUB_CHALLENGE)});`,
-    }),
-  );
 }
 
 async function openLive(page: Page): Promise<void> {

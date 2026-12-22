@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { stubBotIdChallenge } from "./helpers/bot-challenge";
 
 const drawer = '[data-region="drawer"]';
 
@@ -59,6 +60,7 @@ test.describe("on a desktop", () => {
     const held = new Promise<void>((resolve) => {
       release = resolve;
     });
+    await stubBotIdChallenge(page);
     await page.route("**/api/agent", async (route) => {
       await held;
       await route.fulfill({

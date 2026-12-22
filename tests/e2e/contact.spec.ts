@@ -4,6 +4,7 @@ import { expect, type Page, test } from "./helpers/boot-seen";
 import config from "../sample-site/agent.config";
 import { tokens } from "../../src/lib/motion/tokens";
 import { type AgentEvent, type DraftIntent, TraceSchema } from "@/lib/schema";
+import { STUB_CHALLENGE, stubBotIdChallenge } from "./helpers/bot-challenge";
 
 // The contact run's draft card, by keyboard, to every outcome. Every request to `/api/contact` and
 // `/api/agent` is recorded, so a test can say that nothing was sent.
@@ -27,22 +28,6 @@ type Sent = {
   // The BotID challenge the wrapped fetch attached, or null when it attached none.
   readonly human: string | null;
 };
-
-const STUB_CHALLENGE = { b: 1, v: "e2e", e: "", d: 0 };
-
-// BotID's client wraps `fetch` in a production build and first loads a challenge script that only
-// Vercel's edge serves; without it the wrapped fetch rejects. This serves a stand-in in the
-// protocol of botid 1.5.14 (`window.V_C.push`). The challenge arriving as the `x-is-human` header
-// proves that the build registered the route.
-async function stubBotIdChallenge(page: Page): Promise<void> {
-  await page.route(/\/a-4-a\/c\.js(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "text/javascript",
-      body: `window.V_C.push(${JSON.stringify(STUB_CHALLENGE)});`,
-    }),
-  );
-}
 
 // Opens the page with BotID's challenge stubbed, records every request to the two API routes, and
 // plays the contact run from its chip by keyboard. Resolves once the run has finished awaiting

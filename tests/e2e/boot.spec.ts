@@ -318,7 +318,9 @@ for (const type of ["wheel", "touchmove"]) {
       });
       observer.observe(document, { childList: true, subtree: true });
     }, type);
-    await openPlaying(page);
+    // Not `openPlaying`: the scroll can end the boot before the test sees it play.
+    await withoutFailsafe(page);
+    await page.goto("/");
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __scroll?: object }).__scroll))
       .toMatchObject({ after: "assemble" });
