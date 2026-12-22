@@ -5,6 +5,7 @@ import {
   commandChips,
   focusesAsk,
   isCommandText,
+  knownQuestion,
   liveModeOn,
   liveNotice,
   matchCommand,
@@ -39,6 +40,29 @@ describe("commands as typed", () => {
     expect(typedName("  /stack")).toBe("stack");
     expect(typedName("/")).toBe("");
   });
+});
+
+describe("knownQuestion", () => {
+  const questions = [
+    { id: "story", text: "What is Robin's story?" },
+    { id: "work", text: "What kind of work has Robin done?" },
+  ];
+
+  it.each([
+    "What is Robin's story?",
+    "what is robin’s story",
+    "  What is  Robin's story ?? ",
+    "WHAT IS ROBIN'S STORY.",
+  ])("finds the recorded run of a suggested question typed by hand: %s", (typed) => {
+    expect(knownQuestion(typed, questions)).toBe("story");
+  });
+
+  it.each(["What is Robin's story in short?", "story", "?", ""])(
+    "leaves any other question to the live agent: %s",
+    (typed) => {
+      expect(knownQuestion(typed, questions)).toBeNull();
+    },
+  );
 });
 
 describe("matchCommand", () => {
@@ -232,6 +256,8 @@ describe("liveNotice", () => {
       live.rateLimited.replace("{minutes}", "1"),
     );
     expect(refused({ error: "rate-limited" }, 429, null)?.text).toBe(live.rateLimitedLater);
+    // The daily limit: hours are not worth naming in minutes.
+    expect(refused({ error: "rate-limited" }, 429, 3601)?.text).toBe(live.rateLimitedLater);
   });
 
   it("a bad request is the config's words with the status and the field the server named", () => {

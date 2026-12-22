@@ -485,6 +485,24 @@ describe("POST /api/contact · how often it sends", () => {
     expect(other.status).toBe(200);
   });
 
+  it("stops one visitor after five messages a day, without using up anyone else's", async () => {
+    const clearWindow = (): void => {
+      for (const key of state.counts.keys()) if (key.includes(":ip:")) state.counts.delete(key);
+    };
+    for (let i = 0; i < 5; i++) {
+      clearWindow();
+      expect((await post(REQUEST)).status).toBe(200);
+    }
+    clearWindow();
+    const refused = await post(REQUEST);
+    expect(refused.status).toBe(429);
+    expect(Number(refused.headers.get("retry-after"))).toBeGreaterThan(0);
+    const total = [...state.counts].find(([key]) => key.includes(":contact:day:"));
+    expect(total?.[1]).toBe(5);
+    const other = await post(REQUEST, { headers: { "X-Vercel-Forwarded-For": "203.0.113.8" } });
+    expect(other.status).toBe(200);
+  });
+
   it("stops at fifty messages a day across all visitors", async () => {
     const day = `agent-portfolio:contact:day:${new Date().toISOString().slice(0, 10)}`;
     state.counts.set(day, 49);

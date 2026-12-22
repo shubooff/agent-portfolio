@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { playableQueries } from "@/lib/content/playable";
 import { registry } from "@/lib/content/registry";
 
 // The Answer tab before any run.
 export function WelcomePane(): ReactNode {
-  const { config, featured } = registry;
-  const { welcome } = config.ui;
+  const { welcome } = registry.config.ui;
+  const playable = playableQueries();
+  const start = welcome.start.flatMap((id) => playable.filter((query) => query.id === id));
   return (
     <>
       <div className="ans-k type-mono-badge">{welcome.kicker}</div>
@@ -21,14 +23,16 @@ export function WelcomePane(): ReactNode {
           </div>
         ))}
       </div>
-      <div className="follow">
-        <span className="type-mono-badge">{welcome.startLabel}</span>
-        {welcome.start.map((id) => (
-          <button className="chip type-chip" type="button" key={id} data-chip-id={id}>
-            {featured.find((query) => query.id === id)?.chip}
-          </button>
-        ))}
-      </div>
+      {start.length === 0 ? null : (
+        <div className="follow">
+          <span className="type-mono-badge">{welcome.startLabel}</span>
+          {start.map((query) => (
+            <button className="chip type-chip" type="button" key={query.id} data-chip-id={query.id}>
+              {query.chip}
+            </button>
+          ))}
+        </div>
+      )}
     </>
   );
 }

@@ -9,6 +9,7 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import type { Command } from "@/lib/schema";
 import { usePlayLive, usePlayQuery } from "@/components/replay/RunPlayer";
@@ -19,6 +20,8 @@ import {
   commandChips,
   focusesAsk,
   isCommandText,
+  knownQuestion,
+  type KnownQuestion,
   liveModeOn,
   readSubmission,
   runInProgress,
@@ -33,11 +36,33 @@ import { useAnnounce, useRequestBoot, useRequestDrawer, useSetUi, useUi } from "
 
 type SuggestionChip = { readonly id: string; readonly label: string };
 
+// The breakpoint of the phone layout, as in the stylesheets.
+const WIDE = "(min-width: 768px)";
+
+function onWidth(listener: () => void): () => void {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener("change", listener);
+  return () => {
+    query.removeEventListener("change", listener);
+  };
+}
+
+// The server renders the short placeholder, which is also right without JavaScript: the commands
+// the long one names need it.
+function useWide(): boolean {
+  return useSyncExternalStore(
+    onWidth,
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
+}
+
 const TEXT_FIELD = "input, textarea, select, [contenteditable='true']";
 
 export function AskBox(props: {
   readonly maxLength: number;
   readonly placeholder: string;
+  readonly placeholderWide: string;
   readonly label: string;
   readonly submit: string;
   // Announced and shown while a posted question waits for the server.
@@ -48,10 +73,13 @@ export function AskBox(props: {
   readonly livePrompts: boolean;
   readonly testSwitch: boolean;
   readonly chips: readonly SuggestionChip[];
+  // Every question that has a run to play, typed or clicked.
+  readonly questions: readonly KnownQuestion[];
   readonly commands: readonly Command[];
   // The noscript note, drawn between the form and the chips.
   readonly note: ReactNode;
 }): ReactNode {
+  const wide = useWide();
   const askText = useUi((state) => state.askText);
   const setUi = useSetUi();
   const requestBoot = useRequestBoot();
@@ -148,13 +176,20 @@ export function AskBox(props: {
     switch (submission.kind) {
       case "empty":
         return;
-      case "question":
+      case "question": {
+        const known = knownQuestion(submission.prompt, props.questions);
+        if (known !== null) {
+          clear();
+          playQuery(known);
+          return;
+        }
         if (liveModeOn(props.livePrompts, props.testSwitch, window.location.search)) {
           ask(submission.prompt);
           return;
         }
         show({ text: props.words.liveOff, lasts: "box" });
         return;
+      }
       case "command":
         if (submission.match.kind === "run") run(submission.match.command);
         else setUi({ askUnknown: true });
@@ -201,7 +236,7 @@ export function AskBox(props: {
           className="type-input"
           name="question"
           maxLength={props.maxLength}
-          placeholder={props.placeholder}
+          placeholder={wide ? props.placeholderWide : props.placeholder}
           aria-label={props.label}
           aria-describedby={notice === null ? undefined : hintId}
           autoComplete="off"

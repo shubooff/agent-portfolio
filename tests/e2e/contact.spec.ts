@@ -224,6 +224,8 @@ test.describe("the contact draft", () => {
     await expect(page.locator(card)).toHaveAttribute("data-approval", "failed");
     await expect(page.locator(board)).toHaveAttribute("data-run", "finished");
     await expect(page.locator(`${card} .dnote`)).toHaveText(`${words.notSent} ${message}`);
+    // The way through when the form is not.
+    await expect(page.locator(`${card} a[href^="mailto:"]`)).toBeVisible();
     await expect(page.locator(label)).toHaveText("not sent");
     await expect(page.locator(label)).toHaveAttribute("data-s", "error");
     await expect(page.locator('[data-tool="draft_contact"]')).toHaveAttribute("data-s", "error");

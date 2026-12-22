@@ -41,6 +41,11 @@ export type RunMoment = {
   readonly source: "web" | "mcp" | null;
 };
 
+// The tab a run ends on.
+export function tabOfRun(run: Pick<RunMoment, "source">): DrawerTab {
+  return run.source === "mcp" ? "mcp" : "answer";
+}
+
 export type DrawerMove = { readonly drawerOpen: boolean; readonly tab?: DrawerTab };
 
 export function drawerOnRun(next: RunMoment, previous: RunMoment): DrawerMove | null {
@@ -50,7 +55,7 @@ export function drawerOnRun(next: RunMoment, previous: RunMoment): DrawerMove | 
   const ended =
     next.status === "finished" || next.status === "awaiting-approval" || next.status === "error";
   if (ended && previous.status === "running") {
-    return { drawerOpen: true, tab: next.source === "mcp" ? "mcp" : "answer" };
+    return { drawerOpen: true, tab: tabOfRun(next) };
   }
   return null;
 }

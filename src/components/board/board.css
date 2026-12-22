@@ -410,6 +410,21 @@
     margin-left: auto;
     color: var(--color-text-muted);
   }
+  /* Shows only during a run. The negative margins keep its 32px target from growing the row. */
+  .skip {
+    height: 32px;
+    margin-block: -6px;
+    padding: 0 12px;
+    border: var(--border-hairline) solid var(--color-border-active);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .skip:hover {
+    border-color: var(--color-text-muted);
+  }
   .core {
     width: 14px;
     height: 14px;
@@ -590,7 +605,9 @@
     flex-direction: column;
     gap: 3px;
     padding: 10px 12px;
+    color: inherit;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     overflow: hidden;
   }

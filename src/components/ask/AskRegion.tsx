@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { playableCommands, playableQueries } from "@/lib/content/playable";
 import { registry } from "@/lib/content/registry";
 import { AskBox } from "./AskBox";
 
@@ -7,17 +8,21 @@ import { AskBox } from "./AskBox";
 // <dialog> ends the submission without a request, so Enter neither leaves the page nor drops the
 // text.
 export function AskRegion(props: { readonly stateRoute: boolean }): ReactNode {
-  const { config, featured } = registry;
+  const { config } = registry;
   const { ask } = config.ui;
-  const chips = ask.chips.map((id) => ({
-    id,
-    label: featured.find((query) => query.id === id)?.chip ?? id,
-  }));
+  const playable = playableQueries();
+  const chips = ask.chips.flatMap((id) =>
+    playable.filter((query) => query.id === id).map((query) => ({ id, label: query.chip })),
+  );
+  const questions = playable
+    .filter((query) => query.source === "web")
+    .flatMap(({ id, chip, prompt }) => [...new Set([chip, prompt])].map((text) => ({ id, text })));
   return (
     <section className="ask" data-region="ask" aria-label={ask.region}>
       <AskBox
         maxLength={config.model.maxPromptChars}
         placeholder={ask.placeholder}
+        placeholderWide={ask.placeholderWide}
         label={ask.label}
         submit={ask.submit}
         asking={ask.asking}
@@ -25,7 +30,8 @@ export function AskRegion(props: { readonly stateRoute: boolean }): ReactNode {
         livePrompts={config.features.livePrompts}
         testSwitch={props.stateRoute}
         chips={chips}
-        commands={config.commands}
+        questions={questions}
+        commands={playableCommands()}
         note={
           <noscript>
             <p className="ask__nojs type-caption">

@@ -10,7 +10,7 @@ import {
 } from "react";
 import { createPlayer, ownRunId, type Player } from "@/lib/replay/player";
 import { runErrorEvent } from "@/lib/replay/run-error";
-import { costTable, createPacer, viewportPacing } from "@/lib/replay/pacer";
+import { costTable, createPacer, type Pacer, viewportPacing } from "@/lib/replay/pacer";
 import type { LivePlay } from "@/lib/agent/live-source";
 import { useStage } from "@/lib/replay/stage-store";
 import type { LoadResult } from "@/lib/replay/load";
@@ -50,6 +50,9 @@ type RunPlayerValue = {
   readonly playLive: PlayLive;
   // Stops the live question in flight, whether it is still a request or already a run.
   readonly stopLive: () => void;
+  // Shows the rest of the run at once: no more waits, motion or typing. A live run still waits for
+  // events the server has not sent.
+  readonly skip: () => void;
 };
 
 const RunPlayerContext = createContext<RunPlayerValue | null>(null);
@@ -190,12 +193,15 @@ export function RunPlayer(props: {
     options?.onAccept?.();
     const pacing = viewportPacing();
     stage.begin(!pacing.reducedMotion, pacing);
+    const pacer = createPacer({ costs: costTable(pacing) });
+    const skipped = live.pace(pacer);
     const played = await source.playLive(started.body, {
       apply,
-      pacer: createPacer({ costs: costTable(pacing) }),
+      pacer,
       onClock: stage.run,
       animate: !pacing.reducedMotion,
       signal: controller.signal,
+      skipped,
     });
     live.finish(controller);
     // Another start or the unmount stopped it. That is a cancel, so nothing is said about it under
@@ -204,9 +210,15 @@ export function RunPlayer(props: {
     return { kind: "played", outcome: played.outcome, dropped: played.dropped };
   };
 
+  const skip = (): void => {
+    stage.skip();
+    player.skip();
+    live.skip();
+  };
+
   return createElement(
     RunPlayerContext.Provider,
-    { value: { play, playQuery, playContact, playLive, stopLive } },
+    { value: { play, playQuery, playContact, playLive, stopLive, skip } },
     props.children,
   );
 }
@@ -218,11 +230,15 @@ function createLiveSlot(): {
   busy: () => boolean;
   request: () => AbortController;
   accept: (controller: AbortController) => void;
+  pace: (pacer: Pacer) => AbortSignal;
+  skip: () => void;
   stop: () => void;
   finish: (controller: AbortController) => void;
 } {
   let waiting: AbortController | null = null;
   let current: AbortController | null = null;
+  let pacer: Pacer | null = null;
+  let skipped = new AbortController();
   return {
     busy: () => waiting !== null || current !== null,
     request: () => {
@@ -235,6 +251,15 @@ function createLiveSlot(): {
       if (current !== controller) current?.abort();
       current = controller;
     },
+    pace: (next) => {
+      pacer = next;
+      skipped = new AbortController();
+      return skipped.signal;
+    },
+    skip: () => {
+      pacer?.skip();
+      skipped.abort();
+    },
     stop: () => {
       waiting?.abort();
       waiting = null;
@@ -243,7 +268,9 @@ function createLiveSlot(): {
     },
     finish: (controller) => {
       if (waiting === controller) waiting = null;
-      if (current === controller) current = null;
+      if (current !== controller) return;
+      current = null;
+      pacer = null;
     },
   };
 }
@@ -281,4 +308,9 @@ export function usePlayLive(): PlayLive {
 
 export function useStopLive(): () => void {
   return useRunPlayer().stopLive;
+}
+
+// Shows the rest of the current run at once.
+export function useSkipRun(): () => void {
+  return useRunPlayer().skip;
 }

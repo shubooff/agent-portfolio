@@ -235,6 +235,8 @@ export type Pacer = {
   readonly next: (event: AgentEvent) => number;
   // The display time of the event last passed to `next`.
   readonly shown: () => number;
+  // Stops waiting: every later event of this run is due at once. Display times stay the same.
+  readonly skip: () => void;
   readonly reset: () => void;
 };
 
@@ -252,6 +254,7 @@ export function createPacer(options: PacerOptions = {}): Pacer {
   const schedule = createSchedule({ costs, gapCapMs });
   let previous: { atMs: number; ms: number } | null = null;
   let shown = 0;
+  let skipped = false;
 
   return {
     next: (event: AgentEvent): number => {
@@ -259,7 +262,7 @@ export function createPacer(options: PacerOptions = {}): Pacer {
       const last = previous;
       previous = { atMs: event.atMs, ms };
       shown = ms;
-      if (last === null) return 0;
+      if (last === null || skipped) return 0;
       const wait = waitMs / speed;
       options.onSchedule?.({
         fromMs: last.ms,
@@ -271,9 +274,13 @@ export function createPacer(options: PacerOptions = {}): Pacer {
       return wait;
     },
     shown: () => shown,
+    skip: () => {
+      skipped = true;
+    },
     reset: (): void => {
       previous = null;
       shown = 0;
+      skipped = false;
       schedule.reset();
     },
   };
@@ -290,6 +297,7 @@ export function createInstantPacer(): Pacer {
       return 0;
     },
     shown: () => shown,
+    skip: () => {},
     reset: () => {
       shown = 0;
       schedule.reset();

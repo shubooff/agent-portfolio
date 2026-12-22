@@ -551,7 +551,7 @@ describe("drawer status", () => {
     expect(drawerStatus(initialState())).toBeNull();
     expect(drawerStatus(at(ALL_RUNS.fit, "gate-result"))).toBe("working");
     expect(drawerStatus(at(ALL_RUNS.fit, "step-start", 1))).toBe("working · step 2");
-    expect(drawerStatus(end(ALL_RUNS.fit))).toBe("verified · 5 sources · 4 calls");
+    expect(drawerStatus(end(ALL_RUNS.fit))).toBe("checked · 5 sources · 4 calls");
     expect(drawerStatus(end(ALL_RUNS.failed))).toBe(
       "failed · grounding: cited role-solutions-architect, project-storefronts; not returned: project-storefronts",
     );
@@ -935,7 +935,7 @@ describe("the answer channel's selectors", () => {
       expect(parts?.map((part) => part.text).join("") ?? null).toBe(drawerStatus(state));
     }
     const verified = drawerStatusParts(reduceAll(initialState(), ALL_RUNS.fit));
-    expect(verified?.[0]).toEqual({ text: "verified", tone: "ok" });
+    expect(verified?.[0]).toEqual({ text: "checked", tone: "ok" });
     const failed = drawerStatusParts(reduceAll(initialState(), ALL_RUNS.failed));
     expect(failed?.find((part) => part.tone === "bad")?.text).toBe("grounding");
     expect(drawerStatusParts(initialState())).toBeNull();

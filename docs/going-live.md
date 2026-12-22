@@ -21,11 +21,13 @@ Each run reserves 4,800 tokens while it plays and returns what it did not use. A
 
 ### What protects the endpoint
 
-- [Vercel BotID](https://vercel.com/docs/botid) checks each request.
-- Each visitor can ask 10 questions in 10 minutes. The counter's key is a hash of the IP address and is deleted after 10 minutes.
+- [Vercel BotID](https://vercel.com/docs/botid) turns away simple bots. Its basic mode does not stop an automated real browser, so do not rely on it alone.
+- Each visitor can ask 10 questions in 10 minutes and 15 a day. The counters' keys hold a hash of the IP address, and they are deleted after 10 minutes and at midnight UTC.
 - The gate rejects long questions, known injection phrases, unrelated topics and personal data before the model is called.
 - A run stops after 4 steps and 12 tool calls.
 - The model can only read your content. It has no web access and cannot send anything.
+
+These limits count IP addresses, so someone with many addresses can still use up the day's budget. People who share an address, such as an office, also share its 15 questions. For another layer, add a [rate limit rule](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) for `/api/agent` and `/api/contact` in the Vercel Firewall. It stops a flood before your code runs.
 
 No filter stops every prompt injection. Do not put anything in `content/` that you would not publish.
 
@@ -36,7 +38,7 @@ No filter stops every prompt injection. Do not put anything in `content/` that y
 3. Set `REDIS_URL`, as above. Without it a deployment refuses to send.
 4. Set `CONTACT_SEND=on`.
 
-Visitors can never choose the recipient. Each one can send 3 messages in 10 minutes, and the site sends at most 50 a day. The numbers are in [`contact-limit.ts`](../src/lib/agent/contact-limit.ts).
+Visitors can never choose the recipient. Each one can send 3 messages in 10 minutes and 5 a day, and the site sends at most 50 a day. The numbers are in [`contact-limit.ts`](../src/lib/agent/contact-limit.ts).
 
 ## Your domain
 

@@ -1,18 +1,18 @@
 # Agent Portfolio
 
-A portfolio that is a working AI agent. Visitors ask a question about you and watch the agent plan, call tools and answer from your own content, with a source for every claim. Built with Next.js, the AI SDK and Claude.
+A portfolio that is a working AI agent. Visitors ask a question about you and watch the agent plan, call tools and answer from your own content, naming the items it used. Built with Next.js, the AI SDK and Claude.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshubooff%2Fagent-portfolio&project-name=agent-portfolio&repository-name=agent-portfolio)
 
-![A recorded run: the question passes the gate, the agent calls two tools, and the answer opens with its sources](docs/demo.gif)
+![A recorded run, sped up: the question passes the gate, the agent calls two tools, and the answer opens with its sources](docs/demo.gif)
 
-It works without any API key: the suggested questions play recorded runs. Add a key when you want visitors to ask their own.
+The demo runs without an API key, because its answers are recorded. You need a [Claude API key](https://platform.claude.com) to record answers about yourself, which costs a few cents, and to let visitors ask their own questions.
 
 ## Features
 
 - **An agent you can watch.** Every step on screen comes from a real event: the input gate, the loop, each tool call on a timeline, the tokens used.
-- **Answers with sources.** The agent reads only your content files, and each answer is checked against what the tools returned.
-- **Recorded and live runs.** Both use the same event stream. A recorded run always says `REPLAY`.
+- **Answers with sources.** The agent reads only your content files and names the items it used. A check confirms that those items exist and came from its tools. It does not prove every sentence, so read your recorded answers.
+- **Recorded and live runs.** Both use the same event stream. A recorded run always says `REPLAY`, and visitors can skip to the answer.
 - **An MCP server.** Other agents can use the same tools at `/api/mcp`.
 - **Readable by machines.** `/llms.txt`, Markdown for `Accept: text/markdown`, and a plain `/resume` page.
 - **Contact with approval.** The agent drafts a message; only the visitor can send it.
@@ -37,7 +37,7 @@ Open <http://localhost:3000>. The person you see, Robin Vale, is fictional.
 1. Edit `person` at the top of [`agent.config.ts`](agent.config.ts): your name, pronouns and role.
 2. Replace the files in [`content/`](content) with your projects, skills, roles and story.
 3. Record your own demo answers with `pnpm trace:record --all`. This needs a Claude API key; [no key?](docs/customize.md#without-an-api-key)
-4. Run `pnpm check:content`. It names anything that does not fit.
+4. Run `pnpm format`, then `pnpm check:content`. The second names anything that does not fit.
 
 The full walkthrough is in [docs/customize.md](docs/customize.md).
 
@@ -84,6 +84,7 @@ The server turns a run into a list of typed events. A pure reducer folds those e
 | --- | --- |
 | `pnpm dev` | Start the development server |
 | `pnpm build` | Build for production |
+| `pnpm format` | Format every file. Run it after editing, or `pnpm check` fails |
 | `pnpm check` | Lint, check formatting, check types and run the unit tests |
 | `pnpm test:e2e` | Run the browser tests. The first time, run `pnpm exec playwright install chromium` |
 | `pnpm check:content` | Validate your content and recorded runs |

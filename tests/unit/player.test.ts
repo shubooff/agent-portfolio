@@ -82,6 +82,35 @@ describe("the player", () => {
     expect(events.map((event) => event.type)).toEqual(["run-start"]);
   });
 
+  it("skip() plays the rest at once, whole and in order, and the next run waits again", async () => {
+    const { events, apply } = recorder();
+    const trace = fixture("fit-run");
+    const player = createPlayer({ apply });
+    const done = player.play(trace);
+    await vi.advanceTimersByTimeAsync(700);
+    expect(events.length).toBeLessThan(trace.events.length);
+    player.skip();
+    await vi.advanceTimersByTimeAsync(0);
+    await expect(done).resolves.toBe("finished");
+    expect(unstamped(events)).toEqual(trace.events);
+
+    events.length = 0;
+    void player.play(trace);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(events).toHaveLength(1);
+    player.cancel();
+  });
+
+  it("skip() with nothing playing does nothing", async () => {
+    const { events, apply } = recorder();
+    const player = createPlayer({ apply, pacer: noCosts() });
+    player.skip();
+    void player.play(slowTrace());
+    await vi.advanceTimersByTimeAsync(10);
+    expect(events).toHaveLength(1);
+    player.cancel();
+  });
+
   it("a second play cancels the first and starts again at index 0", async () => {
     const { events, apply } = recorder();
     const player = createPlayer({ apply, pacer: noCosts() });

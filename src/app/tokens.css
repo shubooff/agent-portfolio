@@ -215,7 +215,7 @@
   --duration-trail-fade: 600ms;
   --duration-heartbeat: 1700ms;
   --duration-heartbeat-interval: 3400ms;
-  --duration-type-char: 14ms;
+  --duration-type-char: 4ms;
 
   /* Delays, one per duration, so no delay is typed twice. */
   --delay-none: 0ms;

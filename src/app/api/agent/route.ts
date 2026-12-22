@@ -187,11 +187,12 @@ async function live(request: Request): Promise<Response> {
       logInfo("api/agent", "live run refused: the daily budget is spent");
       return refuse(RESTING, 200);
     }
-    logInfo("api/agent", "live run refused: the per-IP limit");
+    logInfo("api/agent", `live run refused: the ${limit.reason} limit`);
+    const when = limit.reason === "per-ip" ? "in a few minutes" : "tomorrow (UTC)";
     return refuse(
       {
         error: "rate-limited",
-        message: "Too many live questions from here. Try again in a few minutes.",
+        message: `Too many live questions from here. Try again ${when}.`,
       },
       429,
       { "Retry-After": String(limit.retryAfterSec) },

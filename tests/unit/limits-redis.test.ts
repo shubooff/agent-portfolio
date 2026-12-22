@@ -66,6 +66,7 @@ describe.skipIf(URL === undefined || URL === "")("limits against a real store", 
       store,
       dailyTokenBudget: 10 * WORST,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
       now: () => AT,
       newEpoch: () => `epoch-${String((epochs += 1))}`,
     });

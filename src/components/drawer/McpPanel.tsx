@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { siteOrigin } from "@/env";
 import { mcpRows, mcpSnippet } from "@/lib/content/mcp-snippet";
+import { playableQueries } from "@/lib/content/playable";
 import { registry } from "@/lib/content/registry";
 import { CopyButton } from "./CopyButton";
 import { McpReplay } from "./McpReplay";
@@ -8,11 +9,11 @@ import { McpReplay } from "./McpReplay";
 // The MCP tab. The install command is printed only when the build knows the site's origin. The rows
 // come from the list the server really serves, so they cannot claim a tool it does not.
 export function McpPanel(): ReactNode {
-  const { config, mcpTools, featured } = registry;
+  const { config, mcpTools } = registry;
   const { mcp } = config.ui;
   const origin = siteOrigin();
   const snippet = origin === null ? null : mcpSnippet(config.mcp.name, origin);
-  const replay = featured.find((query) => query.source === "mcp");
+  const replay = playableQueries().find((query) => query.source === "mcp");
   return (
     <>
       <div className="ans-k type-mono-badge">{mcp.kicker}</div>

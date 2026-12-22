@@ -69,7 +69,7 @@ describe("the live region's announcements", () => {
       "Answer",
       drawerStatus(finish),
     ]);
-    expect(drawerStatus(finish)).toBe("verified · 5 sources · 4 calls");
+    expect(drawerStatus(finish)).toBe("checked · 5 sources · 4 calls");
   });
 
   it("are the same whether or not the answer channel's events are in the list", () => {

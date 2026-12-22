@@ -174,6 +174,7 @@ export const config: AgentConfig = {
       region: "Ask",
       label: "Ask",
       placeholder: "Ask",
+      placeholderWide: "Ask, or type /",
       submit: "Ask",
       asking: "Asking…",
       chips: ["work"],
@@ -195,6 +196,7 @@ export const config: AgentConfig = {
       label: "The agent",
       name: "Agent",
       idle: "Waiting.",
+      skip: "Skip",
       loop: [
         { step: "plan", name: "Plan", caption: "plan" },
         { step: "call", name: "Call", caption: "call" },
@@ -263,6 +265,7 @@ export const config: AgentConfig = {
       notSent: "Not sent",
       denied: "Denied.",
       mock: "Not connected.",
+      direct: "Or write to",
       noReason: "No reason",
     },
     mcp: {

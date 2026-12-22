@@ -17,7 +17,7 @@ const person = {
 
 The page, the agent's instructions and the topic filter all read these values. Then update `identity` below it (summary, location, `uri`), `links`, `repository` and `mcp.name`.
 
-The first thing visitors read is `ui.drawer.welcome.cards` in the same file: three short cards about your experience and what you are open to. Rewrite them too.
+The first thing visitors read is `ui.welcome.cards` in the same file: three short cards about your experience and what you are open to. Rewrite them too.
 
 Set `repository.visibility` to `"private"` to hide the version and every link to the source.
 
@@ -29,6 +29,7 @@ Each file in [`content/`](../content) exports one object: `about.ts`, and one fi
 - `proof` lists the project ids that back up a role or a skill.
 - Mark unfinished text with `sample: true`. The page labels it, and `pnpm check:content` fails until none is left.
 - Leave `client` as `null` unless you may name the client.
+- `contact.email` in `about.ts` is public. The contact form shows it, so visitors can reach you even before you set up email sending. Set it to `null` to hide it.
 
 Write facts, reasons and results. The agent can only be as interesting as the text it reads.
 
@@ -56,7 +57,9 @@ A run whose citations do not check out is not saved: record that question again 
 
 ### Without an API key
 
-Delete the files in `traces/`. The site builds, and the contact question, the MCP server, `/llms.txt` and `/resume` work. The other suggested questions and the tool cards answer "no recorded run yet", so this suits a first look rather than a public site.
+Delete the files in `traces/`. The site then offers only what works: the tool cards open the matching part of `/resume`, and the page leaves out every question without a recording. The contact form, the MCP server and `/llms.txt` work as usual.
+
+The `try` card in `ui.welcome.cards` names a question, so remove that card too. Visitors cannot watch the agent answer until you record a run, so this suits a first version rather than a finished site.
 
 ## 5. The look
 
@@ -65,9 +68,12 @@ Colors, type and motion are tokens in [`src/app/tokens.css`](../src/app/tokens.c
 ## 6. Check and deploy
 
 ```sh
+pnpm format
 pnpm check
 pnpm check:content
 pnpm build
 ```
+
+`pnpm format` comes first because `pnpm check` fails on a file that is not formatted.
 
 The tests do not read your content. They run against their own copy of the sample site in [`tests/sample-site/`](../tests/sample-site), so they keep passing after you change the person, the content and the recordings. When you change the shape of `agent.config.ts`, change that copy too.

@@ -314,7 +314,8 @@ const agentConfig: AgentConfig = parseOrThrow(
       ask: {
         region: "Ask",
         label: `Ask ${firstName}'s agent`,
-        placeholder: `Ask about ${firstName}’s work, or type / for commands`,
+        placeholder: `Ask about ${firstName}’s work`,
+        placeholderWide: `Ask about ${firstName}’s work, or type / for commands`,
         submit: "Ask",
         asking: "Asking…",
         chips: ["work", "now", "story", "learning", "contact"],
@@ -342,6 +343,7 @@ const agentConfig: AgentConfig = parseOrThrow(
         label: "The agent",
         name: `${firstName} agent`,
         idle: "Waiting for a question.",
+        skip: "Skip",
         loop: [
           { step: "plan", name: "Plan", caption: "which tools?" },
           { step: "call", name: "Call", caption: "in parallel" },
@@ -436,6 +438,7 @@ const agentConfig: AgentConfig = parseOrThrow(
         notSent: "Not sent",
         denied: "You denied it. Your text is kept above.",
         mock: "Contact is not connected yet. Nothing was sent.",
+        direct: "Or write to",
         noReason: "The server gave no reason",
       },
       mcp: {

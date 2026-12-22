@@ -8,6 +8,7 @@ import {
   type LimitStore,
   memoryStore,
   PER_IP_MAX_RUNS,
+  PER_IP_MAX_RUNS_PER_DAY,
   PER_IP_WINDOW_SEC,
   redisStore,
   RESERVE_SCRIPT,
@@ -597,6 +598,42 @@ describe("POST /api/agent · the shared limits", () => {
     expect(state.counters.get(tokensKey())).toBe(60);
   });
 
+  it("answers 429 until midnight UTC past the visitor's daily limit on a deployment", async () => {
+    setEnv({ ...PRODUCTION_LIVE, LIVE_DAILY_TOKEN_BUDGET: 100_000 });
+    const POST = await freshRoute();
+    await (await POST(deployedRequest({ prompt: "" }))).text();
+    const key = [...state.counters.keys()].find((name) => name.includes(":ip-day:")) ?? "";
+    // The hashed address is kept until midnight UTC and no longer.
+    expect(Math.abs((state.ttls.get(key) ?? 0) - secondsToUtcMidnight(Date.now()))).toBeLessThan(5);
+    state.counters.set(key, PER_IP_MAX_RUNS_PER_DAY);
+    const limited = await POST(deployedRequest());
+    expect(limited.status).toBe(429);
+    const wait = Number(limited.headers.get("Retry-After"));
+    expect(Math.abs(wait - secondsToUtcMidnight(Date.now()))).toBeLessThan(5);
+    expect(await refusal(limited)).toMatchObject({
+      error: "rate-limited",
+      message: "Too many live questions from here. Try again tomorrow (UTC).",
+    });
+    expect(state.modelCalls).toBe(0);
+  });
+
+  it("has no daily limit on a local server, where every request shares one key", async () => {
+    setEnv(LOCAL);
+    const POST = await freshRoute();
+    let at = Date.now();
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => at);
+    try {
+      for (let run = 0; run < PER_IP_MAX_RUNS_PER_DAY + PER_IP_MAX_RUNS; run += 1) {
+        if (run % PER_IP_MAX_RUNS === 0) at += (PER_IP_WINDOW_SEC + 1) * 1000;
+        const response = await POST(localRequest({ prompt: "" }));
+        expect(response.status, `run ${String(run + 1)}`).toBe(200);
+        await response.text();
+      }
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
   it("never writes an address to the store in clear", async () => {
     const POST = await freshRoute();
     await (await POST(deployedRequest({ prompt: "" }))).text();
@@ -849,6 +886,7 @@ describe("createLimits", () => {
       store: memoryStore(clock.now),
       dailyTokenBudget: null,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
       now: clock.now,
     });
     for (let run = 0; run < PER_IP_MAX_RUNS; run += 1) {
@@ -872,6 +910,7 @@ describe("createLimits", () => {
       store,
       dailyTokenBudget: WORST + 100,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
       now: clock.now,
     });
     const first = await limits.checkLimits({ ip: "a" });
@@ -901,7 +940,12 @@ describe("createLimits", () => {
 
   it("never lets reservations made together pass the budget", async () => {
     const store = memoryStore();
-    const limits = createLimits({ store, dailyTokenBudget: 2 * WORST, worstCaseRunTokens: WORST });
+    const limits = createLimits({
+      store,
+      dailyTokenBudget: 2 * WORST,
+      worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
+    });
     const verdicts = await Promise.all(
       ["a", "b", "c", "d", "e"].map((ip) => limits.checkLimits({ ip })),
     );
@@ -915,6 +959,7 @@ describe("createLimits", () => {
       store,
       dailyTokenBudget: 100 * WORST,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
     });
     for (let run = 0; run < PER_IP_MAX_RUNS; run += 1) await limits.checkLimits({ ip: "a" });
     expect((await limits.checkLimits({ ip: "a" })).ok).toBe(false);
@@ -928,14 +973,112 @@ describe("createLimits", () => {
       add: (key, by, ttl) =>
         key.includes(":ip:") ? Promise.reject(new Error("down")) : counters.add(key, by, ttl),
     };
-    const limits = createLimits({ store, dailyTokenBudget: WORST, worstCaseRunTokens: WORST });
+    const limits = createLimits({
+      store,
+      dailyTokenBudget: WORST,
+      worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
+    });
     await expect(limits.checkLimits({ ip: "a" })).rejects.toThrow("down");
     expect(await counter(counters, dayKeyOf(Date.now()))).toBe(0);
   });
 
+  it("stops one visitor for the day, gives the reservation back, and lets others and tomorrow through", async () => {
+    let at = Date.UTC(2026, 0, 31, 12);
+    const store = memoryStore(() => at);
+    const limits = createLimits({
+      store,
+      dailyTokenBudget: 100 * WORST,
+      worstCaseRunTokens: WORST,
+      runsPerIpPerDay: 2,
+      now: () => at,
+    });
+    expect((await limits.checkLimits({ ip: "a" })).ok).toBe(true);
+    expect((await limits.checkLimits({ ip: "a" })).ok).toBe(true);
+    expect(await limits.checkLimits({ ip: "a" })).toEqual({
+      ok: false,
+      reason: "per-ip-day",
+      retryAfterSec: 12 * 3600,
+    });
+    expect(await counter(store, dayKeyOf(at))).toBe(2 * WORST);
+    expect((await limits.checkLimits({ ip: "b" })).ok).toBe(true);
+    at += 12 * 3_600_000;
+    expect((await limits.checkLimits({ ip: "a" })).ok).toBe(true);
+  });
+
+  it("does not count a run the short window refused against the visitor's day", async () => {
+    let at = Date.UTC(2026, 0, 31, 12);
+    const limits = createLimits({
+      store: memoryStore(() => at),
+      dailyTokenBudget: null,
+      worstCaseRunTokens: WORST,
+      runsPerIpPerDay: PER_IP_MAX_RUNS + 1,
+      now: () => at,
+    });
+    for (let run = 0; run < PER_IP_MAX_RUNS; run += 1) await limits.checkLimits({ ip: "a" });
+    for (let extra = 0; extra < 5; extra += 1) {
+      expect(await limits.checkLimits({ ip: "a" })).toMatchObject({ reason: "per-ip" });
+    }
+    at += (PER_IP_WINDOW_SEC + 1) * 1000;
+    expect((await limits.checkLimits({ ip: "a" })).ok).toBe(true);
+    expect(await limits.checkLimits({ ip: "a" })).toMatchObject({ reason: "per-ip-day" });
+  });
+
+  it("answers with the day's wait when both limits refuse, whichever filled first", async () => {
+    let at = Date.UTC(2026, 0, 31, 12);
+    const limits = createLimits({
+      store: memoryStore(() => at),
+      dailyTokenBudget: null,
+      worstCaseRunTokens: WORST,
+      runsPerIpPerDay: PER_IP_MAX_RUNS_PER_DAY,
+      now: () => at,
+    });
+    const ask = () => limits.checkLimits({ ip: "a" });
+    const first = PER_IP_MAX_RUNS_PER_DAY - PER_IP_MAX_RUNS;
+    for (let run = 0; run < first; run += 1) expect((await ask()).ok).toBe(true);
+    at += (PER_IP_WINDOW_SEC + 1) * 1000;
+    for (let run = 0; run < PER_IP_MAX_RUNS; run += 1) expect((await ask()).ok).toBe(true);
+    // The window and the day filled with the same run.
+    expect(await ask()).toMatchObject({ reason: "per-ip-day" });
+    // Refused runs then fill the next window, and the answer stays the day's.
+    at += (PER_IP_WINDOW_SEC + 1) * 1000;
+    for (let extra = 0; extra < PER_IP_MAX_RUNS + 2; extra += 1) {
+      expect(await ask()).toEqual({
+        ok: false,
+        reason: "per-ip-day",
+        retryAfterSec: secondsToUtcMidnight(at),
+      });
+    }
+  });
+
+  it("gives the reservation back when the store fails on the visitor's day", async () => {
+    const store = memoryStore();
+    const limits = createLimits({
+      store: {
+        ...store,
+        add: (key, by, ttl) =>
+          key.includes(":ip-day:") ? Promise.reject(new Error("down")) : store.add(key, by, ttl),
+      },
+      dailyTokenBudget: 10 * WORST,
+      worstCaseRunTokens: WORST,
+      runsPerIpPerDay: PER_IP_MAX_RUNS_PER_DAY,
+    });
+    await expect(limits.checkLimits({ ip: "a" })).rejects.toThrow("down");
+    expect(await counter(store, dayKeyOf(Date.now()))).toBe(0);
+  });
+
+  it("leaves budget for others at the suggested 100,000 tokens, whatever one visitor's runs write", () => {
+    expect(PER_IP_MAX_RUNS_PER_DAY * WORST).toBeLessThan(100_000);
+  });
+
   it("reserves nothing without a budget (local development only)", async () => {
     const store = memoryStore();
-    const limits = createLimits({ store, dailyTokenBudget: null, worstCaseRunTokens: WORST });
+    const limits = createLimits({
+      store,
+      dailyTokenBudget: null,
+      worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
+    });
     const verdict = await limits.checkLimits({ ip: "a" });
     expect(verdict).toEqual({
       ok: true,
@@ -959,6 +1102,7 @@ describe("createLimits", () => {
       store,
       dailyTokenBudget: 10 * WORST,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
       now: clock.now,
     });
     const verdict = await limits.checkLimits({ ip: "a" });
@@ -977,6 +1121,7 @@ describe("createLimits", () => {
       },
       dailyTokenBudget: 10,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
     });
     await expect(limits.checkLimits({ ip: "a" })).rejects.toThrow("down");
   });
@@ -1086,6 +1231,7 @@ describe("redisStore · one connection, fail closed", () => {
       store: redisStore({ url: STORE_URL }, fake.connector, DEADLINE_MS),
       dailyTokenBudget: 50_000,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
       now: () => Date.UTC(2026, 11, 20, 12, 0, 0),
       newEpoch: () => "epoch-1",
     });
@@ -1201,6 +1347,7 @@ describe("redisStore · one connection, fail closed", () => {
       store: redisStore({ url: STORE_URL }, fake.connector, DEADLINE_MS),
       dailyTokenBudget: 50_000,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
     });
     await expect(limits.checkLimits({ ip: "203.0.113.7" })).rejects.toThrow("ETIMEDOUT");
   });
@@ -1365,6 +1512,7 @@ describe("the day's counter across a store restart", () => {
       store,
       dailyTokenBudget: 10 * WORST,
       worstCaseRunTokens: WORST,
+      runsPerIpPerDay: null,
       now: () => AT,
       newEpoch: () => `epoch-${String((epochs += 1))}`,
     });

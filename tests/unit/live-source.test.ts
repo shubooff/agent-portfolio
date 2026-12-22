@@ -137,6 +137,32 @@ describe("live-source", () => {
     expect(clocks.at(-1)).toBeNull();
   });
 
+  it("ends the wait in progress when skipped, and plays the rest whole and in order", async () => {
+    vi.useFakeTimers();
+    try {
+      const events = liveRun();
+      const applied: AgentEvent[] = [];
+      const skipped = new AbortController();
+      const pacer = createPacer({ speed: 1 });
+      const played = playLive(body([ndjson(events)]), {
+        apply: (event) => applied.push(event),
+        pacer,
+        skipped: skipped.signal,
+      });
+      await vi.advanceTimersByTimeAsync(50);
+      expect(applied.length).toBeLessThan(events.length);
+      pacer.skip();
+      skipped.abort();
+      // No time passes: the event being held is released too.
+      await vi.advanceTimersByTimeAsync(0);
+      expect(applied).toEqual(events);
+      expect(await played).toEqual({ outcome: "ended", dropped: 0 });
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("stops at once when cancelled", async () => {
     const controller = new AbortController();
     controller.abort();

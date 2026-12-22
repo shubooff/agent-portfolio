@@ -106,7 +106,12 @@ async function startSampling(page: Page): Promise<void> {
     // Each frame is read in a task queued from its animation frame callback, so after that frame's
     // layout, its resize observers (the drawer's height) and its paint: what the visitor saw. Read
     // in the callback itself, a frame shows the layout from before the island's measure.
-    const read = (): void => {
+    // An event applied between the frame and that task is not painted yet, and its layout is not
+    // measured, so such a reading is dropped.
+    const runNow = (): string | null =>
+      document.querySelector('main[data-region="board"]')?.getAttribute("data-run") ?? null;
+    const read = (painted: string | null): void => {
+      if (runNow() !== painted) return;
       const drawer = document.querySelector<HTMLElement>('[data-region="drawer"]');
       const line = document.querySelector('[data-region="drawer"] #panel-answer .ans-line');
       const typed = line?.querySelector('[data-part="typed"]') ?? null;
@@ -133,7 +138,7 @@ async function startSampling(page: Page): Promise<void> {
       });
     };
     const frame = (): void => {
-      setTimeout(read, 0);
+      setTimeout(read, 0, runNow());
       requestAnimationFrame(frame);
     };
     Object.assign(window, { __samples: samples });
@@ -314,6 +319,38 @@ test.describe("a live run that fails after its cards", () => {
 });
 
 test.describe("a live run plays like a replay", () => {
+  test("a key shows the rest of an answer that is still typing", async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await serveLive(page, stream.arrivals);
+    await open(page);
+    await ask(page, stream.prompt);
+    // Pressed from the page, because the text is whole a moment after the run ends.
+    const shown = await page.evaluate(
+      () =>
+        new Promise<{ before: boolean; after: boolean }>((resolve) => {
+          const typing = (): boolean =>
+            document.querySelector('#panel-answer .ans-line [data-part="typed"]') !== null;
+          const frame = (): void => {
+            const run = document.querySelector("main[data-region='board']");
+            if (run?.getAttribute("data-run") !== "finished") {
+              requestAnimationFrame(frame);
+              return;
+            }
+            setTimeout(() => {
+              const before = typing();
+              document.dispatchEvent(new KeyboardEvent("keydown", { key: "Shift", bubbles: true }));
+              setTimeout(() => {
+                resolve({ before, after: typing() });
+              }, 50);
+            }, 50);
+          };
+          frame();
+        }),
+    );
+    expect(shown).toEqual({ before: true, after: false });
+  });
+
   test("the model's own stream, at the pace it arrived, at 1440", async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -373,6 +410,8 @@ test.describe("a live run plays like a replay", () => {
         "finished",
         { timeout: 60_000 },
       );
+      // Nothing types here, so the end of the run needs a frame or two to be sampled.
+      await page.waitForTimeout(200);
       expectBoardFirst(ofRun(await samplesOf(page)));
     });
   });

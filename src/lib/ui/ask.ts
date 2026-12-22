@@ -1,4 +1,5 @@
 import type { LivePlay } from "@/lib/agent/live-source";
+import { normalise } from "@/lib/normalise";
 import type { Command, RunStatus, Ui } from "@/lib/schema";
 
 // The ask box's rules as pure functions: what a submission is, which command a text runs and which
@@ -50,6 +51,23 @@ export function readSubmission(text: string, commands: readonly Command[]): Subm
   return { kind: "question", prompt };
 }
 
+// A suggested question as the ask box needs it: its text, and the query that plays its run.
+export type KnownQuestion = { readonly id: string; readonly text: string };
+
+// Case, spacing, the kind of apostrophe and the end mark do not make another question.
+function sameWords(text: string): string {
+  return normalise(text)
+    .replaceAll("’", "'")
+    .replace(/[\s?.!]+$/u, "");
+}
+
+// The query whose question the visitor typed, or null. It has a run to play already, so it needs no
+// live answer.
+export function knownQuestion(prompt: string, questions: readonly KnownQuestion[]): string | null {
+  const typed = sameWords(prompt);
+  return questions.find((question) => sameWords(question.text) === typed)?.id ?? null;
+}
+
 export function runInProgress(status: RunStatus): boolean {
   return status === "running" || status === "awaiting-approval";
 }
@@ -91,6 +109,9 @@ export type AskNotice = { readonly text: string; readonly lasts: "box" | "run" |
 
 export type AskWords = Pick<Ui["ask"], "liveOff" | "live">;
 
+// A wait longer than this reads as "later": the daily limit can be most of a day away.
+const NAMED_WAIT_MAX_SEC = 3600;
+
 // Rounded up, so the box never says to try again sooner than the server allows.
 export function retryMinutes(seconds: number): number {
   return Math.max(1, Math.ceil(seconds / 60));
@@ -131,7 +152,7 @@ export function liveNotice(play: LivePlay, words: AskWords): AskNotice | null {
           return notice(live.resting);
         case "rate-limited":
           return notice(
-            retryAfterSec === null
+            retryAfterSec === null || retryAfterSec > NAMED_WAIT_MAX_SEC
               ? live.rateLimitedLater
               : live.rateLimited.replace("{minutes}", String(retryMinutes(retryAfterSec))),
           );

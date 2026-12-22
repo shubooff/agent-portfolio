@@ -1,4 +1,5 @@
 import "server-only";
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import * as z from "zod";
@@ -12,6 +13,11 @@ import { type Trace, TraceSchema } from "@/lib/schema";
 const TRACE_ID = /^[a-z][a-z0-9-]*$/;
 // Relative to the directory `next build` runs in.
 const TRACE_DIR = path.resolve(tracesDir);
+
+/** Whether `traces/` holds a file for a query. `dir` is for the tests. */
+export function hasRecording(queryId: string, dir: string = TRACE_DIR): boolean {
+  return TRACE_ID.test(queryId) && existsSync(path.join(dir, `${queryId}.json`));
+}
 
 /** The query ids `traces/` holds a file for, among the ids given (the featured queries). */
 export async function recordedQueryIds(featured: readonly string[]): Promise<string[]> {

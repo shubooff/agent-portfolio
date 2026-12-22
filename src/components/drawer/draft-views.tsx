@@ -36,12 +36,14 @@ export function DraftCardView(props: {
   readonly form: ContactForm;
   // The fields whose error shows: those the visitor has edited and left invalid.
   readonly errors: ReadonlySet<FormField>;
+  // Always offered when there is one, so a visitor has a way through when sending is off or fails.
+  readonly email?: string | null;
   // Unique per page: /e2e/states shows several cards.
   readonly idPrefix: string;
   readonly handlers?: DraftHandlers;
   readonly refs?: DraftRefs;
 }): ReactNode {
-  const { view, words, form, handlers, refs } = props;
+  const { view, words, form, handlers, refs, email = null } = props;
   const decided = view.state !== "pending";
   const settled = view.state === "failed" || view.state === "denied";
   const id = (part: string): string => `${props.idPrefix}-${part}`;
@@ -141,6 +143,11 @@ export function DraftCardView(props: {
           </button>
         </div>
       ) : null}
+      {email === null || view.state === "sent" ? null : (
+        <p className="dmail type-card-text">
+          {words.direct} <a href={`mailto:${email}`}>{email}</a>
+        </p>
+      )}
     </article>
   );
 }

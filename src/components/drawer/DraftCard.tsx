@@ -29,6 +29,8 @@ export function DraftCard(props: {
   readonly words: ContactWords;
   // A path to post to, or null for a mock that sends nothing.
   readonly target: ContactTarget;
+  // The public address from the content, shown beside the form.
+  readonly email: string | null;
 }): ReactNode {
   const { view, words } = props;
   const apply = useApply();
@@ -119,6 +121,7 @@ export function DraftCard(props: {
       words={words}
       form={form}
       errors={errors}
+      email={props.email}
       idPrefix={`draft-${view.callId}`}
       handlers={{
         onField: (field, value) => {

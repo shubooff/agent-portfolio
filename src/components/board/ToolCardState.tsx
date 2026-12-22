@@ -7,10 +7,11 @@ import { usePlayQuery } from "@/components/replay/RunPlayer";
 import { ToolCardView } from "./card-views";
 
 // One tool card's island. Activating the card plays the featured query the config attaches to the
-// tool. A `later` tool has none.
+// tool, or opens the résumé section when that query has no recorded run. A `later` tool has neither.
 export function ToolCardState(props: {
   readonly tool: ToolConfig;
   readonly mcpTag: string;
+  readonly section: string | null;
 }): ReactNode {
   const view = useToolCard(props.tool.name);
   const playQuery = usePlayQuery();
@@ -21,5 +22,13 @@ export function ToolCardState(props: {
       : () => {
           playQuery(query);
         };
-  return <ToolCardView tool={props.tool} mcpTag={props.mcpTag} view={view} onPlay={onPlay} />;
+  return (
+    <ToolCardView
+      tool={props.tool}
+      mcpTag={props.mcpTag}
+      view={view}
+      onPlay={onPlay}
+      section={props.section}
+    />
+  );
 }

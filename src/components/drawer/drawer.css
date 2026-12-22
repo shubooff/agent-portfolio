@@ -591,6 +591,13 @@
     gap: 0 6px;
     color: var(--color-text-muted);
   }
+  .dmail a {
+    display: inline-block;
+    padding-block: 4px;
+    color: var(--color-text-primary);
+    text-underline-offset: 3px;
+    text-decoration-line: underline;
+  }
   .dnote strong {
     font-weight: inherit;
     color: var(--color-text-primary);

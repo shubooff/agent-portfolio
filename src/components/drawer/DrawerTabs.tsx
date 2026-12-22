@@ -1,6 +1,13 @@
 "use client";
 
-import { type KeyboardEvent, type ReactNode, useEffect, useEffectEvent, useRef } from "react";
+import {
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import type { DrawerTab } from "@/lib/schema";
 import {
   useDrawerStatusParts,
@@ -17,6 +24,7 @@ import {
   useUiSnapshot,
 } from "@/lib/ui/store";
 import { usePlayQuery } from "@/components/replay/RunPlayer";
+import { useStage } from "@/lib/replay/stage-store";
 
 // The drawer: the tablist, the status line, the toggle and the four panels. It sets `data-drawer`
 // and the measured open height, `--drawer-h`, and drawer.css does the moving.
@@ -67,6 +75,7 @@ export function DrawerTabs(props: {
   const getUi = useUiSnapshot();
   const getRun = useRunSnapshot();
   const onDrawerRequest = useDrawerRequests();
+  const stage = useStage();
   const playQuery = usePlayQuery();
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -81,6 +90,12 @@ export function DrawerTabs(props: {
   // The anchor a request still has to focus. It is kept with its tab, because the request's own
   // render still has the previous tab selected.
   const pendingAnchor = useRef<{ readonly tab: DrawerTab; readonly anchor: string } | null>(null);
+
+  // Runs that ended on the Answer tab, and how many of them `showAnswer` has seen.
+  const [answers, setAnswers] = useState(0);
+  const shownAnswers = useRef(0);
+  // Whether the visitor has scrolled, or pressed a key that can, since the run began.
+  const scrolledInRun = useRef(false);
 
   const order = props.tabs.map((entry) => entry.tab);
 
@@ -133,16 +148,63 @@ export function DrawerTabs(props: {
     setUi(move);
   };
 
+  // On a phone the drawer is the end of the page and has nothing to open, so the end of a run scrolls
+  // to it. A pending draft moves focus to its form instead, an MCP call is replayed from
+  // inside its own panel, and a visitor who types the next question, or who has scrolled to the
+  // answer during the run, is left alone.
+  const showAnswer = (): void => {
+    const section = sectionRef.current;
+    const active = document.activeElement;
+    // No run begun by the page's player: a test state.
+    if (section === null || closes() || stage.snapshot().runs === 0) return;
+    if (active instanceof HTMLInputElement) {
+      if (active.value !== "") return;
+      // Puts the on-screen keyboard away.
+      tabRefs.current.answer?.focus({ preventScroll: true });
+    }
+    if (scrolledInRun.current && section.getBoundingClientRect().top < window.innerHeight / 3) {
+      return;
+    }
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+  };
+
   // A new run closes the drawer and the end of the run opens it. The new run also replaces what the
   // panels show, so focus inside them moves to the selected tab first instead of falling to the
   // page.
   useRunTransition((next, previous) => {
+    if (next.runId !== previous.runId) scrolledInRun.current = false;
     if (next.runId !== previous.runId && bodyRef.current?.contains(document.activeElement)) {
       tabRefs.current[getUi().tab]?.focus();
     }
     const move = drawerOnRun(next, previous);
-    if (move !== null) moveByRun(move);
+    if (move === null) return;
+    moveByRun(move);
+    if (move.tab === "answer" && next.status !== "awaiting-approval") setAnswers((n) => n + 1);
   });
+
+  // After the render that shows the answer, so the page already has the answer's height.
+  useEffect(() => {
+    if (answers === shownAnswers.current) return;
+    shownAnswers.current = answers;
+    showAnswer();
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    for (const type of ["wheel", "touchmove", "keydown"] as const) {
+      document.addEventListener(
+        type,
+        () => {
+          scrolledInRun.current = true;
+        },
+        { signal: controller.signal, passive: true },
+      );
+    }
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   // A command opens the drawer as the visitor's own open, so focus moves to the tab and a close
   // returns it to the ask box.

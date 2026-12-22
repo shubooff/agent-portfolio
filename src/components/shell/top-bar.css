@@ -164,8 +164,12 @@
       text-align: center;
       border-color: transparent;
     }
+    /* Who this is, on a row of its own between the other two. */
     .who {
-      display: none;
+      order: 4;
+      flex-basis: 100%;
+      margin-top: 4px;
+      color: var(--color-text-primary);
     }
     .src {
       order: 3;

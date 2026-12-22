@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import Link from "next/link";
+import type { CSSProperties, ReactNode, Ref } from "react";
 import { ErrorIcon } from "@/components/shell/ErrorIcon";
 import { Mark } from "@/components/shell/Mark";
 import { TypedText } from "./TypedText";
@@ -105,6 +106,9 @@ export function AgentCardView(props: {
   readonly ui: AgentConfig["ui"]["agent"];
   readonly model: string;
   readonly view: AgentView;
+  // Set only while an animated run plays, which is when there is something to skip.
+  readonly onSkip?: (() => void) | undefined;
+  readonly skipRef?: Ref<HTMLButtonElement>;
 }): ReactNode {
   const { ui, view } = props;
   return (
@@ -116,6 +120,16 @@ export function AgentCardView(props: {
         <span className="round type-mono-badge" data-part="round">
           {view.round}
         </span>
+        {props.onSkip === undefined ? null : (
+          <button
+            className="skip type-mono-badge"
+            type="button"
+            onClick={props.onSkip}
+            ref={props.skipRef}
+          >
+            {ui.skip}
+          </button>
+        )}
       </div>
       <div className="loop">
         {ui.loop.map((step) => (
@@ -165,20 +179,20 @@ export function ToolCardView(props: {
   readonly view: CardView<ToolCardStatus>;
   // Absent on a `later` card, a card with no query and the static card of `/e2e/states`.
   readonly onPlay?: (() => void) | undefined;
+  // A page to open instead of playing a run.
+  readonly section?: string | null;
 }): ReactNode {
-  const { tool, view } = props;
+  const { tool, view, section = null } = props;
   const later = tool.status === "later";
   const kind = later ? " tool--later" : tool.mcp === "never" ? " tool--hitl" : "";
-  return (
-    <button
-      className={`node tool${kind}`}
-      type="button"
-      data-tool={tool.name}
-      data-s={view.s}
-      data-note={view.line === null ? undefined : ""}
-      aria-disabled={later ? true : undefined}
-      onClick={later ? undefined : props.onPlay}
-    >
+  const card = {
+    className: `node tool${kind}`,
+    "data-tool": tool.name,
+    "data-s": view.s,
+    "data-note": view.line === null ? undefined : "",
+  };
+  const body = (
+    <>
       <span className="tool__h">
         <code className="type-mono-tool" translate="no">
           {tool.name}
@@ -200,6 +214,23 @@ export function ToolCardView(props: {
         <i />
         <i />
       </span>
+    </>
+  );
+  if (section !== null && !later) {
+    return (
+      <Link {...card} href={section} prefetch={false}>
+        {body}
+      </Link>
+    );
+  }
+  return (
+    <button
+      {...card}
+      type="button"
+      aria-disabled={later ? true : undefined}
+      onClick={later ? undefined : props.onPlay}
+    >
+      {body}
     </button>
   );
 }

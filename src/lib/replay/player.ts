@@ -31,6 +31,8 @@ export type Player = {
   // Defaults to the viewport's.
   readonly play: (trace: Trace, pacing?: Pacing) => Promise<PlayOutcome>;
   readonly cancel: () => void;
+  // Plays the rest of the run at once, in the same order.
+  readonly skip: () => void;
 };
 
 // setTimeout rather than requestAnimationFrame, so a background tab keeps playing. `hold` receives
@@ -87,12 +89,19 @@ export function createPlayer(options: PlayerOptions): Player {
   // emitting anything more.
   let token = 0;
   let pending: (() => void) | null = null;
+  let playing: Pacer | null = null;
 
   function cancel(): void {
     token += 1;
     const release = pending;
     pending = null;
+    playing = null;
     release?.();
+  }
+
+  function skip(): void {
+    playing?.skip();
+    pending?.();
   }
 
   async function play(trace: Trace, chosen?: Pacing): Promise<PlayOutcome> {
@@ -115,6 +124,7 @@ export function createPlayer(options: PlayerOptions): Player {
         ...(options.onSchedule === undefined ? {} : { onSchedule: options.onSchedule }),
       });
     pacer.reset();
+    playing = pacer;
 
     for (let index = 0; index <= stopAfter; index += 1) {
       const event = events[index];
@@ -131,5 +141,5 @@ export function createPlayer(options: PlayerOptions): Player {
     return stopAfter >= lastIndex ? "finished" : "paused";
   }
 
-  return { play, cancel };
+  return { play, cancel, skip };
 }

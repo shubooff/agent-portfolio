@@ -1,15 +1,23 @@
 import "server-only";
 import { env, isLocalDevelopment } from "@/env";
-import { hashedIp, type LimitStore, memoryStore, redisStore, utcDay } from "./limits";
+import {
+  hashedIp,
+  type LimitStore,
+  memoryStore,
+  redisStore,
+  secondsToUtcMidnight,
+  utcDay,
+} from "./limits";
 import { clientKey } from "./request-guard";
 
-// How often `/api/contact` may send: a few messages per visitor in a short window, and a daily total
-// that keeps a flood from many addresses out of the inbox.
+// How often `/api/contact` may send: a few messages per visitor, in a short window and in a day, and
+// a daily total that keeps a flood from many addresses out of the inbox.
 
 export const CONTACT_PER_IP = 3;
 export const CONTACT_WINDOW_SEC = 600;
+// One visitor cannot use up the daily total.
+export const CONTACT_PER_IP_PER_DAY = 5;
 export const CONTACT_PER_DAY = 50;
-const DAY_SEC = 86_400;
 const PREFIX = "agent-portfolio:contact";
 
 export type ContactLimit =
@@ -44,13 +52,21 @@ export async function countContact(request: Request, now = Date.now()): Promise<
   const key = clientKey(request, isLocalDevelopment(env) ? "local" : "deployed");
   if (counters === null || key === null) return UNAVAILABLE;
 
-  const mine = await counters.add(`${PREFIX}:ip:${await hashedIp(key)}`, 1, CONTACT_WINDOW_SEC);
+  const visitor = await hashedIp(key);
+  const day = utcDay(now);
+  const untilMidnight = secondsToUtcMidnight(now);
+  const tomorrow: ContactLimit = {
+    ok: false,
+    reason: "limited",
+    retryAfterSec: untilMidnight,
+  };
+
+  const mine = await counters.add(`${PREFIX}:ip:${visitor}`, 1, CONTACT_WINDOW_SEC);
   if (mine.value > CONTACT_PER_IP) {
     return { ok: false, reason: "limited", retryAfterSec: Math.max(1, mine.ttlSec) };
   }
-  const today = await counters.add(`${PREFIX}:day:${utcDay(now)}`, 1, DAY_SEC);
-  if (today.value > CONTACT_PER_DAY) {
-    return { ok: false, reason: "limited", retryAfterSec: Math.max(1, today.ttlSec) };
-  }
-  return { ok: true };
+  const mineToday = await counters.add(`${PREFIX}:ip-day:${day}:${visitor}`, 1, untilMidnight);
+  if (mineToday.value > CONTACT_PER_IP_PER_DAY) return tomorrow;
+  const today = await counters.add(`${PREFIX}:day:${day}`, 1, untilMidnight);
+  return today.value > CONTACT_PER_DAY ? tomorrow : { ok: true };
 }

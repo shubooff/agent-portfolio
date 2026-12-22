@@ -35,7 +35,7 @@ export const tokens = Object.freeze({
     "trail-fade": 600,
     "heartbeat": 1700,
     "heartbeat-interval": 3400,
-    "type-char": 14,
+    "type-char": 4,
   }),
   delay: Object.freeze({
     "none": 0,
@@ -70,7 +70,7 @@ export const tokens = Object.freeze({
     "after-trail-fade": 600,
     "after-heartbeat": 1700,
     "after-heartbeat-interval": 3400,
-    "after-type-char": 14,
+    "after-type-char": 4,
   }),
   easing: Object.freeze({
     "standard": "cubic-bezier(0.2, 0, 0, 1)",

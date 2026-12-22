@@ -1,4 +1,5 @@
-// The limits of `POST /api/agent`: runs per IP in a short window, and output tokens per UTC day.
+// The limits of `POST /api/agent`: runs per IP in a short window and per UTC day, and output tokens
+// per UTC day for everyone together.
 //
 // The daily budget is reserved, then settled. `checkLimits` adds a run's worst case to the day's
 // counter before the run, so runs that start together can never spend more than the budget between
@@ -34,7 +35,7 @@ export type LimitVerdict =
   | { readonly ok: true; readonly reservation: Reservation }
   | {
       readonly ok: false;
-      readonly reason: "per-ip" | "daily-budget";
+      readonly reason: "per-ip" | "per-ip-day" | "daily-budget";
       readonly retryAfterSec: number;
     };
 
@@ -71,6 +72,9 @@ export type LimitStore = {
 // restarts.
 export const PER_IP_MAX_RUNS = 10;
 export const PER_IP_WINDOW_SEC = 600;
+// Keeps one visitor from using up the day for everyone: at the suggested budget of 100,000 tokens,
+// 15 runs cannot reach it even if each one writes the most it can (4,800).
+export const PER_IP_MAX_RUNS_PER_DAY = 15;
 
 // The counter outlives its day, so a run that ends just after midnight UTC can still settle.
 const DAY_TTL_SEC = 2 * 86_400;
@@ -335,6 +339,8 @@ export type LimitsOptions = {
   readonly dailyTokenBudget: number | null;
   // What each run reserves before it starts: the most it could spend.
   readonly worstCaseRunTokens: number;
+  // Runs a day for each visitor. Null, in local development only, means no such limit.
+  readonly runsPerIpPerDay: number | null;
   readonly now?: Clock;
   // Makes an epoch for a new counter; random by default.
   readonly newEpoch?: () => string;
@@ -377,7 +383,7 @@ export function dayKey(ms: number): string {
 }
 
 export function createLimits(options: LimitsOptions): Limits {
-  const { store, dailyTokenBudget, worstCaseRunTokens } = options;
+  const { store, dailyTokenBudget, worstCaseRunTokens, runsPerIpPerDay } = options;
   const now = options.now ?? Date.now;
   const newEpoch = options.newEpoch ?? (() => crypto.randomUUID());
   const giveBack = async (reservation: Reservation, tokens: number): Promise<void> => {
@@ -406,14 +412,28 @@ export function createLimits(options: LimitsOptions): Limits {
           return { ok: false, reason: "daily-budget", retryAfterSec: secondsToUtcMidnight(at) };
         }
       }
+      const visitor = await hashedIp(ip);
       let counted: { readonly value: number; readonly ttlSec: number };
+      let dayIsFull = false;
       try {
-        counted = await store.add(`${PREFIX}:ip:${await hashedIp(ip)}`, 1, PER_IP_WINDOW_SEC);
+        counted = await store.add(`${PREFIX}:ip:${visitor}`, 1, PER_IP_WINDOW_SEC);
+        if (runsPerIpPerDay !== null) {
+          // A run the short window refuses only reads the visitor's day and does not count in it.
+          const run = counted.value > PER_IP_MAX_RUNS ? 0 : 1;
+          const key = `${PREFIX}:ip-day:${utcDay(at)}:${visitor}`;
+          const today = await store.add(key, run, secondsToUtcMidnight(at));
+          dayIsFull = today.value - run >= runsPerIpPerDay;
+        }
       } catch (cause) {
         // The run is refused, so its reservation goes back. If that fails too, the store is down
         // and the day only has less budget left.
         await giveBack(reservation, reservation.tokens).catch(() => {});
         throw cause;
+      }
+      // The day first: when both limits refuse, the longer wait is the true one.
+      if (dayIsFull) {
+        await giveBack(reservation, reservation.tokens);
+        return { ok: false, reason: "per-ip-day", retryAfterSec: secondsToUtcMidnight(at) };
       }
       if (counted.value > PER_IP_MAX_RUNS) {
         await giveBack(reservation, reservation.tokens);
@@ -422,10 +442,7 @@ export function createLimits(options: LimitsOptions): Limits {
         const wait = counted.ttlSec > 0 ? counted.ttlSec : PER_IP_WINDOW_SEC;
         return { ok: false, reason: "per-ip", retryAfterSec: wait };
       }
-      return {
-        ok: true,
-        reservation,
-      };
+      return { ok: true, reservation };
     },
     settle: async (reservation, spent) => {
       // A count that is not a finite, non-negative number is not believed, and the run keeps its
@@ -459,6 +476,8 @@ function limitsFor(host: LiveHost): Limits {
     store,
     dailyTokenBudget: host.dailyTokenBudget,
     worstCaseRunTokens: WORST_CASE_RUN_TOKENS,
+    // Locally every request shares one key, and recording all the questions needs many runs.
+    runsPerIpPerDay: host.kind === "deployed" ? PER_IP_MAX_RUNS_PER_DAY : null,
   });
 }
 

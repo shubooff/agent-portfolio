@@ -81,6 +81,8 @@ export type LiveDeps = {
   readonly onClock?: (clock: StageClock | null) => void;
   readonly now?: () => number;
   readonly signal?: AbortSignal;
+  // Aborted when the visitor skips the run: the wait in progress ends, the run goes on.
+  readonly skipped?: AbortSignal;
   // False under reduced motion, where nothing moves between events: a late event is then not held
   // for the clock to reach it. Defaults to true.
   readonly animate?: boolean;
@@ -99,19 +101,19 @@ type Arrival = { readonly event: AgentEvent; readonly at: number };
 /** The message of the run-error a cut stream ends on. */
 export const LIVE_STREAM_CUT = "The live run's connection ended before the run finished.";
 
-function sleep(ms: number, signal: AbortSignal | undefined): Promise<void> {
+function sleep(ms: number, signals: readonly (AbortSignal | undefined)[]): Promise<void> {
   return new Promise((resolve) => {
-    if (ms <= 0 || signal?.aborted === true) {
+    if (ms <= 0 || signals.some((signal) => signal?.aborted === true)) {
       resolve();
       return;
     }
     const timer = setTimeout(done, ms);
     function done(): void {
       clearTimeout(timer);
-      signal?.removeEventListener("abort", done);
+      for (const signal of signals) signal?.removeEventListener("abort", done);
       resolve();
     }
-    signal?.addEventListener("abort", done, { once: true });
+    for (const signal of signals) signal?.addEventListener("abort", done, { once: true });
   });
 }
 
@@ -194,7 +196,7 @@ export async function playLive(
           from,
         ),
       );
-      await sleep(due - now(), deps.signal);
+      await sleep(due - now(), [deps.signal, deps.skipped]);
       if (cancelled()) break;
     }
     deps.apply(next.event);

@@ -15,8 +15,8 @@ const ServerEnvSchema = z.strictObject({
   CONTACT_TO: z.email().optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   // Whether `/api/contact` may send at all. While off, it answers a labelled mock even with a key.
-  // Turn it on only once a firewall rate limit covers the route: nothing in this code limits how
-  // often a client can post.
+  // While on, a deployment needs `REDIS_URL` too: `contact-limit.ts` counts the messages there, and
+  // refuses to send when it cannot.
   CONTACT_SEND: onOff.default("off"),
   // The shared limit store: a standard Redis URL with its password inside. A failed parse names the
   // variable and never its value.

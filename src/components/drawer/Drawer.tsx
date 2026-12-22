@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ContactTarget } from "@/lib/contact/endpoint";
+import { playableQueries } from "@/lib/content/playable";
 import { registry } from "@/lib/content/registry";
 import type { DrawerTab } from "@/lib/schema";
 import type { ChipView } from "./answer-views";
@@ -13,15 +14,16 @@ import { WelcomePane } from "./WelcomePane";
 // Builds the drawer's panels on the server. DrawerTabs, the island, switches the tabs and opens and
 // closes the drawer. Without JavaScript the <noscript> style shows every panel.
 export function Drawer(props: { readonly contactTarget: ContactTarget }): ReactNode {
-  const { config, featured } = registry;
+  const { config, about } = registry;
   const { ui } = config;
+  const playable = playableQueries();
   const chip = (id: string): ChipView | null => {
-    const query = featured.find((entry) => entry.id === id);
+    const query = playable.find((entry) => entry.id === id);
     return query === undefined ? null : { id: query.id, label: query.chip };
   };
   const chips = (ids: readonly string[]): ChipView[] =>
     ids.map(chip).filter((entry): entry is ChipView => entry !== null);
-  const followUps = Object.fromEntries(featured.map((query) => [query.id, chips(query.followUps)]));
+  const followUps = Object.fromEntries(playable.map((query) => [query.id, chips(query.followUps)]));
   const panels: Record<DrawerTab, ReactNode> = {
     answer: (
       <AnswerPane
@@ -31,6 +33,7 @@ export function Drawer(props: { readonly contactTarget: ContactTarget }): ReactN
         followUps={followUps}
         contact={ui.contact}
         contactTarget={props.contactTarget}
+        contactEmail={about.contact.email}
       />
     ),
     trace: <TracePane words={ui.trace} />,

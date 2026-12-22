@@ -30,7 +30,7 @@ export type StageSnapshot = {
   readonly clock: StageClock | null;
   // The clock's display time at the last frame. It never moves back within a run.
   readonly ms: number | null;
-  // Whether the model's text is typed out.
+  // Whether the model's text is typed out. False under reduced motion and once a run is skipped.
   readonly typing: boolean;
   // How many runs the page's player has begun. It stays 0 under the test state route, where the
   // wires hold their tickets still.
@@ -46,6 +46,8 @@ export type Stage = {
   readonly schedule: (release: Release) => void;
   // Runs a clock from the live adapter instead of the pacer.
   readonly run: (clock: StageClock | null) => void;
+  // Ends this run's motion: no more clock, and all of the text at once.
+  readonly skip: () => void;
   // Stops the clock and leaves the text as it is.
   readonly clear: () => void;
   readonly subscribe: (listener: () => void) => () => void;
@@ -137,6 +139,11 @@ export function createStage(time: StageTime = PAGE_TIME): Stage {
       start(towardClock(release, time.now()));
     },
     run: start,
+    skip: () => {
+      animate = false;
+      stop();
+      set({ ...state, clock: null, ms: null, typing: false });
+    },
     clear: () => {
       stop();
       shown = null;

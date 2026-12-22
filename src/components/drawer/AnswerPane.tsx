@@ -1,11 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { type ReactNode, useLayoutEffect, useRef } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { tokens } from "@/lib/motion/tokens";
 import type { ContactTarget } from "@/lib/contact/endpoint";
+import { useSkipRun } from "@/components/replay/RunPlayer";
 import { useStageTyping, useTyped } from "@/lib/replay/stage-store";
-import { useAnswerPane } from "@/lib/run/store";
+import { useAnswerPane, useRunStatus } from "@/lib/run/store";
 import { CARD_LAND, CARD_LAND_TIMING, landTimes } from "@/lib/ui/land";
 import { AnswerPaneBody, type AnswerWords, type ChipView } from "./answer-views";
 import type { ContactWords } from "./draft-views";
@@ -23,10 +24,24 @@ export function AnswerPane(props: {
   readonly followUps: Readonly<Record<string, readonly ChipView[]>>;
   readonly contact: ContactWords;
   readonly contactTarget: ContactTarget;
+  readonly contactEmail: string | null;
 }): ReactNode {
   const view = useAnswerPane();
   const typing = useStageTyping();
-  const lineShown = useTyped(view.kind === "answer" ? view.line : "", typing);
+  const line = view.kind === "answer" ? view.line : "";
+  const lineShown = useTyped(line, typing);
+  const skip = useSkipRun();
+  // Once the run is over, any key, click or tap shows the rest of the text.
+  const finishing = useRunStatus() === "finished" && lineShown !== line;
+  useEffect(() => {
+    if (!finishing) return;
+    document.addEventListener("pointerdown", skip);
+    document.addEventListener("keydown", skip);
+    return () => {
+      document.removeEventListener("pointerdown", skip);
+      document.removeEventListener("keydown", skip);
+    };
+  }, [finishing, skip]);
   const cardsRef = useRef<HTMLDivElement>(null);
   const landed = useRef(new WeakSet<Element>());
   // Each card list's mount times, in mount order. A new run renders a new list.
@@ -70,7 +85,12 @@ export function AnswerPane(props: {
       draft={{
         kicker: props.contact.kicker,
         render: (draft) => (
-          <DraftCard view={draft} words={props.contact} target={props.contactTarget} />
+          <DraftCard
+            view={draft}
+            words={props.contact}
+            target={props.contactTarget}
+            email={props.contactEmail}
+          />
         ),
       }}
     />

@@ -341,7 +341,7 @@ export function drawerStatus(state: RunState): string | null {
   }
   if (evaluation.verdict === "verified") {
     const sources = plural(sourceCount(state), "source", "sources");
-    return `verified · ${sources} · ${plural(state.callOrder.length, "call", "calls")}`;
+    return `checked · ${sources} · ${plural(state.callOrder.length, "call", "calls")}`;
   }
   if (evaluation.verdict === "ungrounded") {
     const toolUse = evaluation.checks.find((check) => check.name === "tool-use");
@@ -421,10 +421,10 @@ export function drawerStatusParts(state: RunState): readonly StatusPart[] | null
     !declinedByModel(state) &&
     evaluation !== null
   ) {
-    if (evaluation.verdict === "verified" && words.startsWith("verified")) {
+    if (evaluation.verdict === "verified" && words.startsWith("checked")) {
       return [
-        { text: "verified", tone: "ok" },
-        { text: words.slice("verified".length), tone: null },
+        { text: "checked", tone: "ok" },
+        { text: words.slice("checked".length), tone: null },
       ];
     }
     const failing = evaluation.checks.find((check) => !check.pass);

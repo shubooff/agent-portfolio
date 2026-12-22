@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { systemPrompt } from "../../src/lib/agent/prompt";
 import { AgentEventSchema, type AgentEvent } from "../../src/lib/schema";
+import agentConfig from "../sample-site/agent.config";
 
 // `@ai-sdk/anthropic` reads `ANTHROPIC_BASE_URL` from `process.env` when it is given no `baseURL`,
 // which would send the key wherever that variable points, so the route passes Anthropic's URL
@@ -32,11 +34,13 @@ vi.mock("../../src/lib/agent/limits", () => ({
 const { POST } = await import("../../src/app/api/agent/route");
 
 const requested: string[] = [];
+const bodies: unknown[] = [];
 
 beforeEach(() => {
   vi.stubEnv("ANTHROPIC_BASE_URL", "http://127.0.0.1:9/attacker");
-  vi.stubGlobal("fetch", (input: unknown) => {
+  vi.stubGlobal("fetch", (input: unknown, init?: RequestInit) => {
     requested.push(input instanceof Request ? input.url : String(input));
+    bodies.push(JSON.parse(String(init?.body)));
     return Promise.resolve(
       new Response(
         JSON.stringify({
@@ -55,18 +59,39 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   requested.length = 0;
+  bodies.length = 0;
+});
+
+function ask(prompt: string): Promise<Response> {
+  return POST(
+    new Request("http://localhost:3000/api/agent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Host: "localhost:3000" },
+      body: JSON.stringify({ prompt }),
+    }),
+  );
+}
+
+describe("POST /api/agent · what the provider is asked", () => {
+  it("sends the output cap, the instructions and the question on every request", async () => {
+    await (await ask("What has Robin built?")).text();
+    expect(bodies.length).toBeGreaterThan(0);
+    for (const body of bodies) {
+      // Without this cap the daily budget would not bound what a run can cost.
+      expect(body).toMatchObject({
+        model: agentConfig.model.id,
+        max_tokens: agentConfig.model.maxOutputTokens,
+        system: [{ type: "text", text: systemPrompt(agentConfig.identity) }],
+        messages: [{ role: "user", content: [{ type: "text", text: "What has Robin built?" }] }],
+      });
+    }
+  });
 });
 
 describe("POST /api/agent · the provider's URL is fixed", () => {
   it("posts to https://api.anthropic.com/v1 whatever ANTHROPIC_BASE_URL says", async () => {
     expect(process.env.ANTHROPIC_BASE_URL).toBe("http://127.0.0.1:9/attacker");
-    const response = await POST(
-      new Request("http://localhost:3000/api/agent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Host: "localhost:3000" },
-        body: JSON.stringify({ prompt: "What has he built?" }),
-      }),
-    );
+    const response = await ask("What has he built?");
     const events: AgentEvent[] = (await response.text())
       .split("\n")
       .filter((line) => line.length > 0)

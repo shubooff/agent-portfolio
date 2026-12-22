@@ -137,7 +137,9 @@ export const UiSchema = z.strictObject({
   ask: z.strictObject({
     region: copy(32), // the region's accessible name
     label: copy(60), // the input's accessible name
-    placeholder: copy(80),
+    // The wide one names the commands too, where there is room for it.
+    placeholder: copy(40),
+    placeholderWide: copy(80),
     submit: copy(16),
     asking: copy(16),
     chips: z.array(QueryIdSchema).min(1).max(5), // the suggestion chips under the box
@@ -165,6 +167,7 @@ export const UiSchema = z.strictObject({
     label: copy(32), // the region's accessible name
     name: copy(32),
     idle: copy(80), // the think line at rest
+    skip: copy(12), // the button that shows the rest of a run at once
     loop: z
       .array(z.strictObject({ step: LoopStepSchema, name: copy(16), caption: copy(32) }))
       .length(LoopStepSchema.options.length),
@@ -236,6 +239,7 @@ export const UiSchema = z.strictObject({
     notSent: copy(24),
     denied: copy(120),
     mock: copy(120),
+    direct: copy(60), // before the address from the content, for a visitor who prefers email
     noReason: copy(120),
   }),
   mcp: z.strictObject({

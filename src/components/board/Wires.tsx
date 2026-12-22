@@ -68,8 +68,9 @@ function settled(animation: Animation, then: () => void): void {
   animation.finished.then(then, () => undefined);
 }
 
-// `begun` returns how many runs the page's own player has begun.
-function createWires(deps: Deps, begun: () => number): Controller {
+// `begun` returns how many runs the page's own player has begun, and `skipped` whether the visitor
+// skipped the current one.
+function createWires(deps: Deps, begun: () => number, skipped: () => boolean): Controller {
   let svg: SVGSVGElement | null = null;
   let layer: HTMLDivElement | null = null;
   let dots: HTMLDivElement | null = null;
@@ -335,7 +336,7 @@ function createWires(deps: Deps, begun: () => number): Controller {
   }
 
   function start(spec: TicketSpec): void {
-    if (!moving() || layer === null || dots === null) return;
+    if (!moving() || skipped() || layer === null || dots === null) return;
     const d = paths.get(spec.wire)?.getAttribute("d");
     const lit = litFor(spec.wire, spec.signal);
     if (d === undefined || d === null || lit === null) return;
@@ -584,7 +585,10 @@ function createWires(deps: Deps, begun: () => number): Controller {
 
 export function Wires(props: Deps): ReactNode {
   const stage = useStage();
-  const [controller] = useState(() => createWires(props, () => stage.snapshot().runs));
+  const [controller] = useState(() => {
+    const runs = (): number => stage.snapshot().runs;
+    return createWires(props, runs, () => runs() > 0 && !stage.snapshot().typing);
+  });
   const svgRef = useRef<SVGSVGElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
 
