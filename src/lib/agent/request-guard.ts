@@ -151,10 +151,9 @@ function checkJson(request: Request): RequestRefusal | null {
   return null;
 }
 
-// The header the per-IP limit reads on a deployment. Vercel documents that it overwrites
-// `x-forwarded-for` to prevent spoofing, but not that it does the same for this header, so check on
-// your deployment that a value sent by a visitor is replaced. Anything that is not exactly one
-// address is refused, because a guess could put every such request in one bucket or in none.
+// The header the per-IP limit reads on a deployment. Vercel replaces a value sent by a visitor, as a
+// test on a deployment confirmed in December 2026. Anything that is not exactly one address is
+// refused, because a guess could put every such request in one bucket or in none.
 const CLIENT_IP_HEADER = "x-vercel-forwarded-for";
 const IPV4 =
   /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$/;
