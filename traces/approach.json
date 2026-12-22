@@ -1,0 +1,624 @@
+{
+  "queryId": "approach",
+  "recordedAt": "2026-12-22",
+  "model": "claude-sonnet-5-5",
+  "prompt": "How does Robin approach a project?",
+  "events": [
+    {
+      "type": "run-start",
+      "seq": 0,
+      "atMs": 0,
+      "runId": "1549cb28-f40c-4f56-82e9-1ce26f4b9d51",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "How does Robin approach a project?",
+      "queryId": "approach"
+    },
+    {
+      "type": "gate-result",
+      "seq": 1,
+      "atMs": 0,
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "34 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: robin, project"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "type": "context-ready",
+      "seq": 2,
+      "atMs": 0,
+      "promptChars": 34,
+      "toolCount": 6
+    },
+    {
+      "type": "step-start",
+      "seq": 3,
+      "atMs": 1053,
+      "step": 1
+    },
+    {
+      "type": "tool-call",
+      "seq": 4,
+      "atMs": 1823,
+      "callId": "toolu_01ScB7tyScCbVbC2R31Aw3UJ",
+      "step": 1,
+      "tool": "get_about",
+      "input": {
+        "fields": ["principles", "story"]
+      }
+    },
+    {
+      "type": "tool-call",
+      "seq": 5,
+      "atMs": 1937,
+      "callId": "toolu_01JYsmd1KoeFghQPGZ9sQpJF",
+      "step": 1,
+      "tool": "get_projects",
+      "input": {
+        "detail": true
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 6,
+      "atMs": 1941,
+      "callId": "toolu_01ScB7tyScCbVbC2R31Aw3UJ",
+      "tool": "get_about",
+      "summary": "story · 5 principles",
+      "durationMs": 0,
+      "itemCount": 2,
+      "sourceIds": [
+        "about",
+        "principle-accessible",
+        "principle-contract",
+        "principle-sources",
+        "principle-automate",
+        "principle-measure"
+      ]
+    },
+    {
+      "type": "block",
+      "seq": 7,
+      "atMs": 1941,
+      "block": {
+        "card": "story",
+        "id": "toolu_01ScB7tyScCbVbC2R31Aw3UJ-0",
+        "sourceIds": ["about"],
+        "sample": false,
+        "story": "Robin Vale is a fictional engineer who shows how this template reads with real content. In this story, Robin started in 2016 building booking tools for a small ferry company, moved on to design systems and customer portals, and now works as a staff engineer on systems where people and AI agents share the same data. Robin likes to start from the question a user asks and work back to the data that answers it."
+      }
+    },
+    {
+      "type": "block",
+      "seq": 8,
+      "atMs": 1941,
+      "block": {
+        "card": "principles",
+        "id": "toolu_01ScB7tyScCbVbC2R31Aw3UJ-1",
+        "sourceIds": [
+          "about",
+          "principle-accessible",
+          "principle-contract",
+          "principle-sources",
+          "principle-automate",
+          "principle-measure"
+        ],
+        "sample": false,
+        "principles": [
+          {
+            "id": "principle-accessible",
+            "text": "If the keyboard cannot do it, it is not finished."
+          },
+          {
+            "id": "principle-contract",
+            "text": "Agree on the shape of the data before drawing the screen."
+          },
+          {
+            "id": "principle-sources",
+            "text": "An answer without a source is a guess."
+          },
+          {
+            "id": "principle-automate",
+            "text": "Write the checklist first, then turn it into a script."
+          },
+          {
+            "id": "principle-measure",
+            "text": "Measure first, change one thing, then measure again."
+          }
+        ]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 9,
+      "atMs": 1942,
+      "callId": "toolu_01JYsmd1KoeFghQPGZ9sQpJF",
+      "tool": "get_projects",
+      "summary": "7 projects",
+      "durationMs": 0,
+      "itemCount": 7,
+      "sourceIds": [
+        "project-agent",
+        "project-knowledge-base",
+        "project-booking-migration",
+        "project-reporting-portal",
+        "project-component-libraries",
+        "project-storefronts",
+        "project-marketing-sites"
+      ]
+    },
+    {
+      "type": "block",
+      "seq": 10,
+      "atMs": 1942,
+      "block": {
+        "card": "project",
+        "id": "toolu_01JYsmd1KoeFghQPGZ9sQpJF-0",
+        "sourceIds": ["project-agent"],
+        "sample": false,
+        "title": "agent://robin-vale",
+        "where": "Personal project · AI portfolio",
+        "role": "Architect and builder",
+        "year": "2026",
+        "text": "Next.js on Vercel with the AI SDK and Claude. A gate screens each question, every answer is checked against what the tools returned, runs are recorded and replayed with the same events as live ones, and a contact message is sent only after the visitor approves the draft.",
+        "figures": [],
+        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 11,
+      "atMs": 1942,
+      "block": {
+        "card": "project",
+        "id": "toolu_01JYsmd1KoeFghQPGZ9sQpJF-1",
+        "sourceIds": ["project-knowledge-base"],
+        "sample": false,
+        "title": "Harbour handbook assistant",
+        "where": "Ferry network · internal assistant",
+        "role": "Architect and builder",
+        "year": "2025",
+        "text": "Robin built the pipeline from document import to search and the agent on top of it. The hard part was tables: splitting them by page lost their headings, so each row now carries its own. A set of 120 real crew questions runs on every change, and a drop in correct sources blocks the release.",
+        "figures": [],
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 12,
+      "atMs": 1942,
+      "block": {
+        "card": "project",
+        "id": "toolu_01JYsmd1KoeFghQPGZ9sQpJF-2",
+        "sourceIds": ["project-booking-migration"],
+        "sample": false,
+        "title": "Booking site migration",
+        "where": "Ferry network · online booking",
+        "role": "Staff engineer",
+        "year": "2024",
+        "text": "A proxy sent each route to the old or the new site, so every step could be undone in a minute. The team agreed on the API contract first and built both sides against it. Search pages moved first because they had the most traffic and no payment risk; checkout moved last.",
+        "figures": [],
+        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 13,
+      "atMs": 1942,
+      "block": {
+        "card": "project",
+        "id": "toolu_01JYsmd1KoeFghQPGZ9sQpJF-3",
+        "sourceIds": ["project-reporting-portal"],
+        "sample": false,
+        "title": "Energy reporting portal",
+        "where": "Freelance · customer portal",
+        "role": "Full-stack engineer",
+        "year": "2022",
+        "text": "Access rules live in the database as row-level security, so a mistake in a page cannot show another customer's data. Reports are computed overnight and stored, because live queries over two years of meter readings were too slow.",
+        "figures": [],
+        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 14,
+      "atMs": 1942,
+      "block": {
+        "card": "project",
+        "id": "toolu_01JYsmd1KoeFghQPGZ9sQpJF-4",
+        "sourceIds": ["project-component-libraries"],
+        "sample": false,
+        "title": "Tidewater design system",
+        "where": "Product company · design systems",
+        "role": "Senior software engineer",
+        "year": "2021",
+        "text": "Each component has a documented keyboard behaviour and an automated accessibility check. Robin released the library as versioned packages with codemods for breaking changes, because teams upgraded at different speeds.",
+        "figures": [],
+        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 15,
+      "atMs": 1942,
+      "block": {
+        "card": "project",
+        "id": "toolu_01JYsmd1KoeFghQPGZ9sQpJF-5",
+        "sourceIds": ["project-storefronts"],
+        "sample": false,
+        "title": "Independent bookshop storefronts",
+        "where": "Retail · agency work",
+        "role": "Senior software engineer",
+        "year": "2020",
+        "text": "Robin built checkout and stock reservations. Two customers could buy the last copy at once, so a reservation now holds a book for ten minutes and then releases it. Product pages are static and only the stock count loads on demand.",
+        "figures": [],
+        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 16,
+      "atMs": 1942,
+      "block": {
+        "card": "project",
+        "id": "toolu_01JYsmd1KoeFghQPGZ9sQpJF-6",
+        "sourceIds": ["project-marketing-sites"],
+        "sample": false,
+        "title": "Festival launch sites",
+        "where": "Studio work · campaigns",
+        "role": "Frontend engineer",
+        "year": "2019",
+        "text": "Animations ran on transform and opacity only, so they stayed smooth on older phones, and each one had a still version for people who ask for less motion. Heavy scenes loaded only when they came near the screen.",
+        "figures": [],
+        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"]
+      }
+    },
+    {
+      "type": "step-finish",
+      "seq": 17,
+      "atMs": 1948,
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2424,
+        "outputTokens": 145,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "step-start",
+      "seq": 18,
+      "atMs": 4659,
+      "step": 2
+    },
+    {
+      "type": "text-delta",
+      "seq": 19,
+      "atMs": 4659,
+      "text": "Robin's"
+    },
+    {
+      "type": "text-delta",
+      "seq": 20,
+      "atMs": 4660,
+      "text": " approach starts from the user's"
+    },
+    {
+      "type": "text-delta",
+      "seq": 21,
+      "atMs": 4662,
+      "text": " question and works back to the data."
+    },
+    {
+      "type": "text-delta",
+      "seq": 22,
+      "atMs": 4662,
+      "text": " Robin also f"
+    },
+    {
+      "type": "text-delta",
+      "seq": 23,
+      "atMs": 4663,
+      "text": "ixes the shape of that"
+    },
+    {
+      "type": "text-delta",
+      "seq": 24,
+      "atMs": 4663,
+      "text": " data before design"
+    },
+    {
+      "type": "text-delta",
+      "seq": 25,
+      "atMs": 4663,
+      "text": "ing any"
+    },
+    {
+      "type": "text-delta",
+      "seq": 26,
+      "atMs": 4663,
+      "text": " screen ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 27,
+      "atMs": 4664,
+      "text": "about"
+    },
+    {
+      "type": "text-delta",
+      "seq": 28,
+      "atMs": 4664,
+      "text": "]"
+    },
+    {
+      "type": "text-delta",
+      "seq": 29,
+      "atMs": 4664,
+      "text": ". One"
+    },
+    {
+      "type": "text-delta",
+      "seq": 30,
+      "atMs": 4664,
+      "text": " principle states"
+    },
+    {
+      "type": "text-delta",
+      "seq": 31,
+      "atMs": 4665,
+      "text": " it direct"
+    },
+    {
+      "type": "text-delta",
+      "seq": 32,
+      "atMs": 4665,
+      "text": "ly: \"Agree on the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 33,
+      "atMs": 4665,
+      "text": " shape of the data before draw"
+    },
+    {
+      "type": "text-delta",
+      "seq": 34,
+      "atMs": 4665,
+      "text": "ing the screen\" [principle"
+    },
+    {
+      "type": "text-delta",
+      "seq": 35,
+      "atMs": 4665,
+      "text": "-contract].\n\nThe"
+    },
+    {
+      "type": "text-delta",
+      "seq": 36,
+      "atMs": 4666,
+      "text": " booking migration shows this in"
+    },
+    {
+      "type": "text-delta",
+      "seq": 37,
+      "atMs": 4667,
+      "text": " practice. The"
+    },
+    {
+      "type": "text-delta",
+      "seq": 38,
+      "atMs": 4667,
+      "text": " team agreed the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 39,
+      "atMs": 4667,
+      "text": " API contract first and built both s"
+    },
+    {
+      "type": "text-delta",
+      "seq": 40,
+      "atMs": 4668,
+      "text": "ides against it. A"
+    },
+    {
+      "type": "text-delta",
+      "seq": 41,
+      "atMs": 4668,
+      "text": " proxy routed each route to"
+    },
+    {
+      "type": "text-delta",
+      "seq": 42,
+      "atMs": 4668,
+      "text": " the old or new site, so any"
+    },
+    {
+      "type": "text-delta",
+      "seq": 43,
+      "atMs": 4668,
+      "text": " step could be undone qu"
+    },
+    {
+      "type": "text-delta",
+      "seq": 44,
+      "atMs": 4668,
+      "text": "ickly. Search pages mo"
+    },
+    {
+      "type": "text-delta",
+      "seq": 45,
+      "atMs": 4669,
+      "text": "ved first because"
+    },
+    {
+      "type": "text-delta",
+      "seq": 46,
+      "atMs": 4669,
+      "text": " they had the most traffic and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 47,
+      "atMs": 4669,
+      "text": " no payment risk,"
+    },
+    {
+      "type": "text-delta",
+      "seq": 48,
+      "atMs": 4669,
+      "text": " and checkout moved last ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 49,
+      "atMs": 4669,
+      "text": "project-booking-migration]."
+    },
+    {
+      "type": "text-delta",
+      "seq": 50,
+      "atMs": 4670,
+      "text": "\n\nRobin also measures and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 51,
+      "atMs": 4670,
+      "text": " checks the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 52,
+      "atMs": 4670,
+      "text": " work. The handbook assist"
+    },
+    {
+      "type": "text-delta",
+      "seq": 53,
+      "atMs": 4671,
+      "text": "ant runs 120 real cr"
+    },
+    {
+      "type": "text-delta",
+      "seq": 54,
+      "atMs": 4672,
+      "text": "ew questions on every change, and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 55,
+      "atMs": 4672,
+      "text": " a drop in correct sources"
+    },
+    {
+      "type": "text-delta",
+      "seq": 56,
+      "atMs": 4672,
+      "text": " blocks the release [project-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 57,
+      "atMs": 4672,
+      "text": "knowledge-base]."
+    },
+    {
+      "type": "text-delta",
+      "seq": 58,
+      "atMs": 4672,
+      "text": " That"
+    },
+    {
+      "type": "text-delta",
+      "seq": 59,
+      "atMs": 4672,
+      "text": " fits the principle \"An answ"
+    },
+    {
+      "type": "text-delta",
+      "seq": 60,
+      "atMs": 4673,
+      "text": "er without a source is a guess"
+    },
+    {
+      "type": "text-delta",
+      "seq": 61,
+      "atMs": 4673,
+      "text": "\" [principle-sources]."
+    },
+    {
+      "type": "step-finish",
+      "seq": 62,
+      "atMs": 4674,
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 4174,
+        "outputTokens": 258,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "eval-result",
+      "seq": 63,
+      "atMs": 4675,
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "2 outputs and 9 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited about, principle-contract, project-booking-migration, project-knowledge-base, principle-sources; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "2 tool results"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 258 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "type": "run-finish",
+      "seq": 64,
+      "atMs": 4675,
+      "usage": {
+        "inputTokens": 6598,
+        "outputTokens": 403,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 4675
+    }
+  ]
+}

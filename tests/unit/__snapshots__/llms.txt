@@ -1,0 +1,104 @@
+# Robin Vale
+
+> Staff engineer (and a fictional one). Builds web platforms and AI agents end to end, from the interface to the data behind it.
+
+Role: Staff engineer
+Location: Remote · Europe
+
+## Links
+
+- [GitHub](https://github.com/)
+- [LinkedIn](https://www.linkedin.com/)
+- [Source of this site](https://github.com/shubooff/agent-portfolio)
+
+## About
+
+Robin Vale is a fictional engineer who shows how this template reads with real content. In this story, Robin started in 2016 building booking tools for a small ferry company, moved on to design systems and customer portals, and now works as a staff engineer on systems where people and AI agents share the same data. Robin likes to start from the question a user asks and work back to the data that answers it.
+
+Principles:
+
+- [principle-accessible] If the keyboard cannot do it, it is not finished.
+- [principle-contract] Agree on the shape of the data before drawing the screen.
+- [principle-sources] An answer without a source is a guess.
+- [principle-automate] Write the checklist first, then turn it into a script.
+- [principle-measure] Measure first, change one thing, then measure again.
+
+Now: Job: staff engineer at a (fictional) ferry network · Personal: a trail planner and a reading agent
+
+Availability: Write through the form or by email
+
+## Skills
+
+- [skill-ai-systems] AI systems: Agent design (strong), MCP servers (strong), Claude API (strong), Retrieval and vector search (strong), Evals (strong), Fine-tuning (learning) · proof: project-agent, project-knowledge-base
+- [skill-architecture] Architecture: Frontend architecture (expert), Step-by-step migrations (strong), API and schema design (strong), System design (strong), AI architecture (working), Event-driven systems (learning) · proof: project-booking-migration, project-agent, project-knowledge-base
+- [skill-backend] Backend and APIs: Node.js (strong), PostgreSQL (strong), REST and OpenAPI (strong), GraphQL (working), OAuth 2.0 / OIDC (working), Drizzle (working), Go (learning) · proof: project-reporting-portal, project-booking-migration, project-storefronts
+- [skill-frontend] Frontend: React (expert), TypeScript (expert), Next.js (expert), Accessibility (WCAG 2.2 AA) (strong), Design systems (strong), Tailwind CSS (strong), Animation (strong) · proof: project-storefronts, project-marketing-sites, project-component-libraries, project-agent
+- [skill-platform] Platform: Vercel (strong), CI/CD (strong), Docker (working), AWS (working), Terraform (learning) · proof: project-storefronts, project-agent, project-reporting-portal
+
+## Projects
+
+### [project-agent] agent://robin-vale
+
+- Where: Personal project · AI portfolio
+- Role: Architect and builder
+- Year: 2026
+- Summary: This site: an agent that answers questions about Robin from a folder of content files, shows every step of its run as it happens, and serves the same tools to other agents as a remote MCP server.
+
+### [project-knowledge-base] Harbour handbook assistant
+
+- Where: Ferry network · internal assistant
+- Role: Architect and builder
+- Year: 2025
+- Summary: An assistant that answers crew questions from the operations handbook. Every answer links to the page it came from, and people only get answers from documents they are allowed to open.
+
+### [project-booking-migration] Booking site migration
+
+- Where: Ferry network · online booking
+- Role: Staff engineer
+- Year: 2024
+- Summary: Robin led the move of a booking site from a single old application to Next.js, one route at a time, while the old site kept selling tickets.
+
+### [project-reporting-portal] Energy reporting portal
+
+- Where: Freelance · customer portal
+- Role: Full-stack engineer
+- Year: 2022
+- Summary: A portal where building managers see their energy use, and each customer sees only their own buildings. Robin designed and built it alone, from the database to the deployment.
+
+### [project-component-libraries] Tidewater design system
+
+- Where: Product company · design systems
+- Role: Senior software engineer
+- Year: 2021
+- Summary: A component library shared by four product teams, with design tokens for two brands, so new screens started from accessible parts instead of copies.
+
+### [project-storefronts] Independent bookshop storefronts
+
+- Where: Retail · agency work
+- Role: Senior software engineer
+- Year: 2020
+- Summary: Storefronts for a group of independent bookshops: shared code, one theme per shop, with search, checkout and click-and-collect.
+
+### [project-marketing-sites] Festival launch sites
+
+- Where: Studio work · campaigns
+- Role: Frontend engineer
+- Year: 2019
+- Summary: Launch sites for music and film festivals, built around motion: scroll-driven scenes, page transitions and a programme that editors changed in a headless CMS.
+
+## Roles
+
+- [role-ai-engineer] AI engineer · 2025–now · agents, retrieval, evals and MCP servers · proof: project-agent, project-knowledge-base
+- [role-solutions-architect] Solutions architect · 2024–now · web platforms, data access and AI systems · proof: project-agent, project-knowledge-base, project-booking-migration
+- [role-full-stack] Full-stack engineer · 2016–now · React, Next.js, Node.js and PostgreSQL, storefronts to portals · proof: project-storefronts, project-booking-migration, project-reporting-portal, project-component-libraries
+
+## Lab
+
+- [lab-reading-agent] Reading agent · building · An agent that keeps notes on books and papers, links each note to the passage it came from, and asks a question about an old one every morning.
+- [lab-trail-planner] Trail planner · building · A route planner for day hikes that works offline: maps are packed per region, and the plan says when the last bus back leaves. · https://example.com/trail-planner
+
+## Machine access
+
+- MCP server (Streamable HTTP, read only): /api/mcp · tools: get_about, get_skills, get_projects, get_roles, get_lab
+- Résumé, plain HTML: /resume
+- This content as Markdown: request / with `Accept: text/markdown`

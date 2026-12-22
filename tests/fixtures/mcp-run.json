@@ -1,0 +1,53 @@
+{
+  "queryId": "mcp-skills",
+  "recordedAt": "2026-12-03",
+  "model": null,
+  "prompt": "tools/call get_skills",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "mcp-1",
+      "mode": "replay",
+      "source": "mcp",
+      "prompt": "tools/call get_skills",
+      "queryId": "mcp-skills"
+    },
+    {
+      "seq": 1,
+      "atMs": 3,
+      "type": "tool-call",
+      "callId": "c1",
+      "step": null,
+      "tool": "get_skills",
+      "input": {
+        "area": "AI systems"
+      }
+    },
+    {
+      "seq": 2,
+      "atMs": 44,
+      "type": "tool-result",
+      "callId": "c1",
+      "tool": "get_skills",
+      "summary": "1 area · 6 skills",
+      "durationMs": 41,
+      "itemCount": 1,
+      "sourceIds": ["skill-ai-systems", "project-agent", "project-knowledge-base"]
+    },
+    {
+      "seq": 3,
+      "atMs": 46,
+      "type": "run-finish",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "steps": 0,
+        "finishReason": null
+      },
+      "totalMs": 46
+    }
+  ]
+}

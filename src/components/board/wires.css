@@ -1,0 +1,120 @@
+/* The look of the wires and the tickets, which the Wires island draws. Their layers are placed
+   in board.css. */
+@layer components {
+  /* The signal colour, from the island's `data-k`. */
+  .wires [data-k="eval"],
+  .tickets [data-k="eval"] {
+    --k: var(--color-signal-eval);
+  }
+  .wires [data-k="context"],
+  .tickets [data-k="context"] {
+    --k: var(--color-signal-context);
+  }
+  .wires [data-k="tool"],
+  .tickets [data-k="tool"] {
+    --k: var(--color-signal-tool);
+  }
+  .wires [data-k="hitl"],
+  .tickets [data-k="hitl"] {
+    --k: var(--color-signal-hitl);
+  }
+  .wires [data-k="agent"],
+  .tickets [data-k="agent"] {
+    --k: var(--color-signal-agent);
+  }
+
+  /* A wire at rest. Every path has `pathLength="1"`, which keeps lengths out of the animations. */
+  .wire {
+    fill: none;
+    stroke: var(--color-border-subtle);
+    stroke-width: var(--stroke-wire);
+  }
+  /* A lit wire: a second path over the first, drawn by animating `stroke-dashoffset`, then left
+     as a faint trail. */
+  .wire--lit {
+    stroke: var(--k);
+    stroke-width: var(--stroke-wire-lit);
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  /* The heartbeat's segment of light, 18% of its wire. */
+  .wire--ghost {
+    stroke: var(--k);
+    stroke-width: var(--stroke-wire-lit);
+    stroke-linecap: round;
+    stroke-dasharray: 0.18 1;
+    opacity: var(--opacity-heartbeat);
+  }
+
+  /* The wires draw in only after the board has assembled. */
+  html[data-boot] .wires,
+  html[data-boot] .tickets {
+    visibility: hidden;
+  }
+
+  /* A ticket: a 0 × 0 point moved along its wire's `offset-path`. Hidden outside its flight, so
+     it is not seen during its delay. */
+  .ticket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    offset-rotate: 0deg;
+    opacity: 0;
+  }
+  .ticket__dot {
+    position: absolute;
+    left: calc(var(--value-ticket-dot-r) * -1px);
+    top: calc(var(--value-ticket-dot-r) * -1px);
+    width: calc(var(--value-ticket-dot-r) * 2px);
+    height: calc(var(--value-ticket-dot-r) * 2px);
+    border-radius: 50%;
+    background: var(--k);
+  }
+  .ticket[data-small] .ticket__dot {
+    left: -3px;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+  }
+  /* The label sits above the dot, one lane higher per ticket already in flight. */
+  .ticket__label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, calc(-100% - 10px - var(--lane, 0) * var(--value-ticket-lane)));
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 4px 9px 5px;
+    border: var(--border-hairline) solid var(--k);
+    border-radius: var(--radius-chip);
+    background: var(--color-bg-elevated);
+    box-shadow: var(--shadow-ticket);
+    white-space: nowrap;
+  }
+  .ticket__label[data-back] {
+    background: color-mix(in srgb, var(--k) 14%, var(--color-bg-elevated));
+  }
+  .ticket__1 {
+    font-family: var(--type-mono-ticket-font-family);
+    font-size: var(--type-mono-ticket-font-size);
+    line-height: var(--type-mono-ticket-line-height);
+    font-weight: var(--type-mono-ticket-font-weight);
+    letter-spacing: var(--type-mono-ticket-letter-spacing);
+    color: var(--color-text-primary);
+  }
+  .ticket__1 em {
+    font-style: normal;
+    color: var(--k);
+    margin-right: 6px;
+  }
+  .ticket__2 {
+    font: 400 10px/13px var(--font-mono);
+    color: var(--color-text-muted);
+    max-width: 44ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

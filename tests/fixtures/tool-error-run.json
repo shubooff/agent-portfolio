@@ -1,0 +1,222 @@
+{
+  "queryId": "work",
+  "recordedAt": "2026-12-03",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What kind of work has Robin done?",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "tool-error-1",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What kind of work has Robin done?",
+      "queryId": "work"
+    },
+    {
+      "seq": 1,
+      "atMs": 820,
+      "type": "gate-result",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "33 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: work, robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "atMs": 1150,
+      "type": "context-ready",
+      "promptChars": 33,
+      "toolCount": 6
+    },
+    {
+      "seq": 3,
+      "atMs": 1170,
+      "type": "step-start",
+      "step": 1
+    },
+    {
+      "seq": 4,
+      "atMs": 1900,
+      "type": "tool-call",
+      "callId": "c1",
+      "step": 1,
+      "tool": "get_projects",
+      "input": {
+        "role": "architect"
+      }
+    },
+    {
+      "seq": 5,
+      "atMs": 1910,
+      "type": "tool-call",
+      "callId": "c2",
+      "step": 1,
+      "tool": "get_roles",
+      "input": {
+        "role": "solutions architect"
+      }
+    },
+    {
+      "seq": 6,
+      "atMs": 2210,
+      "type": "tool-error",
+      "callId": "c1",
+      "tool": "get_projects",
+      "message": "get_projects did not answer: the projects index could not be read",
+      "durationMs": 310
+    },
+    {
+      "seq": 7,
+      "atMs": 2290,
+      "type": "tool-result",
+      "callId": "c2",
+      "tool": "get_roles",
+      "summary": "1 role",
+      "durationMs": 380,
+      "itemCount": 1,
+      "sourceIds": [
+        "role-solutions-architect",
+        "project-agent",
+        "project-knowledge-base",
+        "project-booking-migration"
+      ]
+    },
+    {
+      "seq": 8,
+      "atMs": 2310,
+      "type": "step-finish",
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2290,
+        "outputTokens": 88,
+        "cachedInputTokens": 1840
+      }
+    },
+    {
+      "seq": 9,
+      "atMs": 2320,
+      "type": "step-start",
+      "step": 2
+    },
+    {
+      "seq": 10,
+      "atMs": 3900,
+      "type": "text-delta",
+      "text": "Robin works as a solutions architect on web platforms, data access and AI systems [role-solutions-architect]."
+    },
+    {
+      "seq": 11,
+      "atMs": 4300,
+      "type": "block",
+      "block": {
+        "card": "role",
+        "id": "c2-0",
+        "sourceIds": [
+          "role-solutions-architect",
+          "project-agent",
+          "project-knowledge-base",
+          "project-booking-migration"
+        ],
+        "sample": false,
+        "title": "Solutions architect",
+        "period": {
+          "from": "2024",
+          "to": null
+        },
+        "scope": "web platforms, data access and AI systems",
+        "proof": [
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          },
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "atMs": 4600,
+      "type": "step-finish",
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 2710,
+        "outputTokens": 142,
+        "cachedInputTokens": 2290
+      }
+    },
+    {
+      "seq": 13,
+      "atMs": 4630,
+      "type": "eval-result",
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "1 output and 1 card re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited role-solutions-architect; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "1 tool result · 1 tool error"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 142 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "seq": 14,
+      "atMs": 4650,
+      "type": "run-finish",
+      "usage": {
+        "inputTokens": 5000,
+        "outputTokens": 230,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 4650
+    }
+  ]
+}

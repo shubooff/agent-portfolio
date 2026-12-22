@@ -1,0 +1,107 @@
+/* The MCP and Colophon tabs' own parts. The rows they share with other tabs are in drawer.css. */
+@layer components {
+  .snip {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .snip code {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-chip);
+    background: var(--color-bg-sunken);
+    color: var(--color-text-primary);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--radius-chip);
+    border: var(--border-hairline) solid var(--color-border-active);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+  /* Scoped to the MCP panel: the Trace tab has its own `pre.json`, styled in trace.css. */
+  #panel-mcp .json {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-card);
+    background: var(--color-bg-sunken);
+    color: var(--color-text-muted);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #panel-mcp .json[hidden] {
+    display: none;
+  }
+
+  .rules-h {
+    margin: 0;
+  }
+  .rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 8px;
+  }
+  .rules li {
+    padding: 12px 14px;
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--color-bg-sunken);
+    color: var(--color-text-primary);
+  }
+  /* The rule's number, from the config. */
+  .rules li::before {
+    content: attr(data-rule);
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--type-mono-badge-font-family);
+    font-size: var(--type-mono-badge-font-size);
+    line-height: var(--type-mono-badge-line-height);
+    font-weight: var(--type-mono-badge-font-weight);
+    letter-spacing: 0.06em;
+    color: var(--color-text-faint);
+  }
+  .sig {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-muted);
+    font-family: var(--type-mono-code-font-family);
+    font-size: var(--type-mono-code-font-size);
+    font-weight: var(--type-mono-code-font-weight);
+    line-height: 16px;
+  }
+  .sig__mark {
+    width: 16px;
+    height: 16px;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 767px) {
+    .snip {
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .snip code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: visible;
+    }
+    #panel-mcp .btn {
+      height: 40px;
+    }
+  }
+}

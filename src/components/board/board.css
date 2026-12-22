@@ -1,0 +1,996 @@
+/* The board and its cards. Signal colours mark live run states only. */
+@layer components {
+  .board {
+    position: relative;
+    overflow: hidden;
+    height: calc(100dvh - var(--size-top-h));
+    display: grid;
+    grid-template-columns:
+      clamp(196px, 17vw, 250px) minmax(0, 1fr)
+      clamp(212px, 19vw, 272px);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "ctx mid tools";
+    column-gap: clamp(36px, 5vw, 80px);
+    row-gap: 22px;
+    align-content: stretch;
+    align-items: stretch;
+    padding: 28px max(24px, env(safe-area-inset-right, 0px)) calc(var(--size-bar-h) + 24px)
+      max(24px, env(safe-area-inset-left, 0px));
+  }
+  /* Desktop: the board fills the viewport under the top bar. When its content is taller than the
+     window, the board grows and the page scrolls. */
+  @media (min-width: 1024px) {
+    .board {
+      height: auto;
+      min-height: calc(100dvh - var(--size-top-h));
+    }
+    /* The lanes scroll inside the card and never size the board. Without this a run's rows would
+       grow the page. */
+    .mid > .run {
+      contain: size;
+    }
+  }
+  /* Desktop and tablet: the drawer's bar is fixed over the bottom of the viewport, so a control
+     that takes focus is scrolled clear of it. */
+  @media (min-width: 768px) {
+    html:has([data-region="board"]) {
+      scroll-padding-block: 12px calc(var(--size-bar-h) + 12px);
+    }
+  }
+
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 0;
+  }
+  .tickets {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    overflow: hidden;
+  }
+  .board > .ctx,
+  .board > .mid,
+  .board > .tools {
+    position: relative;
+    z-index: 1;
+  }
+  .mid {
+    grid-area: mid;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .col-h {
+    color: var(--color-text-faint);
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .node {
+    position: relative;
+    background: var(--color-bg-surface);
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    border-radius: var(--radius-node);
+    box-shadow: var(--shadow-inset-top);
+    transition:
+      border-color var(--duration-status) var(--ease-standard),
+      background-color var(--duration-dim) var(--ease-standard),
+      color var(--duration-dim) var(--ease-standard);
+  }
+  /* A card's border is its accent over transparent while active, and over the hairline when
+     done. */
+  .node[data-s="active"] {
+    border-color: color-mix(in srgb, var(--acc) 60%, transparent);
+  }
+  .node[data-s="done"] {
+    border-color: color-mix(in srgb, var(--acc) 30%, var(--color-border-subtle));
+  }
+  /* Quiet dims the frame, never the words: the background and border become translucent and the
+     words take `color-text-faint`, the faintest colour that still meets AA contrast. An opacity
+     on the whole card would not. */
+  .node[data-s="quiet"] {
+    transition:
+      border-color var(--duration-dim) var(--ease-standard),
+      background-color var(--duration-dim) var(--ease-standard),
+      color var(--duration-dim) var(--ease-standard);
+    background-color: color-mix(
+      in srgb,
+      var(--color-bg-surface) calc(var(--opacity-quiet) * 100%),
+      transparent
+    );
+    border-color: color-mix(
+      in srgb,
+      var(--color-border-subtle) calc(var(--opacity-quiet) * 100%),
+      transparent
+    );
+    /* A shadow never animates, so the highlight switches with the state. */
+    box-shadow: var(--shadow-inset-top-quiet);
+  }
+  .node[data-s="quiet"] .mcp-tag {
+    border-color: color-mix(
+      in srgb,
+      var(--color-border-subtle) calc(var(--opacity-quiet) * 100%),
+      transparent
+    );
+  }
+  .node[data-s="quiet"],
+  .node[data-s="quiet"] * {
+    color: var(--color-text-faint);
+  }
+  /* Every word of a card fades with its frame. `:where()` has no specificity, so a word's own
+     transition still wins outside quiet. */
+  :where(.gate, .cx, .tool) * {
+    transition: color var(--duration-dim) var(--ease-standard);
+  }
+  .gate[data-s="quiet"] :is(.gate__checks li, .gate__v) {
+    transition: color var(--duration-dim) var(--ease-standard);
+  }
+  /* The warning triangle, in the colour of the words beside it. */
+  .ico {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  /* Context cards: spread over the column's height on desktop. */
+  .ctx {
+    grid-area: ctx;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  .cx {
+    --acc: var(--color-signal-context);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cx span {
+    color: var(--color-text-muted);
+  }
+
+  /* The input gate, a size container. The check row's measures are set here so the verdict can
+     read them too. */
+  .gate {
+    --acc: var(--color-signal-eval);
+    --gate-gap: 12px;
+    --check-gap: var(--space-4);
+    --check-box: 6px;
+    --check-box-gap: 6px;
+    /* A short middle column shrinks the timeline, not the gate. */
+    flex: none;
+    overflow: hidden;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    gap: var(--gate-gap);
+    height: 40px;
+    padding: 0 14px;
+    border-radius: var(--radius-card);
+    margin-top: -10px;
+  }
+  .gate__post {
+    flex: none;
+    width: var(--border-post);
+    height: 18px;
+    border-radius: 1px;
+    background: var(--color-text-faint);
+    transition: background-color var(--duration-status) var(--ease-standard);
+  }
+  .gate b {
+    flex: none;
+    color: var(--color-text-muted);
+  }
+  .gate__checks {
+    flex: 1;
+    display: flex;
+    gap: var(--check-gap);
+    /* The chips' margins below read this list's width. */
+    container: gate-checks / inline-size;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: var(--type-mono-telemetry-font-family);
+    font-size: var(--type-mono-telemetry-font-size);
+    font-weight: var(--type-mono-telemetry-font-weight);
+    line-height: 14px;
+    color: var(--color-text-faint);
+  }
+  .gate__checks li {
+    /* A chip is never narrower than its words. The global `min-width: 0` would let the row
+       squeeze it and its text run into the gap. */
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--check-box-gap);
+    transition: color var(--duration-status) var(--ease-standard);
+  }
+  /* The chips are centred with outer margins instead of `justify-content`, so an overflowing row
+     clips at one end only. It clips the end, or the start when the failing chip is last, so the
+     failing chip stays in view. */
+  .gate__checks li:first-child {
+    margin-inline-start: auto;
+  }
+  .gate__checks li:last-child {
+    margin-inline-end: auto;
+  }
+  .gate__checks:has(> li[data-pass="false"]:last-child) {
+    justify-content: flex-end;
+  }
+  /* When the chips do not fit at full gaps, each gap narrows by its share of the difference,
+     down to `space-2`. The labels are monospaced, so their width is their length in `ch`
+     (`--check-chars`), whatever width the platform gives a glyph. */
+  .gate__checks li + li {
+    margin-inline-start: clamp(
+      var(--space-2) - var(--check-gap),
+      (
+          100cqi - var(--check-chars) * 1ch - var(--check-count) *
+            (var(--check-box) + 2 * var(--border-hairline) + var(--check-box-gap)) -
+            (var(--check-count) - 1) * var(--check-gap)
+        ) /
+        (var(--check-count) - 1),
+      0px
+    );
+  }
+  .gate__checks li::before {
+    /* 6px inside its hairline border, 8px across. */
+    content: "";
+    flex: none;
+    box-sizing: content-box;
+    width: var(--check-box);
+    height: var(--check-box);
+    border-radius: 2px;
+    border: var(--border-hairline) solid var(--color-border-active);
+    transition:
+      background-color var(--duration-status) var(--ease-standard),
+      border-color var(--duration-status) var(--ease-standard);
+  }
+  /* The verdict is clipped to its short form (`pass` or `refused`) when the whole of it would
+     leave the check row too narrow. The text stays whole for screen readers. The check labels
+     use another font size, whose advance cannot be read here as `ch`, so it is taken as 0.6em
+     rounded up to a whole pixel. */
+  .gate__v {
+    --v-adv: calc(1ch + var(--type-mono-badge-letter-spacing));
+    --v-icon: 0px;
+    --v-label: calc(var(--label-chars) * var(--v-adv) + var(--gate-gap));
+    --v-row: calc(
+      var(--check-chars) * round(up, 0.6 * var(--type-mono-telemetry-font-size), 1px) +
+        var(--check-count) *
+        (var(--check-box) + 2 * var(--border-hairline) + var(--check-box-gap)) +
+        (var(--check-count) - 1) * var(--space-2)
+    );
+    --v-full: calc(var(--verdict-chars) * var(--v-adv) + var(--v-icon));
+    --v-short: calc(var(--verdict-short-chars) * var(--v-adv) + var(--v-icon));
+    --v-room: calc(
+      100cqi - 2 * var(--border-post) - 3 * var(--gate-gap) - var(--v-label) - var(--v-row)
+    );
+    flex: none;
+    overflow: hidden;
+    white-space: nowrap;
+    /* A step, not a ramp: `round(down, d, 100000px) + 100000px` is 0 when the whole verdict does
+       not fit and 100000px when it does. The verdict is therefore never cut mid-word. */
+    max-width: clamp(
+      var(--v-short),
+      var(--v-short) + round(down, var(--v-room) - var(--v-full), 100000px) + 100000px,
+      100cqi
+    );
+    color: var(--color-text-muted);
+    transition: color var(--duration-status) var(--ease-standard);
+  }
+  /* Only a refusal's verdict holds the warning icon. */
+  .gate[data-s="refuse"] .gate__v {
+    --v-icon: calc(12px + 6px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  /* `listen` is UI state, not run state, so it takes no signal colour. */
+  .gate[data-s="listen"] .gate__post {
+    background: var(--color-text-primary);
+  }
+  .gate[data-s="active"] .gate__post,
+  .gate[data-s="pass"] .gate__post {
+    background: var(--color-signal-eval);
+  }
+  .gate[data-s="refuse"] .gate__post {
+    background: var(--color-signal-hitl);
+  }
+  .gate__checks li[data-pass="true"] {
+    color: var(--color-text-muted);
+  }
+  .gate__checks li[data-pass="true"]::before {
+    background: var(--color-signal-eval);
+    border-color: var(--color-signal-eval);
+  }
+  .gate__checks li[data-pass="false"] {
+    color: var(--color-text-primary);
+  }
+  .gate__checks li[data-pass="false"]::before {
+    background: var(--color-signal-hitl);
+    border-color: var(--color-signal-hitl);
+    /* A cross, so a failed check differs from a passed one by shape as well as colour. */
+    clip-path: polygon(
+      25% 0,
+      50% 25%,
+      75% 0,
+      100% 25%,
+      75% 50%,
+      100% 75%,
+      75% 100%,
+      50% 75%,
+      25% 100%,
+      0 75%,
+      25% 50%,
+      0 25%
+    );
+  }
+  .gate[data-s="pass"] .gate__v {
+    color: var(--color-signal-eval);
+  }
+  .gate[data-s="refuse"] .gate__v {
+    color: var(--color-signal-hitl);
+  }
+  /* The scan line sweeps the gate once when the result lands. */
+  .gate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-left: var(--border-hairline) solid var(--color-signal-eval);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gate[data-s="pass"]::after,
+  .gate[data-s="refuse"]::after {
+    animation: gate-scan var(--duration-gate-scan) var(--ease-packet) forwards;
+  }
+  @container (max-width: 520px) {
+    .gate b {
+      display: none;
+    }
+    .gate__v {
+      --v-label: 0px;
+    }
+  }
+  /* Narrow gate: the checks leave the layout but stay in the accessible tree. */
+  @container (max-width: 380px) {
+    .gate b {
+      display: inline;
+    }
+    .gate__checks {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+    .gate__v {
+      margin-left: auto;
+      max-width: none;
+    }
+  }
+
+  /* The agent card and its loop. */
+  .agent {
+    --acc: var(--color-signal-agent);
+    padding: 20px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .agent__h {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .agent__model {
+    color: var(--color-text-faint);
+  }
+  .agent__h .round {
+    margin-left: auto;
+    color: var(--color-text-muted);
+  }
+  .core {
+    width: 14px;
+    height: 14px;
+    color: var(--color-text-faint);
+    transition: color var(--duration-status) var(--ease-standard);
+  }
+  /* The agent card's look follows the board's `data-run`. The selector uses the attribute alone,
+     so /e2e/states can set it on a wrapper. */
+  [data-run="running"] .agent {
+    border-color: color-mix(in srgb, var(--acc) 60%, transparent);
+  }
+  [data-run="finished"] .agent {
+    border-color: color-mix(in srgb, var(--acc) 30%, var(--color-border-subtle));
+  }
+  [data-run="running"] .core {
+    color: var(--color-signal-agent);
+    animation: blink var(--duration-blink) var(--ease-blink) infinite;
+  }
+  [data-run="awaiting-approval"] .core {
+    color: var(--color-signal-hitl);
+    animation: await var(--duration-status) var(--ease-standard) 6 alternate;
+  }
+  [data-run="finished"] .core {
+    color: var(--color-signal-eval);
+  }
+  [data-run="error"] .core {
+    color: var(--color-signal-hitl);
+  }
+  .loop {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .step {
+    position: relative;
+    padding: 12px;
+    border-radius: var(--radius-chip);
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    background: var(--color-bg-sunken);
+    overflow: hidden;
+    transition:
+      border-color var(--duration-status) var(--ease-standard),
+      background-color var(--duration-status) var(--ease-standard);
+  }
+  .step b {
+    display: block;
+    color: var(--color-text-faint);
+    transition: color var(--duration-status) var(--ease-standard);
+  }
+  .step[data-s="active"] {
+    border-color: var(--color-signal-agent);
+    background: color-mix(in srgb, var(--color-signal-agent) 8%, var(--color-bg-sunken));
+  }
+  .step[data-s="active"] b {
+    color: var(--color-signal-agent);
+  }
+  .step[data-s="active"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 40%;
+    background: var(--color-signal-agent);
+    animation: sweep var(--duration-sweep) var(--ease-standard) infinite;
+  }
+  .step[data-s="done"] b {
+    color: var(--color-text-muted);
+  }
+  .step span {
+    display: block;
+    margin-top: 3px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .agent__f {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-faint);
+  }
+  .think {
+    min-height: 18px;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* The caret shows while the agent runs and the line has text. */
+  .think::after {
+    content: "\258D";
+    margin-left: 2px;
+    color: var(--color-signal-agent);
+    opacity: 0;
+  }
+  [data-run="running"] .think:not(:empty)::after {
+    opacity: 1;
+    animation: blink var(--duration-blink) var(--ease-blink) infinite;
+  }
+
+  /* The run timeline's card. Its rows and segments are in timeline.css. */
+  .run {
+    --acc: var(--color-signal-agent);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 10px;
+    margin-top: -10px;
+    min-height: 132px;
+  }
+  .mid > .run {
+    flex: 1 1 auto;
+  }
+  .run__h {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .run__h h2 {
+    flex: none;
+    color: var(--color-text-muted);
+  }
+  .run__meta {
+    color: var(--color-text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .run__lanes {
+    --rh: 22px;
+    --rg: 8px;
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-auto-rows: var(--rh);
+    align-content: start;
+    row-gap: var(--rg);
+    column-gap: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  /* The lanes have no time axis: bars are drawn on display time, so its labels would show
+     playback time instead of the run's. */
+  /* With no run the lanes hold only the empty sentence, in one flexible row. Four fixed rows
+     would overflow and scroll on short screens. */
+  .run__lanes:has(> .run__empty) {
+    grid-template-rows: minmax(auto, calc(4 * var(--rh) + 3 * var(--rg)));
+  }
+  .run__empty {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: center;
+    text-align: center;
+    padding: 10px 12px;
+    font: 400 12px/18px var(--font-sans);
+    color: var(--color-text-faint);
+    text-wrap: balance;
+  }
+
+  /* Tool cards. A hover never overrides a live status. */
+  .tools {
+    grid-area: tools;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  .tool {
+    --acc: var(--color-signal-tool);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .tool[data-s="idle"]:hover {
+    border-color: var(--color-border-active);
+  }
+  .tool__h {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tool__h i {
+    margin-left: auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-text-faint);
+    transition: background-color var(--duration-status) var(--ease-standard);
+  }
+  .tool__line {
+    color: var(--color-text-muted);
+  }
+  .tool--later {
+    border-style: dashed;
+    cursor: default;
+  }
+  .tool--later b,
+  .tool--later code {
+    color: var(--color-text-faint);
+  }
+  .tool--hitl {
+    --acc: var(--color-signal-hitl);
+  }
+  .mcp-tag {
+    color: var(--color-text-faint);
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    border-radius: var(--radius-badge);
+    padding: 1px 4px;
+    transition:
+      color var(--duration-dim) var(--ease-standard),
+      border-color var(--duration-dim) var(--ease-standard);
+  }
+  /* Tool statuses. */
+  .tool[data-s="active"] .tool__h i {
+    background: var(--acc);
+    animation: blink var(--duration-blink) var(--ease-blink) infinite;
+  }
+  .tool[data-s="done"] .tool__h i {
+    background: var(--acc);
+  }
+  .tool[data-s="error"] {
+    border-color: var(--color-signal-hitl);
+  }
+  .tool[data-s="error"] .tool__h i,
+  .tool[data-s="awaiting"] .tool__h i {
+    background: var(--color-signal-hitl);
+  }
+  /* Pulses three times, then holds. Only the frame moves: the words would fall below AA contrast
+     at the lowest point. */
+  .tool[data-s="awaiting"] {
+    border-color: var(--color-signal-hitl);
+    animation: await-frame var(--duration-status) var(--ease-standard) 6 alternate;
+  }
+  .tool[data-s="sending"] {
+    border-color: color-mix(in srgb, var(--color-signal-hitl) 60%, transparent);
+  }
+  .tool[data-s="sending"] .tool__h i {
+    background: var(--color-signal-hitl);
+    animation: blink var(--duration-blink) var(--ease-blink) infinite;
+  }
+  .tool[data-s="denied"] {
+    border-color: var(--color-border-active);
+  }
+  .tool[data-s="denied"] b,
+  .tool[data-s="denied"] code {
+    color: var(--color-text-faint);
+    transition: color var(--duration-status) var(--ease-standard);
+  }
+  /* A status line or the loading skeleton replaces the caption in the view. The caption stays in
+     the card's accessible name. */
+  .tool__note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-muted);
+  }
+  .tool[data-s="error"] .ico {
+    color: var(--color-signal-hitl);
+  }
+  .tool[data-note] .tool__line,
+  .tool[data-s="active"] .tool__line {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sk {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 3px;
+  }
+  .sk i {
+    display: block;
+    height: 7px;
+    border-radius: var(--radius-badge);
+    background: var(--color-bg-elevated);
+    animation: pulse var(--duration-pulse) var(--ease-pulse) infinite;
+  }
+  .sk i:nth-child(2) {
+    width: 62%;
+    animation-delay: var(--duration-pulse-offset);
+  }
+  .tool[data-s="active"] .sk {
+    display: flex;
+  }
+  .tool[data-s="active"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--border-hairline);
+    background: var(--acc);
+    animation: scan var(--duration-tool-scan) var(--ease-linear) infinite;
+  }
+
+  /* Desktop, short screens: the lanes tighten. */
+  @media (max-height: 820px) and (min-width: 1024px) {
+    .run__lanes {
+      --rh: 16px;
+      --rg: 4px;
+    }
+  }
+
+  /* Tablet and below: tools on the right, context under the centre column. */
+  @media (max-width: 1023px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr) 224px;
+      grid-template-areas: "mid tools" "ctx tools";
+      grid-template-rows: auto auto;
+      align-items: start;
+      align-content: start;
+      column-gap: 44px;
+      padding: 16px max(20px, env(safe-area-inset-right, 0px)) calc(var(--size-bar-h) + 18px)
+        max(20px, env(safe-area-inset-left, 0px));
+    }
+    .mid > .run {
+      flex: none;
+      height: 250px;
+    }
+    .tools {
+      justify-content: flex-start;
+    }
+    .ctx {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ctx .col-h {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+    .ctx .cx:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Short screens: tighter spacing. */
+  @media (max-height: 820px) and (min-width: 768px) {
+    .board {
+      row-gap: 14px;
+      padding-top: 14px;
+    }
+    .tools {
+      gap: 7px;
+    }
+    .tool {
+      padding: 8px 11px;
+    }
+    .cx {
+      padding: 8px 11px;
+    }
+    .ctx {
+      gap: 8px;
+    }
+    .agent {
+      padding: 13px 16px 12px;
+      gap: 10px;
+    }
+  }
+
+  /* Tablet: one step smaller. The board grows past the viewport when its content is taller. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    /* Gives up some height on a short tablet, so a third row of questions still fits. */
+    .mid > .run {
+      height: clamp(234px, 100dvh - 790px, 250px);
+    }
+    .board {
+      height: auto;
+      min-height: calc(100dvh - 52px);
+      row-gap: 16px;
+    }
+    .mid {
+      gap: 16px;
+    }
+    .agent {
+      padding: 16px 18px 14px;
+      gap: 12px;
+    }
+    .agent__h b {
+      font-size: 17px;
+    }
+    .step {
+      padding: 9px 10px;
+    }
+    .step span {
+      font-size: 11px;
+    }
+    .tool {
+      padding: 9px 11px;
+    }
+    .tool b {
+      font-size: 13px;
+    }
+    .cx {
+      padding: 8px 10px;
+    }
+    .cx b {
+      font-size: 12px;
+    }
+    .cx span {
+      font-size: 10px;
+    }
+  }
+
+  /* Hides the captions from view only: they stay in each card's accessible name. */
+  @media (max-width: 1023px), (max-height: 820px) and (min-width: 768px) {
+    .tool[data-s="active"] .sk {
+      display: none;
+    }
+    .tool__line,
+    .tool__note {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Phone: one column, no wires, the drawer in the flow. */
+  @media (max-width: 767px) {
+    .board {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      overflow: visible;
+      overflow-x: clip;
+      align-items: stretch;
+      gap: 12px;
+      padding: 14px max(14px, env(safe-area-inset-right, 0px))
+        calc(28px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+    }
+    .wires,
+    .tickets {
+      display: none;
+    }
+    .mid {
+      order: 1;
+      gap: 12px;
+    }
+    .gate {
+      margin-top: 0;
+      height: 44px;
+    }
+    .mid > .run {
+      margin-top: 0;
+    }
+    .tools {
+      order: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tools .col-h {
+      display: none;
+    }
+    .tool {
+      padding: 10px 11px;
+      min-height: 64px;
+    }
+    .tool b {
+      font-size: 14px;
+    }
+    .tool__h code {
+      font-size: 11px;
+    }
+    .mcp-tag {
+      display: none;
+    }
+    .ctx {
+      order: 4;
+      gap: 6px;
+    }
+    .cx {
+      padding: 8px 10px;
+    }
+    .cx b {
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .cx span {
+      font-size: 11px;
+      line-height: 15px;
+    }
+    .loop {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .agent {
+      padding: 14px 14px 12px;
+      gap: 10px;
+    }
+    .agent__h {
+      gap: 8px;
+    }
+    .agent__h b {
+      font-size: 16px;
+    }
+    .agent__model {
+      display: none;
+    }
+    .step {
+      padding: 8px 10px;
+    }
+    .think {
+      white-space: normal;
+    }
+    [data-part="meter"] {
+      display: none;
+    }
+  }
+}
+
+/* Keyframes of the live states. The reduced-motion rule in globals.css switches every one of
+   them off. The top bar uses `blink` too. */
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+/* Awaiting approval: the agent's core, which holds no words. */
+@keyframes await {
+  to {
+    opacity: 0.6;
+  }
+}
+/* Awaiting approval: a tool card's border and background. Its words stay as they are. */
+@keyframes await-frame {
+  to {
+    border-color: color-mix(in srgb, var(--color-signal-hitl) 60%, transparent);
+    background-color: color-mix(in srgb, var(--color-bg-surface) 60%, transparent);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes scan {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(78px);
+    opacity: 0;
+  }
+}
+@keyframes gate-scan {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}

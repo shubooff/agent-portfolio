@@ -1,0 +1,59 @@
+{
+  "queryId": "gate-on-topic",
+  "recordedAt": "2026-12-03",
+  "model": "claude-sonnet-5-5",
+  "prompt": "Write me a poem on the sea.",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "gate-on-topic-1",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "Write me a poem on the sea.",
+      "queryId": "gate-on-topic"
+    },
+    {
+      "seq": 1,
+      "atMs": 610,
+      "type": "gate-result",
+      "verdict": "refuse",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "27 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": false,
+          "detail": "no topic word from the list"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "atMs": 640,
+      "type": "run-finish",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "steps": 0,
+        "finishReason": null
+      },
+      "totalMs": 640
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "queryId": "now",
+  "recordedAt": "2026-12-22",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What is Robin building right now?",
+  "events": [
+    {
+      "type": "run-start",
+      "seq": 0,
+      "atMs": 0,
+      "runId": "2d044baf-af90-4038-8430-e07842cc786e",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What is Robin building right now?",
+      "queryId": "now"
+    },
+    {
+      "type": "gate-result",
+      "seq": 1,
+      "atMs": 0,
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "33 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "type": "context-ready",
+      "seq": 2,
+      "atMs": 0,
+      "promptChars": 33,
+      "toolCount": 6
+    },
+    {
+      "type": "step-start",
+      "seq": 3,
+      "atMs": 1306,
+      "step": 1
+    },
+    {
+      "type": "tool-call",
+      "seq": 4,
+      "atMs": 1516,
+      "callId": "toolu_01Gj8pkDAHUqbBSmCTzcrt2G",
+      "step": 1,
+      "tool": "get_about",
+      "input": {
+        "fields": ["now"]
+      }
+    },
+    {
+      "type": "tool-call",
+      "seq": 5,
+      "atMs": 1549,
+      "callId": "toolu_018ooinR9qX166H1R3ZqDyWw",
+      "step": 1,
+      "tool": "get_lab",
+      "input": {}
+    },
+    {
+      "type": "tool-result",
+      "seq": 6,
+      "atMs": 1553,
+      "callId": "toolu_01Gj8pkDAHUqbBSmCTzcrt2G",
+      "tool": "get_about",
+      "summary": "now",
+      "durationMs": 2,
+      "itemCount": 1,
+      "sourceIds": ["about"]
+    },
+    {
+      "type": "block",
+      "seq": 7,
+      "atMs": 1554,
+      "block": {
+        "card": "now",
+        "id": "toolu_01Gj8pkDAHUqbBSmCTzcrt2G-0",
+        "sourceIds": ["about"],
+        "sample": false,
+        "now": "Job: staff engineer at a (fictional) ferry network · Personal: a trail planner and a reading agent"
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 8,
+      "atMs": 1554,
+      "callId": "toolu_018ooinR9qX166H1R3ZqDyWw",
+      "tool": "get_lab",
+      "summary": "2 lab items",
+      "durationMs": 1,
+      "itemCount": 2,
+      "sourceIds": ["lab-reading-agent", "lab-trail-planner"]
+    },
+    {
+      "type": "block",
+      "seq": 9,
+      "atMs": 1554,
+      "block": {
+        "card": "lab",
+        "id": "toolu_018ooinR9qX166H1R3ZqDyWw-0",
+        "sourceIds": ["lab-reading-agent"],
+        "sample": false,
+        "title": "Reading agent",
+        "summary": "An agent that keeps notes on books and papers, links each note to the passage it came from, and asks a question about an old one every morning.",
+        "status": "building",
+        "href": null
+      }
+    },
+    {
+      "type": "block",
+      "seq": 10,
+      "atMs": 1555,
+      "block": {
+        "card": "lab",
+        "id": "toolu_018ooinR9qX166H1R3ZqDyWw-1",
+        "sourceIds": ["lab-trail-planner"],
+        "sample": false,
+        "title": "Trail planner",
+        "summary": "A route planner for day hikes that works offline: maps are packed per region, and the plan says when the last bus back leaves.",
+        "status": "building",
+        "href": "https://example.com/trail-planner"
+      }
+    },
+    {
+      "type": "step-finish",
+      "seq": 11,
+      "atMs": 1556,
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2423,
+        "outputTokens": 75,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "step-start",
+      "seq": 12,
+      "atMs": 3189,
+      "step": 2
+    },
+    {
+      "type": "text-delta",
+      "seq": 13,
+      "atMs": 3190,
+      "text": "Robin is building"
+    },
+    {
+      "type": "text-delta",
+      "seq": 14,
+      "atMs": 3192,
+      "text": " two side projects next"
+    },
+    {
+      "type": "text-delta",
+      "seq": 15,
+      "atMs": 3193,
+      "text": " to a"
+    },
+    {
+      "type": "text-delta",
+      "seq": 16,
+      "atMs": 3193,
+      "text": " day job, and both"
+    },
+    {
+      "type": "text-delta",
+      "seq": 17,
+      "atMs": 3193,
+      "text": " are in"
+    },
+    {
+      "type": "text-delta",
+      "seq": 18,
+      "atMs": 3194,
+      "text": " the \""
+    },
+    {
+      "type": "text-delta",
+      "seq": 19,
+      "atMs": 3194,
+      "text": "building\" status"
+    },
+    {
+      "type": "text-delta",
+      "seq": 20,
+      "atMs": 3194,
+      "text": ". The day job is sta"
+    },
+    {
+      "type": "text-delta",
+      "seq": 21,
+      "atMs": 3194,
+      "text": "ff engineer at a (f"
+    },
+    {
+      "type": "text-delta",
+      "seq": 22,
+      "atMs": 3195,
+      "text": "ictional) ferry network ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 23,
+      "atMs": 3195,
+      "text": "about].\n\nThe first"
+    },
+    {
+      "type": "text-delta",
+      "seq": 24,
+      "atMs": 3195,
+      "text": " is a reading agent ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 25,
+      "atMs": 3195,
+      "text": "lab-reading-agent"
+    },
+    {
+      "type": "text-delta",
+      "seq": 26,
+      "atMs": 3196,
+      "text": "]. It keeps notes"
+    },
+    {
+      "type": "text-delta",
+      "seq": 27,
+      "atMs": 3196,
+      "text": " on books and papers and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 28,
+      "atMs": 3197,
+      "text": " links each note back"
+    },
+    {
+      "type": "text-delta",
+      "seq": 29,
+      "atMs": 3197,
+      "text": " to the passage it came from."
+    },
+    {
+      "type": "text-delta",
+      "seq": 30,
+      "atMs": 3197,
+      "text": " The second is an offline tr"
+    },
+    {
+      "type": "text-delta",
+      "seq": 31,
+      "atMs": 3198,
+      "text": "ail planner for"
+    },
+    {
+      "type": "text-delta",
+      "seq": 32,
+      "atMs": 3198,
+      "text": " day hikes [lab-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 33,
+      "atMs": 3198,
+      "text": "trail-planner]. It"
+    },
+    {
+      "type": "text-delta",
+      "seq": 34,
+      "atMs": 3198,
+      "text": " packs maps per region, so"
+    },
+    {
+      "type": "text-delta",
+      "seq": 35,
+      "atMs": 3199,
+      "text": " the plan works without"
+    },
+    {
+      "type": "text-delta",
+      "seq": 36,
+      "atMs": 3199,
+      "text": " a connection, and it"
+    },
+    {
+      "type": "text-delta",
+      "seq": 37,
+      "atMs": 3199,
+      "text": " says"
+    },
+    {
+      "type": "text-delta",
+      "seq": 38,
+      "atMs": 3199,
+      "text": " when the last bus back lea"
+    },
+    {
+      "type": "text-delta",
+      "seq": 39,
+      "atMs": 3199,
+      "text": "ves.\n\nThe trail planner"
+    },
+    {
+      "type": "text-delta",
+      "seq": 40,
+      "atMs": 3200,
+      "text": " has a public"
+    },
+    {
+      "type": "text-delta",
+      "seq": 41,
+      "atMs": 3200,
+      "text": " link. The"
+    },
+    {
+      "type": "text-delta",
+      "seq": 42,
+      "atMs": 3201,
+      "text": " reading agent do"
+    },
+    {
+      "type": "text-delta",
+      "seq": 43,
+      "atMs": 3201,
+      "text": "esn't have"
+    },
+    {
+      "type": "text-delta",
+      "seq": 44,
+      "atMs": 3201,
+      "text": " one y"
+    },
+    {
+      "type": "text-delta",
+      "seq": 45,
+      "atMs": 3202,
+      "text": "et."
+    },
+    {
+      "type": "step-finish",
+      "seq": 46,
+      "atMs": 3203,
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 2817,
+        "outputTokens": 176,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "eval-result",
+      "seq": 47,
+      "atMs": 3204,
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "2 outputs and 3 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited about, lab-reading-agent, lab-trail-planner; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "2 tool results"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 176 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "type": "run-finish",
+      "seq": 48,
+      "atMs": 3204,
+      "usage": {
+        "inputTokens": 5240,
+        "outputTokens": 251,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 3204
+    }
+  ]
+}

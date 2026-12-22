@@ -1,0 +1,118 @@
+{
+  "queryId": "work",
+  "recordedAt": "2026-12-03",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What kind of work has Robin done?",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "eval-tool-use-1",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What kind of work has Robin done?",
+      "queryId": "work"
+    },
+    {
+      "seq": 1,
+      "atMs": 800,
+      "type": "gate-result",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "33 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: work, robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "atMs": 1120,
+      "type": "context-ready",
+      "promptChars": 33,
+      "toolCount": 6
+    },
+    {
+      "seq": 3,
+      "atMs": 1140,
+      "type": "step-start",
+      "step": 1
+    },
+    {
+      "seq": 4,
+      "atMs": 2600,
+      "type": "text-delta",
+      "text": "Robin has likely done solutions architecture work."
+    },
+    {
+      "seq": 5,
+      "atMs": 3100,
+      "type": "step-finish",
+      "step": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 2290,
+        "outputTokens": 64,
+        "cachedInputTokens": 1840
+      }
+    },
+    {
+      "seq": 6,
+      "atMs": 3130,
+      "type": "eval-result",
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "0 outputs and 0 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "nothing cited and no tool returned ids"
+        },
+        {
+          "name": "tool-use",
+          "pass": false,
+          "detail": "0 tool results and no draft"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 1 / 4 steps · largest step 64 / 1200 tokens"
+        }
+      ],
+      "verdict": "ungrounded"
+    },
+    {
+      "seq": 7,
+      "atMs": 3150,
+      "type": "run-finish",
+      "usage": {
+        "inputTokens": 2290,
+        "outputTokens": 64,
+        "steps": 1,
+        "finishReason": "stop"
+      },
+      "totalMs": 3150
+    }
+  ]
+}

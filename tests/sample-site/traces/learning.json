@@ -1,0 +1,844 @@
+{
+  "queryId": "learning",
+  "recordedAt": "2026-12-22",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What is Robin learning?",
+  "events": [
+    {
+      "type": "run-start",
+      "seq": 0,
+      "atMs": 0,
+      "runId": "615662d4-cc75-4b6e-87b5-647bdd88360d",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What is Robin learning?",
+      "queryId": "learning"
+    },
+    {
+      "type": "gate-result",
+      "seq": 1,
+      "atMs": 0,
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "23 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "type": "context-ready",
+      "seq": 2,
+      "atMs": 0,
+      "promptChars": 23,
+      "toolCount": 6
+    },
+    {
+      "type": "step-start",
+      "seq": 3,
+      "atMs": 952,
+      "step": 1
+    },
+    {
+      "type": "tool-call",
+      "seq": 4,
+      "atMs": 1160,
+      "callId": "toolu_01QoymSKgUvXpYsCmFHrJiNr",
+      "step": 1,
+      "tool": "get_skills",
+      "input": {}
+    },
+    {
+      "type": "tool-call",
+      "seq": 5,
+      "atMs": 1193,
+      "callId": "toolu_014xzwNpZwESMgFpTnC6wpBU",
+      "step": 1,
+      "tool": "get_about",
+      "input": {
+        "fields": ["now"]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 6,
+      "atMs": 1197,
+      "callId": "toolu_01QoymSKgUvXpYsCmFHrJiNr",
+      "tool": "get_skills",
+      "summary": "5 areas · 31 skills",
+      "durationMs": 2,
+      "itemCount": 5,
+      "sourceIds": [
+        "skill-ai-systems",
+        "project-agent",
+        "project-knowledge-base",
+        "skill-architecture",
+        "project-booking-migration",
+        "skill-backend",
+        "project-reporting-portal",
+        "project-storefronts",
+        "skill-frontend",
+        "project-marketing-sites",
+        "project-component-libraries",
+        "skill-platform"
+      ]
+    },
+    {
+      "type": "block",
+      "seq": 7,
+      "atMs": 1198,
+      "block": {
+        "card": "skill",
+        "id": "toolu_01QoymSKgUvXpYsCmFHrJiNr-0",
+        "sourceIds": ["skill-ai-systems", "project-agent", "project-knowledge-base"],
+        "sample": false,
+        "area": "AI systems",
+        "items": [
+          {
+            "name": "Agent design",
+            "level": "strong"
+          },
+          {
+            "name": "MCP servers",
+            "level": "strong"
+          },
+          {
+            "name": "Claude API",
+            "level": "strong"
+          },
+          {
+            "name": "Retrieval and vector search",
+            "level": "strong"
+          },
+          {
+            "name": "Evals",
+            "level": "strong"
+          },
+          {
+            "name": "Fine-tuning",
+            "level": "learning"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 8,
+      "atMs": 1198,
+      "block": {
+        "card": "skill",
+        "id": "toolu_01QoymSKgUvXpYsCmFHrJiNr-1",
+        "sourceIds": [
+          "skill-architecture",
+          "project-booking-migration",
+          "project-agent",
+          "project-knowledge-base"
+        ],
+        "sample": false,
+        "area": "Architecture",
+        "items": [
+          {
+            "name": "Frontend architecture",
+            "level": "expert"
+          },
+          {
+            "name": "Step-by-step migrations",
+            "level": "strong"
+          },
+          {
+            "name": "API and schema design",
+            "level": "strong"
+          },
+          {
+            "name": "System design",
+            "level": "strong"
+          },
+          {
+            "name": "AI architecture",
+            "level": "working"
+          },
+          {
+            "name": "Event-driven systems",
+            "level": "learning"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          },
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 9,
+      "atMs": 1198,
+      "block": {
+        "card": "skill",
+        "id": "toolu_01QoymSKgUvXpYsCmFHrJiNr-2",
+        "sourceIds": [
+          "skill-backend",
+          "project-reporting-portal",
+          "project-booking-migration",
+          "project-storefronts"
+        ],
+        "sample": false,
+        "area": "Backend and APIs",
+        "items": [
+          {
+            "name": "Node.js",
+            "level": "strong"
+          },
+          {
+            "name": "PostgreSQL",
+            "level": "strong"
+          },
+          {
+            "name": "REST and OpenAPI",
+            "level": "strong"
+          },
+          {
+            "name": "GraphQL",
+            "level": "working"
+          },
+          {
+            "name": "OAuth 2.0 / OIDC",
+            "level": "working"
+          },
+          {
+            "name": "Drizzle",
+            "level": "working"
+          },
+          {
+            "name": "Go",
+            "level": "learning"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-reporting-portal",
+            "title": "Energy reporting portal",
+            "sample": false
+          },
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          },
+          {
+            "id": "project-storefronts",
+            "title": "Independent bookshop storefronts",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 10,
+      "atMs": 1199,
+      "block": {
+        "card": "skill",
+        "id": "toolu_01QoymSKgUvXpYsCmFHrJiNr-3",
+        "sourceIds": [
+          "skill-frontend",
+          "project-storefronts",
+          "project-marketing-sites",
+          "project-component-libraries",
+          "project-agent"
+        ],
+        "sample": false,
+        "area": "Frontend",
+        "items": [
+          {
+            "name": "React",
+            "level": "expert"
+          },
+          {
+            "name": "TypeScript",
+            "level": "expert"
+          },
+          {
+            "name": "Next.js",
+            "level": "expert"
+          },
+          {
+            "name": "Accessibility (WCAG 2.2 AA)",
+            "level": "strong"
+          },
+          {
+            "name": "Design systems",
+            "level": "strong"
+          },
+          {
+            "name": "Tailwind CSS",
+            "level": "strong"
+          },
+          {
+            "name": "Animation",
+            "level": "strong"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-storefronts",
+            "title": "Independent bookshop storefronts",
+            "sample": false
+          },
+          {
+            "id": "project-marketing-sites",
+            "title": "Festival launch sites",
+            "sample": false
+          },
+          {
+            "id": "project-component-libraries",
+            "title": "Tidewater design system",
+            "sample": false
+          },
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 11,
+      "atMs": 1199,
+      "block": {
+        "card": "skill",
+        "id": "toolu_01QoymSKgUvXpYsCmFHrJiNr-4",
+        "sourceIds": [
+          "skill-platform",
+          "project-storefronts",
+          "project-agent",
+          "project-reporting-portal"
+        ],
+        "sample": false,
+        "area": "Platform",
+        "items": [
+          {
+            "name": "Vercel",
+            "level": "strong"
+          },
+          {
+            "name": "CI/CD",
+            "level": "strong"
+          },
+          {
+            "name": "Docker",
+            "level": "working"
+          },
+          {
+            "name": "AWS",
+            "level": "working"
+          },
+          {
+            "name": "Terraform",
+            "level": "learning"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-storefronts",
+            "title": "Independent bookshop storefronts",
+            "sample": false
+          },
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-reporting-portal",
+            "title": "Energy reporting portal",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 12,
+      "atMs": 1199,
+      "callId": "toolu_014xzwNpZwESMgFpTnC6wpBU",
+      "tool": "get_about",
+      "summary": "now",
+      "durationMs": 0,
+      "itemCount": 1,
+      "sourceIds": ["about"]
+    },
+    {
+      "type": "block",
+      "seq": 13,
+      "atMs": 1199,
+      "block": {
+        "card": "now",
+        "id": "toolu_014xzwNpZwESMgFpTnC6wpBU-0",
+        "sourceIds": ["about"],
+        "sample": false,
+        "now": "Job: staff engineer at a (fictional) ferry network · Personal: a trail planner and a reading agent"
+      }
+    },
+    {
+      "type": "step-finish",
+      "seq": 14,
+      "atMs": 1200,
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2422,
+        "outputTokens": 75,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "step-start",
+      "seq": 15,
+      "atMs": 4242,
+      "step": 2
+    },
+    {
+      "type": "text-delta",
+      "seq": 16,
+      "atMs": 4243,
+      "text": "Robin is learning four things"
+    },
+    {
+      "type": "text-delta",
+      "seq": 17,
+      "atMs": 4245,
+      "text": ", and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 18,
+      "atMs": 4245,
+      "text": " each one ext"
+    },
+    {
+      "type": "text-delta",
+      "seq": 19,
+      "atMs": 4245,
+      "text": "ends an area"
+    },
+    {
+      "type": "text-delta",
+      "seq": 20,
+      "atMs": 4245,
+      "text": " where"
+    },
+    {
+      "type": "text-delta",
+      "seq": 21,
+      "atMs": 4246,
+      "text": " they already work"
+    },
+    {
+      "type": "text-delta",
+      "seq": 22,
+      "atMs": 4246,
+      "text": " at"
+    },
+    {
+      "type": "text-delta",
+      "seq": 23,
+      "atMs": 4246,
+      "text": " a stronger level: fine"
+    },
+    {
+      "type": "text-delta",
+      "seq": 24,
+      "atMs": 4247,
+      "text": "-tuning in"
+    },
+    {
+      "type": "text-delta",
+      "seq": 25,
+      "atMs": 4247,
+      "text": " AI systems [skill-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 26,
+      "atMs": 4247,
+      "text": "ai-systems], event"
+    },
+    {
+      "type": "text-delta",
+      "seq": 27,
+      "atMs": 4248,
+      "text": "-driven systems in architec"
+    },
+    {
+      "type": "text-delta",
+      "seq": 28,
+      "atMs": 4248,
+      "text": "ture [skill-architecture"
+    },
+    {
+      "type": "text-delta",
+      "seq": 29,
+      "atMs": 4248,
+      "text": "], Go in backend [sk"
+    },
+    {
+      "type": "text-delta",
+      "seq": 30,
+      "atMs": 4248,
+      "text": "ill-backend], and Ter"
+    },
+    {
+      "type": "text-delta",
+      "seq": 31,
+      "atMs": 4249,
+      "text": "raform in platform [skill"
+    },
+    {
+      "type": "text-delta",
+      "seq": 32,
+      "atMs": 4249,
+      "text": "-platform].\n\nEach"
+    },
+    {
+      "type": "text-delta",
+      "seq": 33,
+      "atMs": 4249,
+      "text": " sits next to exist"
+    },
+    {
+      "type": "text-delta",
+      "seq": 34,
+      "atMs": 4249,
+      "text": "ing str"
+    },
+    {
+      "type": "text-delta",
+      "seq": 35,
+      "atMs": 4249,
+      "text": "eng"
+    },
+    {
+      "type": "text-delta",
+      "seq": 36,
+      "atMs": 4250,
+      "text": "ths. F"
+    },
+    {
+      "type": "text-delta",
+      "seq": 37,
+      "atMs": 4250,
+      "text": "ine-tuning com"
+    },
+    {
+      "type": "text-delta",
+      "seq": 38,
+      "atMs": 4250,
+      "text": "es alongside str"
+    },
+    {
+      "type": "text-delta",
+      "seq": 39,
+      "atMs": 4250,
+      "text": "ong levels in"
+    },
+    {
+      "type": "text-delta",
+      "seq": 40,
+      "atMs": 4250,
+      "text": " agent design, ev"
+    },
+    {
+      "type": "text-delta",
+      "seq": 41,
+      "atMs": 4251,
+      "text": "als and retrieval, which"
+    },
+    {
+      "type": "text-delta",
+      "seq": 42,
+      "atMs": 4251,
+      "text": " ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 43,
+      "atMs": 4251,
+      "text": "project-agent] and [project"
+    },
+    {
+      "type": "text-delta",
+      "seq": 44,
+      "atMs": 4251,
+      "text": "-knowledge-base]"
+    },
+    {
+      "type": "text-delta",
+      "seq": 45,
+      "atMs": 4253,
+      "text": " demonstrate. Go"
+    },
+    {
+      "type": "text-delta",
+      "seq": 46,
+      "atMs": 4254,
+      "text": " is"
+    },
+    {
+      "type": "text-delta",
+      "seq": 47,
+      "atMs": 4254,
+      "text": " the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 48,
+      "atMs": 4254,
+      "text": " new"
+    },
+    {
+      "type": "text-delta",
+      "seq": 49,
+      "atMs": 4254,
+      "text": " add"
+    },
+    {
+      "type": "text-delta",
+      "seq": 50,
+      "atMs": 4254,
+      "text": "ition be"
+    },
+    {
+      "type": "text-delta",
+      "seq": 51,
+      "atMs": 4255,
+      "text": "side Node.js and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 52,
+      "atMs": 4255,
+      "text": " PostgreSQL,"
+    },
+    {
+      "type": "text-delta",
+      "seq": 53,
+      "atMs": 4255,
+      "text": " which [project-reporting-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 54,
+      "atMs": 4255,
+      "text": "portal] dem"
+    },
+    {
+      "type": "text-delta",
+      "seq": 55,
+      "atMs": 4255,
+      "text": "onstrates. Terra"
+    },
+    {
+      "type": "text-delta",
+      "seq": 56,
+      "atMs": 4255,
+      "text": "form is next"
+    },
+    {
+      "type": "text-delta",
+      "seq": 57,
+      "atMs": 4256,
+      "text": " to working"
+    },
+    {
+      "type": "text-delta",
+      "seq": 58,
+      "atMs": 4256,
+      "text": "-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 59,
+      "atMs": 4256,
+      "text": "level"
+    },
+    {
+      "type": "text-delta",
+      "seq": 60,
+      "atMs": 4256,
+      "text": " Docker and AWS."
+    },
+    {
+      "type": "text-delta",
+      "seq": 61,
+      "atMs": 4257,
+      "text": "\n\nThe results don't say why"
+    },
+    {
+      "type": "text-delta",
+      "seq": 62,
+      "atMs": 4257,
+      "text": " Robin chose these."
+    },
+    {
+      "type": "text-delta",
+      "seq": 63,
+      "atMs": 4257,
+      "text": " For current"
+    },
+    {
+      "type": "text-delta",
+      "seq": 64,
+      "atMs": 4257,
+      "text": " activ"
+    },
+    {
+      "type": "text-delta",
+      "seq": 65,
+      "atMs": 4257,
+      "text": "ity, they"
+    },
+    {
+      "type": "text-delta",
+      "seq": 66,
+      "atMs": 4258,
+      "text": " only"
+    },
+    {
+      "type": "text-delta",
+      "seq": 67,
+      "atMs": 4258,
+      "text": " say that Robin is a sta"
+    },
+    {
+      "type": "text-delta",
+      "seq": 68,
+      "atMs": 4258,
+      "text": "ff engineer at a f"
+    },
+    {
+      "type": "text-delta",
+      "seq": 69,
+      "atMs": 4258,
+      "text": "ictional ferry network and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 70,
+      "atMs": 4258,
+      "text": " is working"
+    },
+    {
+      "type": "text-delta",
+      "seq": 71,
+      "atMs": 4259,
+      "text": " on a trail planner and a"
+    },
+    {
+      "type": "text-delta",
+      "seq": 72,
+      "atMs": 4259,
+      "text": " reading agent as"
+    },
+    {
+      "type": "text-delta",
+      "seq": 73,
+      "atMs": 4259,
+      "text": " personal projects [about]."
+    },
+    {
+      "type": "step-finish",
+      "seq": 74,
+      "atMs": 4260,
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 3846,
+        "outputTokens": 283,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "eval-result",
+      "seq": 75,
+      "atMs": 4261,
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "2 outputs and 6 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited skill-ai-systems, skill-architecture, skill-backend, skill-platform, project-agent, project-knowledge-base, project-reporting-portal, about; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "2 tool results"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 283 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "type": "run-finish",
+      "seq": 76,
+      "atMs": 4261,
+      "usage": {
+        "inputTokens": 6268,
+        "outputTokens": 358,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 4261
+    }
+  ]
+}

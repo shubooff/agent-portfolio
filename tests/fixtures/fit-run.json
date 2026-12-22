@@ -1,0 +1,382 @@
+{
+  "queryId": "work",
+  "recordedAt": "2026-12-03",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What kind of work has Robin done?",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "fit-1",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What kind of work has Robin done?",
+      "queryId": "work"
+    },
+    {
+      "seq": 1,
+      "atMs": 840,
+      "type": "gate-result",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "33 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: work, robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "atMs": 1180,
+      "type": "context-ready",
+      "promptChars": 33,
+      "toolCount": 6
+    },
+    {
+      "seq": 3,
+      "atMs": 1200,
+      "type": "step-start",
+      "step": 1
+    },
+    {
+      "seq": 4,
+      "atMs": 2050,
+      "type": "text-delta",
+      "text": "Needs roles, matching skills and proof from projects."
+    },
+    {
+      "seq": 5,
+      "atMs": 2400,
+      "type": "tool-call",
+      "callId": "c1",
+      "step": 1,
+      "tool": "get_roles",
+      "input": {
+        "role": "solutions architect"
+      }
+    },
+    {
+      "seq": 6,
+      "atMs": 2410,
+      "type": "tool-call",
+      "callId": "c2",
+      "step": 1,
+      "tool": "get_skills",
+      "input": {
+        "area": "Architecture"
+      }
+    },
+    {
+      "seq": 7,
+      "atMs": 2420,
+      "type": "tool-call",
+      "callId": "c3",
+      "step": 1,
+      "tool": "get_projects",
+      "input": {
+        "role": "architect"
+      }
+    },
+    {
+      "seq": 8,
+      "atMs": 2780,
+      "type": "tool-result",
+      "callId": "c1",
+      "tool": "get_roles",
+      "summary": "1 role",
+      "durationMs": 380,
+      "itemCount": 1,
+      "sourceIds": [
+        "role-solutions-architect",
+        "project-agent",
+        "project-knowledge-base",
+        "project-booking-migration"
+      ]
+    },
+    {
+      "seq": 9,
+      "atMs": 2830,
+      "type": "tool-result",
+      "callId": "c3",
+      "tool": "get_projects",
+      "summary": "2 projects",
+      "durationMs": 410,
+      "itemCount": 2,
+      "sourceIds": ["project-agent", "project-knowledge-base"]
+    },
+    {
+      "seq": 10,
+      "atMs": 2930,
+      "type": "tool-result",
+      "callId": "c2",
+      "tool": "get_skills",
+      "summary": "1 area · 6 skills",
+      "durationMs": 520,
+      "itemCount": 1,
+      "sourceIds": [
+        "skill-architecture",
+        "project-booking-migration",
+        "project-agent",
+        "project-knowledge-base"
+      ]
+    },
+    {
+      "seq": 11,
+      "atMs": 2950,
+      "type": "step-finish",
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2310,
+        "outputTokens": 96,
+        "cachedInputTokens": 1840
+      }
+    },
+    {
+      "seq": 12,
+      "atMs": 2960,
+      "type": "step-start",
+      "step": 2
+    },
+    {
+      "seq": 13,
+      "atMs": 3700,
+      "type": "text-delta",
+      "text": "Two projects found. Fetching the knowledge base's detail to see what was built."
+    },
+    {
+      "seq": 14,
+      "atMs": 3900,
+      "type": "tool-call",
+      "callId": "c4",
+      "step": 2,
+      "tool": "get_projects",
+      "input": {
+        "id": "project-knowledge-base",
+        "detail": true
+      }
+    },
+    {
+      "seq": 15,
+      "atMs": 4160,
+      "type": "tool-result",
+      "callId": "c4",
+      "tool": "get_projects",
+      "summary": "1 project",
+      "durationMs": 260,
+      "itemCount": 1,
+      "sourceIds": ["project-knowledge-base"]
+    },
+    {
+      "seq": 16,
+      "atMs": 4180,
+      "type": "step-finish",
+      "step": 2,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2980,
+        "outputTokens": 61,
+        "cachedInputTokens": 2310
+      }
+    },
+    {
+      "seq": 17,
+      "atMs": 4190,
+      "type": "step-start",
+      "step": 3
+    },
+    {
+      "seq": 18,
+      "atMs": 5300,
+      "type": "text-delta",
+      "text": "Robin works as a solutions architect on web platforms, data access and AI systems [role-solutions-architect], with the architecture skills the role names [skill-architecture], and built the harbour handbook assistant end to end [project-knowledge-base]."
+    },
+    {
+      "seq": 19,
+      "atMs": 5600,
+      "type": "block",
+      "block": {
+        "card": "role",
+        "id": "c1-0",
+        "sourceIds": [
+          "role-solutions-architect",
+          "project-agent",
+          "project-knowledge-base",
+          "project-booking-migration"
+        ],
+        "sample": false,
+        "title": "Solutions architect",
+        "period": {
+          "from": "2024",
+          "to": null
+        },
+        "scope": "web platforms, data access and AI systems",
+        "proof": [
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          },
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "seq": 20,
+      "atMs": 5620,
+      "type": "block",
+      "block": {
+        "card": "skill",
+        "id": "c2-0",
+        "sourceIds": [
+          "skill-architecture",
+          "project-booking-migration",
+          "project-agent",
+          "project-knowledge-base"
+        ],
+        "sample": false,
+        "area": "Architecture",
+        "items": [
+          {
+            "name": "Frontend architecture",
+            "level": "expert"
+          },
+          {
+            "name": "Step-by-step migrations",
+            "level": "strong"
+          },
+          {
+            "name": "API and schema design",
+            "level": "strong"
+          },
+          {
+            "name": "System design",
+            "level": "strong"
+          },
+          {
+            "name": "AI architecture",
+            "level": "working"
+          },
+          {
+            "name": "Event-driven systems",
+            "level": "learning"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          },
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "seq": 21,
+      "atMs": 5640,
+      "type": "block",
+      "block": {
+        "card": "project",
+        "id": "c4-0",
+        "sourceIds": ["project-knowledge-base"],
+        "sample": false,
+        "title": "Harbour handbook assistant",
+        "where": "Ferry network · internal assistant",
+        "role": "Architect and builder",
+        "year": "2025",
+        "text": "Robin built the pipeline from document import to search and the agent on top of it. The hard part was tables: splitting them by page lost their headings, so each row now carries its own. A set of 120 real crew questions runs on every change, and a drop in correct sources blocks the release.",
+        "figures": [],
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+      }
+    },
+    {
+      "seq": 22,
+      "atMs": 6020,
+      "type": "step-finish",
+      "step": 3,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 3410,
+        "outputTokens": null,
+        "cachedInputTokens": 2980
+      }
+    },
+    {
+      "seq": 23,
+      "atMs": 6060,
+      "type": "eval-result",
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "4 outputs and 3 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited role-solutions-architect, skill-architecture, project-knowledge-base; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "4 tool results"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 3 / 4 steps · largest step 96 / 1200 tokens · 1 count missing"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "seq": 24,
+      "atMs": 6080,
+      "type": "run-finish",
+      "usage": {
+        "inputTokens": 8700,
+        "outputTokens": null,
+        "steps": 3,
+        "finishReason": "stop"
+      },
+      "totalMs": 6080
+    }
+  ]
+}

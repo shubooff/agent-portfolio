@@ -1,0 +1,170 @@
+/* The timeline's rows, segments, ticks, grid lines and now line. Positions are display
+   milliseconds set inline (`--s`, `--d`, `--now`) and divided by `--axis`, so nothing is
+   measured in script. */
+
+/* The end of the axis in display milliseconds, registered so it can ease. It follows the clock
+   while a run plays. When the run ends it eases once to the run's total, and every bar and tick
+   rescales with it. */
+@property --axis {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1500;
+}
+
+@layer components {
+  .run__lanes:not([data-open]) {
+    transition: --axis var(--duration-status) var(--ease-standard);
+  }
+
+  /* `display: contents` places the label and the track straight in the lanes' grid. */
+  .run__row {
+    display: contents;
+  }
+  .run__l {
+    font: 400 10px/var(--rh) var(--font-mono);
+    color: var(--color-text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .run__t {
+    position: relative;
+    height: var(--rh);
+    border-radius: var(--radius-badge);
+    background: var(--color-bg-sunken);
+  }
+  .run__t--ev {
+    background: transparent;
+    border-top: var(--border-hairline) dashed var(--color-border-subtle);
+    border-radius: 0;
+  }
+
+  /* Each kind's signal (`--k`) and its dim variant (`--kd`). */
+  [data-seg="gate"],
+  .tick--eval {
+    --k: var(--color-signal-eval);
+    --kd: var(--color-signal-eval-dim);
+  }
+  [data-seg="context"],
+  .tick--context {
+    --k: var(--color-signal-context);
+    --kd: var(--color-signal-context-dim);
+  }
+  [data-seg="plan"],
+  [data-seg="read"],
+  [data-seg="compose"],
+  .tick--agent {
+    --k: var(--color-signal-agent);
+    --kd: var(--color-signal-agent-dim);
+  }
+  [data-seg="tool"],
+  .tick--tool {
+    --k: var(--color-signal-tool);
+    --kd: var(--color-signal-tool-dim);
+  }
+  [data-seg="hitl"],
+  .seg[data-error],
+  .tick--hitl {
+    --k: var(--color-signal-hitl);
+    --kd: var(--color-signal-hitl-dim);
+  }
+
+  /* A segment: dim when closed, in the full signal colour while open. It is a size container, so
+     its words can be chosen by its drawn width. Only its colours transition, because its
+     position already follows the stage clock on each frame. */
+  .seg {
+    --glyph: 6.3px;
+    container-type: inline-size;
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: calc(var(--s, 0) / var(--axis) * 100%);
+    width: calc(var(--d, 0) / var(--axis) * 100%);
+    min-width: 12px;
+    box-sizing: border-box;
+    border-radius: 3px;
+    background: var(--kd);
+    color: var(--color-text-primary);
+    padding: 0 6px;
+    font: 500 10px/calc(var(--rh) - 6px) var(--font-mono);
+    white-space: nowrap;
+    overflow: hidden;
+    transition:
+      background-color var(--duration-status) var(--ease-standard),
+      color var(--duration-status) var(--ease-standard);
+  }
+  .seg[data-open] {
+    background: var(--k);
+    color: var(--color-bg-canvas);
+  }
+
+  /* Shows the first text that fits the bar, or none. Each `--fit` is the bar's full width when
+     that text fits and 0 when it does not: the difference is scaled far past a pixel and
+     clamped. `--n1`, `--n2` and `--n3` are the texts' lengths, at 6.3px a character. */
+  .seg__t {
+    --fit1: clamp(0px, (100cqw - var(--n1, 999) * var(--glyph)) * 1000, 100cqw);
+    --fit2: clamp(0px, (100cqw - var(--n2, 999) * var(--glyph)) * 1000, 100cqw);
+    --fit3: clamp(0px, (100cqw - var(--n3, 999) * var(--glyph)) * 1000, 100cqw);
+    display: inline-block;
+    vertical-align: top;
+    overflow: hidden;
+  }
+  .seg__t:nth-child(1) {
+    max-width: var(--fit1);
+  }
+  .seg__t:nth-child(2) {
+    max-width: min(var(--fit2), 100cqw - var(--fit1));
+  }
+  .seg__t:nth-child(3) {
+    max-width: min(var(--fit3), 100cqw - var(--fit2));
+  }
+
+  /* One tick per event. While the run is open the latest is in the full signal colour. */
+  .tick {
+    position: absolute;
+    top: 25%;
+    left: calc(var(--s, 0) / var(--axis) * 100%);
+    width: 2px;
+    height: 50%;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--kd);
+  }
+  .tick[data-open] {
+    background: var(--k);
+  }
+
+  /* The grid lines and the now line span the tracks only. The label column and its gap take
+     74px. */
+  .run__grid,
+  .run__now {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(74px + (100% - 74px) * var(--f, 0));
+    width: 1px;
+    pointer-events: none;
+  }
+  .run__now {
+    --f: min(1, var(--now, 0) / var(--axis));
+  }
+  .run__grid {
+    background: var(--color-border-subtle);
+    opacity: 0.6;
+  }
+  .run__now {
+    background: var(--color-signal-agent);
+    opacity: 0;
+  }
+  .run__lanes[data-open] .run__now {
+    opacity: 0.8;
+  }
+
+  /* Desktop, short screens: the bars tighten with the rows. */
+  @media (max-height: 820px) and (min-width: 1024px) {
+    .seg {
+      top: 2px;
+      bottom: 2px;
+    }
+  }
+}

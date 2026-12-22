@@ -1,0 +1,797 @@
+{
+  "queryId": "ai",
+  "recordedAt": "2026-12-22",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What has Robin built with AI?",
+  "events": [
+    {
+      "type": "run-start",
+      "seq": 0,
+      "atMs": 0,
+      "runId": "498bcce3-ac4a-430a-9c35-4dc3e4cdf719",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What has Robin built with AI?",
+      "queryId": "ai"
+    },
+    {
+      "type": "gate-result",
+      "seq": 1,
+      "atMs": 0,
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "29 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: robin, built"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "type": "context-ready",
+      "seq": 2,
+      "atMs": 0,
+      "promptChars": 29,
+      "toolCount": 6
+    },
+    {
+      "type": "step-start",
+      "seq": 3,
+      "atMs": 1010,
+      "step": 1
+    },
+    {
+      "type": "tool-call",
+      "seq": 4,
+      "atMs": 1360,
+      "callId": "toolu_011WnSSqB996fPfKdU26dyxe",
+      "step": 1,
+      "tool": "get_projects",
+      "input": {
+        "detail": false
+      }
+    },
+    {
+      "type": "tool-call",
+      "seq": 5,
+      "atMs": 1363,
+      "callId": "toolu_01HaPF5gwLB1yJmKSaki4uqw",
+      "step": 1,
+      "tool": "get_skills",
+      "input": {
+        "area": "AI"
+      }
+    },
+    {
+      "type": "tool-call",
+      "seq": 6,
+      "atMs": 1393,
+      "callId": "toolu_013uho9GYqXsS3iwUjXUAiaP",
+      "step": 1,
+      "tool": "get_lab",
+      "input": {}
+    },
+    {
+      "type": "tool-result",
+      "seq": 7,
+      "atMs": 1398,
+      "callId": "toolu_011WnSSqB996fPfKdU26dyxe",
+      "tool": "get_projects",
+      "summary": "7 projects",
+      "durationMs": 2,
+      "itemCount": 7,
+      "sourceIds": [
+        "project-agent",
+        "project-knowledge-base",
+        "project-booking-migration",
+        "project-reporting-portal",
+        "project-component-libraries",
+        "project-storefronts",
+        "project-marketing-sites"
+      ]
+    },
+    {
+      "type": "block",
+      "seq": 8,
+      "atMs": 1398,
+      "block": {
+        "card": "project",
+        "id": "toolu_011WnSSqB996fPfKdU26dyxe-0",
+        "sourceIds": ["project-agent"],
+        "sample": false,
+        "title": "agent://robin-vale",
+        "where": "Personal project · AI portfolio",
+        "role": "Architect and builder",
+        "year": "2026",
+        "text": "This site: an agent that answers questions about Robin from a folder of content files, shows every step of its run as it happens, and serves the same tools to other agents as a remote MCP server.",
+        "figures": [],
+        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 9,
+      "atMs": 1398,
+      "block": {
+        "card": "project",
+        "id": "toolu_011WnSSqB996fPfKdU26dyxe-1",
+        "sourceIds": ["project-knowledge-base"],
+        "sample": false,
+        "title": "Harbour handbook assistant",
+        "where": "Ferry network · internal assistant",
+        "role": "Architect and builder",
+        "year": "2025",
+        "text": "An assistant that answers crew questions from the operations handbook. Every answer links to the page it came from, and people only get answers from documents they are allowed to open.",
+        "figures": [],
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 10,
+      "atMs": 1398,
+      "block": {
+        "card": "project",
+        "id": "toolu_011WnSSqB996fPfKdU26dyxe-2",
+        "sourceIds": ["project-booking-migration"],
+        "sample": false,
+        "title": "Booking site migration",
+        "where": "Ferry network · online booking",
+        "role": "Staff engineer",
+        "year": "2024",
+        "text": "Robin led the move of a booking site from a single old application to Next.js, one route at a time, while the old site kept selling tickets.",
+        "figures": [],
+        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 11,
+      "atMs": 1398,
+      "block": {
+        "card": "project",
+        "id": "toolu_011WnSSqB996fPfKdU26dyxe-3",
+        "sourceIds": ["project-reporting-portal"],
+        "sample": false,
+        "title": "Energy reporting portal",
+        "where": "Freelance · customer portal",
+        "role": "Full-stack engineer",
+        "year": "2022",
+        "text": "A portal where building managers see their energy use, and each customer sees only their own buildings. Robin designed and built it alone, from the database to the deployment.",
+        "figures": [],
+        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 12,
+      "atMs": 1398,
+      "block": {
+        "card": "project",
+        "id": "toolu_011WnSSqB996fPfKdU26dyxe-4",
+        "sourceIds": ["project-component-libraries"],
+        "sample": false,
+        "title": "Tidewater design system",
+        "where": "Product company · design systems",
+        "role": "Senior software engineer",
+        "year": "2021",
+        "text": "A component library shared by four product teams, with design tokens for two brands, so new screens started from accessible parts instead of copies.",
+        "figures": [],
+        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 13,
+      "atMs": 1398,
+      "block": {
+        "card": "project",
+        "id": "toolu_011WnSSqB996fPfKdU26dyxe-5",
+        "sourceIds": ["project-storefronts"],
+        "sample": false,
+        "title": "Independent bookshop storefronts",
+        "where": "Retail · agency work",
+        "role": "Senior software engineer",
+        "year": "2020",
+        "text": "Storefronts for a group of independent bookshops: shared code, one theme per shop, with search, checkout and click-and-collect.",
+        "figures": [],
+        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 14,
+      "atMs": 1398,
+      "block": {
+        "card": "project",
+        "id": "toolu_011WnSSqB996fPfKdU26dyxe-6",
+        "sourceIds": ["project-marketing-sites"],
+        "sample": false,
+        "title": "Festival launch sites",
+        "where": "Studio work · campaigns",
+        "role": "Frontend engineer",
+        "year": "2019",
+        "text": "Launch sites for music and film festivals, built around motion: scroll-driven scenes, page transitions and a programme that editors changed in a headless CMS.",
+        "figures": [],
+        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 15,
+      "atMs": 1399,
+      "callId": "toolu_01HaPF5gwLB1yJmKSaki4uqw",
+      "tool": "get_skills",
+      "summary": "1 area · 6 skills",
+      "durationMs": 1,
+      "itemCount": 1,
+      "sourceIds": ["skill-ai-systems", "project-agent", "project-knowledge-base"]
+    },
+    {
+      "type": "block",
+      "seq": 16,
+      "atMs": 1399,
+      "block": {
+        "card": "skill",
+        "id": "toolu_01HaPF5gwLB1yJmKSaki4uqw-0",
+        "sourceIds": ["skill-ai-systems", "project-agent", "project-knowledge-base"],
+        "sample": false,
+        "area": "AI systems",
+        "items": [
+          {
+            "name": "Agent design",
+            "level": "strong"
+          },
+          {
+            "name": "MCP servers",
+            "level": "strong"
+          },
+          {
+            "name": "Claude API",
+            "level": "strong"
+          },
+          {
+            "name": "Retrieval and vector search",
+            "level": "strong"
+          },
+          {
+            "name": "Evals",
+            "level": "strong"
+          },
+          {
+            "name": "Fine-tuning",
+            "level": "learning"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 17,
+      "atMs": 1399,
+      "callId": "toolu_013uho9GYqXsS3iwUjXUAiaP",
+      "tool": "get_lab",
+      "summary": "2 lab items",
+      "durationMs": 0,
+      "itemCount": 2,
+      "sourceIds": ["lab-reading-agent", "lab-trail-planner"]
+    },
+    {
+      "type": "block",
+      "seq": 18,
+      "atMs": 1399,
+      "block": {
+        "card": "lab",
+        "id": "toolu_013uho9GYqXsS3iwUjXUAiaP-0",
+        "sourceIds": ["lab-reading-agent"],
+        "sample": false,
+        "title": "Reading agent",
+        "summary": "An agent that keeps notes on books and papers, links each note to the passage it came from, and asks a question about an old one every morning.",
+        "status": "building",
+        "href": null
+      }
+    },
+    {
+      "type": "block",
+      "seq": 19,
+      "atMs": 1399,
+      "block": {
+        "card": "lab",
+        "id": "toolu_013uho9GYqXsS3iwUjXUAiaP-1",
+        "sourceIds": ["lab-trail-planner"],
+        "sample": false,
+        "title": "Trail planner",
+        "summary": "A route planner for day hikes that works offline: maps are packed per region, and the plan says when the last bus back leaves.",
+        "status": "building",
+        "href": "https://example.com/trail-planner"
+      }
+    },
+    {
+      "type": "step-finish",
+      "seq": 20,
+      "atMs": 1401,
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2424,
+        "outputTokens": 97,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "step-start",
+      "seq": 21,
+      "atMs": 4081,
+      "step": 2
+    },
+    {
+      "type": "text-delta",
+      "seq": 22,
+      "atMs": 4082,
+      "text": "Robin's AI work is"
+    },
+    {
+      "type": "text-delta",
+      "seq": 23,
+      "atMs": 4083,
+      "text": " two sh"
+    },
+    {
+      "type": "text-delta",
+      "seq": 24,
+      "atMs": 4084,
+      "text": "ipped projects,"
+    },
+    {
+      "type": "text-delta",
+      "seq": 25,
+      "atMs": 4084,
+      "text": " with a third"
+    },
+    {
+      "type": "text-delta",
+      "seq": 26,
+      "atMs": 4084,
+      "text": " agent still"
+    },
+    {
+      "type": "text-delta",
+      "seq": 27,
+      "atMs": 4085,
+      "text": " being"
+    },
+    {
+      "type": "text-delta",
+      "seq": 28,
+      "atMs": 4085,
+      "text": " built in"
+    },
+    {
+      "type": "text-delta",
+      "seq": 29,
+      "atMs": 4085,
+      "text": " the Lab. Both"
+    },
+    {
+      "type": "text-delta",
+      "seq": 30,
+      "atMs": 4085,
+      "text": " proj"
+    },
+    {
+      "type": "text-delta",
+      "seq": 31,
+      "atMs": 4085,
+      "text": "ects are"
+    },
+    {
+      "type": "text-delta",
+      "seq": 32,
+      "atMs": 4086,
+      "text": " named"
+    },
+    {
+      "type": "text-delta",
+      "seq": 33,
+      "atMs": 4086,
+      "text": " as proof of the AI syst"
+    },
+    {
+      "type": "text-delta",
+      "seq": 34,
+      "atMs": 4086,
+      "text": "ems skills"
+    },
+    {
+      "type": "text-delta",
+      "seq": 35,
+      "atMs": 4086,
+      "text": " ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 36,
+      "atMs": 4087,
+      "text": "skill-ai-systems"
+    },
+    {
+      "type": "text-delta",
+      "seq": 37,
+      "atMs": 4087,
+      "text": "], and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 38,
+      "atMs": 4087,
+      "text": " both use"
+    },
+    {
+      "type": "text-delta",
+      "seq": 39,
+      "atMs": 4087,
+      "text": " Claude.\n\nThe Har"
+    },
+    {
+      "type": "text-delta",
+      "seq": 40,
+      "atMs": 4088,
+      "text": "bour handbook assistant"
+    },
+    {
+      "type": "text-delta",
+      "seq": 41,
+      "atMs": 4088,
+      "text": " [project-knowledge-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 42,
+      "atMs": 4088,
+      "text": "base] answ"
+    },
+    {
+      "type": "text-delta",
+      "seq": 43,
+      "atMs": 4089,
+      "text": "ers crew questions from an"
+    },
+    {
+      "type": "text-delta",
+      "seq": 44,
+      "atMs": 4089,
+      "text": " operations handbook. It u"
+    },
+    {
+      "type": "text-delta",
+      "seq": 45,
+      "atMs": 4089,
+      "text": "ses retrieval on"
+    },
+    {
+      "type": "text-delta",
+      "seq": 46,
+      "atMs": 4089,
+      "text": " PostgreSQL with"
+    },
+    {
+      "type": "text-delta",
+      "seq": 47,
+      "atMs": 4089,
+      "text": " pgvector and chec"
+    },
+    {
+      "type": "text-delta",
+      "seq": 48,
+      "atMs": 4090,
+      "text": "ks access"
+    },
+    {
+      "type": "text-delta",
+      "seq": 49,
+      "atMs": 4090,
+      "text": ","
+    },
+    {
+      "type": "text-delta",
+      "seq": 50,
+      "atMs": 4090,
+      "text": " so people"
+    },
+    {
+      "type": "text-delta",
+      "seq": 51,
+      "atMs": 4093,
+      "text": " only"
+    },
+    {
+      "type": "text-delta",
+      "seq": 52,
+      "atMs": 4094,
+      "text": " get answers from documents they're"
+    },
+    {
+      "type": "text-delta",
+      "seq": 53,
+      "atMs": 4094,
+      "text": " allowed to open."
+    },
+    {
+      "type": "text-delta",
+      "seq": 54,
+      "atMs": 4094,
+      "text": " Its st"
+    },
+    {
+      "type": "text-delta",
+      "seq": 55,
+      "atMs": 4094,
+      "text": "ack also lists"
+    },
+    {
+      "type": "text-delta",
+      "seq": 56,
+      "atMs": 4095,
+      "text": " evals."
+    },
+    {
+      "type": "text-delta",
+      "seq": 57,
+      "atMs": 4095,
+      "text": "\n\nThis portfol"
+    },
+    {
+      "type": "text-delta",
+      "seq": 58,
+      "atMs": 4095,
+      "text": "io [project-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 59,
+      "atMs": 4095,
+      "text": "agent] is"
+    },
+    {
+      "type": "text-delta",
+      "seq": 60,
+      "atMs": 4096,
+      "text": " the second one."
+    },
+    {
+      "type": "text-delta",
+      "seq": 61,
+      "atMs": 4096,
+      "text": " It's an ag"
+    },
+    {
+      "type": "text-delta",
+      "seq": 62,
+      "atMs": 4096,
+      "text": "ent built with the A"
+    },
+    {
+      "type": "text-delta",
+      "seq": 63,
+      "atMs": 4096,
+      "text": "I SDK and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 64,
+      "atMs": 4097,
+      "text": " Claude, and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 65,
+      "atMs": 4097,
+      "text": " it also exposes"
+    },
+    {
+      "type": "text-delta",
+      "seq": 66,
+      "atMs": 4098,
+      "text": " the same tools to"
+    },
+    {
+      "type": "text-delta",
+      "seq": 67,
+      "atMs": 4098,
+      "text": " other agents as a"
+    },
+    {
+      "type": "text-delta",
+      "seq": 68,
+      "atMs": 4098,
+      "text": " remote MCP server"
+    },
+    {
+      "type": "text-delta",
+      "seq": 69,
+      "atMs": 4098,
+      "text": ". Robin is the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 70,
+      "atMs": 4098,
+      "text": " architect and builder on"
+    },
+    {
+      "type": "text-delta",
+      "seq": 71,
+      "atMs": 4098,
+      "text": " both.\n\nIn the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 72,
+      "atMs": 4099,
+      "text": " Lab, the Re"
+    },
+    {
+      "type": "text-delta",
+      "seq": 73,
+      "atMs": 4099,
+      "text": "ading agent [lab"
+    },
+    {
+      "type": "text-delta",
+      "seq": 74,
+      "atMs": 4099,
+      "text": "-reading-agent"
+    },
+    {
+      "type": "text-delta",
+      "seq": 75,
+      "atMs": 4099,
+      "text": "] is still being built."
+    },
+    {
+      "type": "text-delta",
+      "seq": 76,
+      "atMs": 4099,
+      "text": " It keeps notes"
+    },
+    {
+      "type": "text-delta",
+      "seq": 77,
+      "atMs": 4099,
+      "text": " linked to their source pass"
+    },
+    {
+      "type": "text-delta",
+      "seq": 78,
+      "atMs": 4100,
+      "text": "ages. Fine-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 79,
+      "atMs": 4100,
+      "text": "tuning"
+    },
+    {
+      "type": "text-delta",
+      "seq": 80,
+      "atMs": 4100,
+      "text": " is the one"
+    },
+    {
+      "type": "text-delta",
+      "seq": 81,
+      "atMs": 4100,
+      "text": " AI skill"
+    },
+    {
+      "type": "text-delta",
+      "seq": 82,
+      "atMs": 4100,
+      "text": " marked as still"
+    },
+    {
+      "type": "text-delta",
+      "seq": 83,
+      "atMs": 4101,
+      "text": " being learned ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 84,
+      "atMs": 4101,
+      "text": "skill-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 85,
+      "atMs": 4101,
+      "text": "ai-systems"
+    },
+    {
+      "type": "text-delta",
+      "seq": 86,
+      "atMs": 4101,
+      "text": "]."
+    },
+    {
+      "type": "step-finish",
+      "seq": 87,
+      "atMs": 4104,
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 4094,
+        "outputTokens": 297,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "eval-result",
+      "seq": 88,
+      "atMs": 4105,
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "3 outputs and 10 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited skill-ai-systems, project-knowledge-base, project-agent, lab-reading-agent; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "3 tool results"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 297 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "type": "run-finish",
+      "seq": 89,
+      "atMs": 4105,
+      "usage": {
+        "inputTokens": 6518,
+        "outputTokens": 394,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 4105
+    }
+  ]
+}

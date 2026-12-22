@@ -1,0 +1,415 @@
+{
+  "queryId": "story",
+  "recordedAt": "2026-12-22",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What is Robin's story?",
+  "events": [
+    {
+      "type": "run-start",
+      "seq": 0,
+      "atMs": 0,
+      "runId": "464756f2-7297-47dd-b71d-c3d6e7ca7e8b",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What is Robin's story?",
+      "queryId": "story"
+    },
+    {
+      "type": "gate-result",
+      "seq": 1,
+      "atMs": 0,
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "22 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: robin, story"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "type": "context-ready",
+      "seq": 2,
+      "atMs": 0,
+      "promptChars": 22,
+      "toolCount": 6
+    },
+    {
+      "type": "step-start",
+      "seq": 3,
+      "atMs": 1083,
+      "step": 1
+    },
+    {
+      "type": "tool-call",
+      "seq": 4,
+      "atMs": 1253,
+      "callId": "toolu_01Pn3JKKe4FByfvhkDWCYoKN",
+      "step": 1,
+      "tool": "get_about",
+      "input": {
+        "fields": ["story"]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 5,
+      "atMs": 1256,
+      "callId": "toolu_01Pn3JKKe4FByfvhkDWCYoKN",
+      "tool": "get_about",
+      "summary": "story",
+      "durationMs": 0,
+      "itemCount": 1,
+      "sourceIds": ["about"]
+    },
+    {
+      "type": "block",
+      "seq": 6,
+      "atMs": 1256,
+      "block": {
+        "card": "story",
+        "id": "toolu_01Pn3JKKe4FByfvhkDWCYoKN-0",
+        "sourceIds": ["about"],
+        "sample": false,
+        "story": "Robin Vale is a fictional engineer who shows how this template reads with real content. In this story, Robin started in 2016 building booking tools for a small ferry company, moved on to design systems and customer portals, and now works as a staff engineer on systems where people and AI agents share the same data. Robin likes to start from the question a user asks and work back to the data that answers it."
+      }
+    },
+    {
+      "type": "step-finish",
+      "seq": 7,
+      "atMs": 1258,
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2422,
+        "outputTokens": 51,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "step-start",
+      "seq": 8,
+      "atMs": 2162,
+      "step": 2
+    },
+    {
+      "type": "text-delta",
+      "seq": 9,
+      "atMs": 3955,
+      "text": "Robin's story"
+    },
+    {
+      "type": "text-delta",
+      "seq": 10,
+      "atMs": 3955,
+      "text": " is a prog"
+    },
+    {
+      "type": "text-delta",
+      "seq": 11,
+      "atMs": 3956,
+      "text": "ression in"
+    },
+    {
+      "type": "text-delta",
+      "seq": 12,
+      "atMs": 3956,
+      "text": " the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 13,
+      "atMs": 3957,
+      "text": " kind of system"
+    },
+    {
+      "type": "text-delta",
+      "seq": 14,
+      "atMs": 3959,
+      "text": " they"
+    },
+    {
+      "type": "text-delta",
+      "seq": 15,
+      "atMs": 3960,
+      "text": " build"
+    },
+    {
+      "type": "text-delta",
+      "seq": 16,
+      "atMs": 3960,
+      "text": ". It"
+    },
+    {
+      "type": "text-delta",
+      "seq": 17,
+      "atMs": 3960,
+      "text": " runs from small"
+    },
+    {
+      "type": "text-delta",
+      "seq": 18,
+      "atMs": 3960,
+      "text": ","
+    },
+    {
+      "type": "text-delta",
+      "seq": 19,
+      "atMs": 3961,
+      "text": " pract"
+    },
+    {
+      "type": "text-delta",
+      "seq": 20,
+      "atMs": 3961,
+      "text": "ical tools to a staff-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 21,
+      "atMs": 3961,
+      "text": "level role on"
+    },
+    {
+      "type": "text-delta",
+      "seq": 22,
+      "atMs": 3962,
+      "text": " sh"
+    },
+    {
+      "type": "text-delta",
+      "seq": 23,
+      "atMs": 3962,
+      "text": "ared human"
+    },
+    {
+      "type": "text-delta",
+      "seq": 24,
+      "atMs": 3963,
+      "text": " and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 25,
+      "atMs": 3963,
+      "text": " AI systems ["
+    },
+    {
+      "type": "text-delta",
+      "seq": 26,
+      "atMs": 3963,
+      "text": "about].\n\nRobin began"
+    },
+    {
+      "type": "text-delta",
+      "seq": 27,
+      "atMs": 3963,
+      "text": " in 2016 with booking"
+    },
+    {
+      "type": "text-delta",
+      "seq": 28,
+      "atMs": 3964,
+      "text": " tools for a small ferry"
+    },
+    {
+      "type": "text-delta",
+      "seq": 29,
+      "atMs": 3964,
+      "text": " company. After that came"
+    },
+    {
+      "type": "text-delta",
+      "seq": 30,
+      "atMs": 3964,
+      "text": " design systems and customer portals"
+    },
+    {
+      "type": "text-delta",
+      "seq": 31,
+      "atMs": 3964,
+      "text": ". Today Robin is"
+    },
+    {
+      "type": "text-delta",
+      "seq": 32,
+      "atMs": 3964,
+      "text": " a staff engineer on syst"
+    },
+    {
+      "type": "text-delta",
+      "seq": 33,
+      "atMs": 3965,
+      "text": "ems where people and AI agents"
+    },
+    {
+      "type": "text-delta",
+      "seq": 34,
+      "atMs": 3965,
+      "text": " work"
+    },
+    {
+      "type": "text-delta",
+      "seq": 35,
+      "atMs": 3965,
+      "text": " from the same data [about]."
+    },
+    {
+      "type": "text-delta",
+      "seq": 36,
+      "atMs": 3965,
+      "text": "\n\nThe"
+    },
+    {
+      "type": "text-delta",
+      "seq": 37,
+      "atMs": 3966,
+      "text": " story also describ"
+    },
+    {
+      "type": "text-delta",
+      "seq": 38,
+      "atMs": 3966,
+      "text": "es how"
+    },
+    {
+      "type": "text-delta",
+      "seq": 39,
+      "atMs": 3966,
+      "text": " Robin approaches probl"
+    },
+    {
+      "type": "text-delta",
+      "seq": 40,
+      "atMs": 3966,
+      "text": "ems. They start from the question"
+    },
+    {
+      "type": "text-delta",
+      "seq": 41,
+      "atMs": 3966,
+      "text": " a user asks and work back to"
+    },
+    {
+      "type": "text-delta",
+      "seq": 42,
+      "atMs": 3967,
+      "text": " the data that answers it [about"
+    },
+    {
+      "type": "text-delta",
+      "seq": 43,
+      "atMs": 3967,
+      "text": "]. The"
+    },
+    {
+      "type": "text-delta",
+      "seq": 44,
+      "atMs": 3967,
+      "text": " results"
+    },
+    {
+      "type": "text-delta",
+      "seq": 45,
+      "atMs": 3969,
+      "text": " describ"
+    },
+    {
+      "type": "text-delta",
+      "seq": 46,
+      "atMs": 3969,
+      "text": "e"
+    },
+    {
+      "type": "text-delta",
+      "seq": 47,
+      "atMs": 3969,
+      "text": " Robin as a fictional eng"
+    },
+    {
+      "type": "text-delta",
+      "seq": 48,
+      "atMs": 3969,
+      "text": "ineer, used"
+    },
+    {
+      "type": "text-delta",
+      "seq": 49,
+      "atMs": 3970,
+      "text": " to show how this template reads with"
+    },
+    {
+      "type": "text-delta",
+      "seq": 50,
+      "atMs": 3970,
+      "text": " real content."
+    },
+    {
+      "type": "step-finish",
+      "seq": 51,
+      "atMs": 3971,
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 2634,
+        "outputTokens": 218,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "eval-result",
+      "seq": 52,
+      "atMs": 3972,
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "1 output and 1 card re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited about; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "1 tool result"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 218 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "type": "run-finish",
+      "seq": 53,
+      "atMs": 3972,
+      "usage": {
+        "inputTokens": 5056,
+        "outputTokens": 269,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 3972
+    }
+  ]
+}

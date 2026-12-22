@@ -1,0 +1,126 @@
+/* Tailwind's theme mapped onto the design tokens, the reset, the focus ring and the
+   reduced-motion rule. No colour, duration or easing is written here: each one comes from
+   tokens.css. */
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* One file per region, each in the components layer after the type styles of tokens.css. A
+   region's own rule wins over a type class, and a utility wins over both. */
+@import "../components/shell/page.css";
+@import "../components/shell/top-bar.css";
+@import "../components/shell/boot.css";
+@import "../components/board/board.css";
+@import "../components/board/timeline.css";
+@import "../components/board/wires.css";
+@import "../components/ask/ask.css";
+@import "../components/drawer/drawer.css";
+@import "../components/drawer/trace.css";
+@import "../components/drawer/mcp-colophon.css";
+
+/* Removes Tailwind's own colours, shadows, blurs, easings and animations, so utilities such as
+   `bg-red-500` or `ease-in-out` compile to nothing.
+
+   Bare numbers and arbitrary values (`duration-300`, `bg-[#f00]`) still compile, so avoid them.
+   Use the token forms, such as `duration-(--duration-fast)` and `ease-(--ease-standard)`. */
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+}
+
+/* `inline` makes a utility emit the token's own variable instead of a copy of its value.
+
+   Tokens already named after a Tailwind namespace (`--radius-*`, `--shadow-*`, `--ease-*`,
+   `--font-*`) have no entry here, because it would refer to itself. Use the shorthand for them,
+   such as `rounded-(--radius-node)`. */
+@theme inline {
+  --color-canvas: var(--color-bg-canvas);
+  --color-surface: var(--color-bg-surface);
+  --color-elevated: var(--color-bg-elevated);
+  --color-sunken: var(--color-bg-sunken);
+  --color-hairline: var(--color-border-subtle);
+  --color-hairline-active: var(--color-border-active);
+  --color-primary: var(--color-text-primary);
+  --color-muted: var(--color-text-muted);
+  --color-faint: var(--color-text-faint);
+  --color-ring: var(--color-focus-ring);
+  --color-agent: var(--color-signal-agent);
+  --color-agent-dim: var(--color-signal-agent-dim);
+  --color-context: var(--color-signal-context);
+  --color-context-dim: var(--color-signal-context-dim);
+  --color-tool: var(--color-signal-tool);
+  --color-tool-dim: var(--color-signal-tool-dim);
+  --color-eval: var(--color-signal-eval);
+  --color-eval-dim: var(--color-signal-eval-dim);
+  --color-hitl: var(--color-signal-hitl);
+  --color-hitl-dim: var(--color-signal-hitl-dim);
+
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+
+  /* A bare `transition-colors` or `transition-opacity` takes its timing from the tokens. */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
+}
+
+/* The reset and the focus ring sit in the `base` layer so a utility on the same element still
+   wins. A rule outside every layer would beat all utilities. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-bg-canvas);
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--type-body-font-size);
+    line-height: var(--type-body-line-height);
+    font-weight: var(--type-body-font-weight);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* The focus ring, on every focusable element. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion, outside every layer and `!important` so it beats any other rule. It uses
+   `none` instead of a zero duration, which would still create a running animation. It cannot
+   stop the Web Animations API, so script animations check the media query themselves. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

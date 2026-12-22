@@ -1,0 +1,215 @@
+/* The top bar. */
+@layer components {
+  .top {
+    height: var(--size-top-h);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    /* A 24px target that adds no height to the bar. */
+    padding-block: 5px;
+    margin-block: -5px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .brand .mark {
+    width: 14px;
+    height: 14px;
+    color: var(--color-text-primary);
+  }
+  .mark {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+  /* The version, drawn only while the repository is public. */
+  .ver {
+    flex: none;
+    padding: 3px 7px;
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    border-radius: var(--radius-badge);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    margin-left: -6px;
+  }
+  .who {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top .sp {
+    flex: 1;
+  }
+  /* The résumé link. */
+  .cvl {
+    flex: none;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .cvl:hover {
+    color: var(--color-text-primary);
+  }
+  .src {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .src:hover {
+    color: var(--color-text-primary);
+  }
+  .gh {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  .state i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  /* The run state. Its dot blinks while busy, with the keyframes from board.css. */
+  .state {
+    transition: color var(--duration-status) var(--ease-standard);
+  }
+  .state[data-s="busy"] {
+    color: var(--color-signal-agent);
+  }
+  .state[data-s="busy"] i {
+    animation: blink var(--duration-blink) var(--ease-blink) infinite;
+  }
+  .state[data-s="done"] {
+    color: var(--color-signal-eval);
+  }
+  .state[data-s="error"] {
+    color: var(--color-signal-hitl);
+  }
+  .state .ico {
+    margin-left: -2px;
+  }
+  /* The replay badge must stay visible at every width. */
+  .badge {
+    color: var(--color-text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .top {
+      height: 52px;
+    }
+    .who {
+      display: none;
+    }
+  }
+
+  /* Phone: the bar wraps to two rows so the replay badge keeps its place. */
+  @media (max-width: 767px) {
+    .top {
+      height: auto;
+      min-height: 52px;
+      flex-wrap: wrap;
+      gap: 8px;
+      row-gap: 0;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px
+        max(16px, env(safe-area-inset-left, 0px));
+    }
+    /* A 40px tap target. It reaches 8px below the first row, so it is painted above the second. */
+    .brand {
+      order: 1;
+      flex: none;
+      font-size: 12px;
+      padding: 12px 0;
+      margin: -12px 0;
+      position: relative;
+      z-index: 2;
+    }
+    /* Without the version tag, whose 24px box sets the first row's height, the brand's margin
+       box takes those 24px instead, so nothing below it moves. */
+    .top:not(:has(.ver)) .brand {
+      margin: -8px 0;
+    }
+    /* A 36px tap target. */
+    .ver {
+      order: 2;
+      margin: -6px 0 -6px -4px;
+      padding: 11px 6px;
+      min-width: 36px;
+      box-sizing: border-box;
+      text-align: center;
+      border-color: transparent;
+    }
+    .who {
+      display: none;
+    }
+    .src {
+      order: 3;
+      margin: -11px -4px -11px auto;
+      padding: 11px;
+    }
+    .src span {
+      display: none;
+    }
+    .top .sp {
+      order: 4;
+      flex-basis: 100%;
+      height: 8px;
+    }
+    .state {
+      order: 5;
+      flex: none;
+      font-size: 10px;
+    }
+    /* The first row has no room left, so the résumé link sits on the second, after the run
+       state. The padding makes its tap target 24px tall, and the negative margins take that
+       height back so the row does not grow. It ends 1px inside the board's top padding, so it is
+       painted above the board. */
+    .cvl {
+      order: 6;
+      position: relative;
+      z-index: 1;
+      margin: -2px 0 -12px;
+      padding: 0 4px 10px;
+    }
+    .badge {
+      order: 6;
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .state__t {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

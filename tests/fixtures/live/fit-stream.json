@@ -1,0 +1,208 @@
+{
+  "capturedAt": "2026-12-06",
+  "model": "claude-haiku-5-5",
+  "prompt": "Is he a fit for a tech lead role?",
+  "note": "The lines of a live response and `at`, the milliseconds after the response's headers at which each arrived. Based on a real run, then edited to match the sample content.",
+  "arrivals": [
+    {
+      "at": 2,
+      "line": "{\"type\":\"run-start\",\"seq\":0,\"atMs\":0,\"runId\":\"dd2fbbde-47da-4f16-9c17-1a690df033ec\",\"mode\":\"live\",\"source\":\"web\",\"prompt\":\"Is he a fit for a tech lead role?\",\"queryId\":null}"
+    },
+    {
+      "at": 2,
+      "line": "{\"type\":\"gate-result\",\"seq\":1,\"atMs\":0,\"verdict\":\"pass\",\"checks\":[{\"name\":\"length\",\"pass\":true,\"detail\":\"33 / 300 characters\"},{\"name\":\"injection\",\"pass\":true,\"detail\":\"none of 13 listed phrases\"},{\"name\":\"on-topic\",\"pass\":true,\"detail\":\"matched: he, fit, tech, lead, role\"},{\"name\":\"personal-data\",\"pass\":true,\"detail\":\"no e-mail, phone or card-like number\"}]}"
+    },
+    {
+      "at": 2,
+      "line": "{\"type\":\"context-ready\",\"seq\":2,\"atMs\":0,\"promptChars\":33,\"toolCount\":5}"
+    },
+    {
+      "at": 555,
+      "line": "{\"type\":\"step-start\",\"seq\":3,\"atMs\":556,\"step\":1}"
+    },
+    {
+      "at": 1039,
+      "line": "{\"type\":\"tool-call\",\"seq\":4,\"atMs\":1040,\"callId\":\"toolu_018ha5PYMQE9z8HRap79qP8x\",\"step\":1,\"tool\":\"get_roles\",\"input\":{\"role\":\"tech lead\"}}"
+    },
+    {
+      "at": 1149,
+      "line": "{\"type\":\"tool-call\",\"seq\":5,\"atMs\":1150,\"callId\":\"toolu_01BKYPpLAQ9NB3zR6SMzTuti\",\"step\":1,\"tool\":\"get_skills\",\"input\":{\"area\":\"leadership\"}}"
+    },
+    {
+      "at": 1151,
+      "line": "{\"type\":\"tool-result\",\"seq\":6,\"atMs\":1152,\"callId\":\"toolu_018ha5PYMQE9z8HRap79qP8x\",\"tool\":\"get_roles\",\"summary\":\"1 role\",\"durationMs\":1,\"itemCount\":1,\"sourceIds\":[\"role-tech-lead\",\"project-checkout\"]}"
+    },
+    {
+      "at": 1151,
+      "line": "{\"type\":\"block\",\"seq\":7,\"atMs\":1152,\"block\":{\"card\":\"role\",\"id\":\"toolu_018ha5PYMQE9z8HRap79qP8x-0\",\"sourceIds\":[\"role-tech-lead\",\"project-checkout\"],\"sample\":true,\"title\":\"Tech lead\",\"period\":{\"from\":\"2021\",\"to\":\"2024\"},\"scope\":\"e-commerce, teams of 4–8\",\"proof\":[{\"id\":\"project-checkout\",\"title\":\"Checkout rebuild\",\"sample\":true}]}}"
+    },
+    {
+      "at": 1151,
+      "line": "{\"type\":\"tool-result\",\"seq\":8,\"atMs\":1152,\"callId\":\"toolu_01BKYPpLAQ9NB3zR6SMzTuti\",\"tool\":\"get_skills\",\"summary\":\"0 areas · 0 skills\",\"durationMs\":0,\"itemCount\":0,\"sourceIds\":[]}"
+    },
+    {
+      "at": 1153,
+      "line": "{\"type\":\"step-finish\",\"seq\":9,\"atMs\":1153,\"step\":1,\"finishReason\":\"tool-calls\",\"usage\":{\"inputTokens\":1723,\"outputTokens\":192,\"cachedInputTokens\":0}}"
+    },
+    {
+      "at": 1663,
+      "line": "{\"type\":\"step-start\",\"seq\":10,\"atMs\":1664,\"step\":2}"
+    },
+    {
+      "at": 2408,
+      "line": "{\"type\":\"text-delta\",\"seq\":11,\"atMs\":2409,\"text\":\"Robin held\"}"
+    },
+    {
+      "at": 2433,
+      "line": "{\"type\":\"text-delta\",\"seq\":12,\"atMs\":2434,\"text\":\" a tech lead role from \"}"
+    },
+    {
+      "at": 2453,
+      "line": "{\"type\":\"text-delta\",\"seq\":13,\"atMs\":2454,\"text\":\"2021 to 2024,\"}"
+    },
+    {
+      "at": 2476,
+      "line": "{\"type\":\"text-delta\",\"seq\":14,\"atMs\":2476,\"text\":\" covering e-commerce work\"}"
+    },
+    {
+      "at": 2501,
+      "line": "{\"type\":\"text-delta\",\"seq\":15,\"atMs\":2502,\"text\":\" with teams of 4 \"}"
+    },
+    {
+      "at": 2517,
+      "line": "{\"type\":\"text-delta\",\"seq\":16,\"atMs\":2518,\"text\":\"to 8 people\"}"
+    },
+    {
+      "at": 2538,
+      "line": "{\"type\":\"text-delta\",\"seq\":17,\"atMs\":2539,\"text\":\" [role-tech-lead\"}"
+    },
+    {
+      "at": 2559,
+      "line": "{\"type\":\"text-delta\",\"seq\":18,\"atMs\":2560,\"text\":\"]. His chec\"}"
+    },
+    {
+      "at": 2579,
+      "line": "{\"type\":\"text-delta\",\"seq\":19,\"atMs\":2580,\"text\":\"kout rebuild is the\"}"
+    },
+    {
+      "at": 2600,
+      "line": "{\"type\":\"text-delta\",\"seq\":20,\"atMs\":2601,\"text\":\" project\"}"
+    },
+    {
+      "at": 2621,
+      "line": "{\"type\":\"text-delta\",\"seq\":21,\"atMs\":2622,\"text\":\" that back\"}"
+    },
+    {
+      "at": 2642,
+      "line": "{\"type\":\"text-delta\",\"seq\":22,\"atMs\":2643,\"text\":\"s that role\"}"
+    },
+    {
+      "at": 2664,
+      "line": "{\"type\":\"text-delta\",\"seq\":23,\"atMs\":2666,\"text\":\" [project-checkout].\"}"
+    },
+    {
+      "at": 2706,
+      "line": "{\"type\":\"text-delta\",\"seq\":24,\"atMs\":2707,\"text\":\" Whether he fits a\"}"
+    },
+    {
+      "at": 2729,
+      "line": "{\"type\":\"text-delta\",\"seq\":25,\"atMs\":2730,\"text\":\" specific tech lead op\"}"
+    },
+    {
+      "at": 2751,
+      "line": "{\"type\":\"text-delta\",\"seq\":26,\"atMs\":2752,\"text\":\"ening depends on that\"}"
+    },
+    {
+      "at": 2771,
+      "line": "{\"type\":\"text-delta\",\"seq\":27,\"atMs\":2772,\"text\":\" team\"}"
+    },
+    {
+      "at": 2793,
+      "line": "{\"type\":\"text-delta\",\"seq\":28,\"atMs\":2794,\"text\":\" size\"}"
+    },
+    {
+      "at": 2813,
+      "line": "{\"type\":\"text-delta\",\"seq\":29,\"atMs\":2814,\"text\":\" and dom\"}"
+    },
+    {
+      "at": 2836,
+      "line": "{\"type\":\"text-delta\",\"seq\":30,\"atMs\":2837,\"text\":\"ain, which\"}"
+    },
+    {
+      "at": 2855,
+      "line": "{\"type\":\"text-delta\",\"seq\":31,\"atMs\":2857,\"text\":\" you\"}"
+    },
+    {
+      "at": 2876,
+      "line": "{\"type\":\"text-delta\",\"seq\":32,\"atMs\":2877,\"text\":\" can jud\"}"
+    },
+    {
+      "at": 2898,
+      "line": "{\"type\":\"text-delta\",\"seq\":33,\"atMs\":2899,\"text\":\"ge from\"}"
+    },
+    {
+      "at": 2919,
+      "line": "{\"type\":\"text-delta\",\"seq\":34,\"atMs\":2920,\"text\":\" these ent\"}"
+    },
+    {
+      "at": 2941,
+      "line": "{\"type\":\"text-delta\",\"seq\":35,\"atMs\":2942,\"text\":\"ries. The tools\"}"
+    },
+    {
+      "at": 2964,
+      "line": "{\"type\":\"text-delta\",\"seq\":36,\"atMs\":2965,\"text\":\" returned no separ\"}"
+    },
+    {
+      "at": 2983,
+      "line": "{\"type\":\"text-delta\",\"seq\":37,\"atMs\":2984,\"text\":\"ate leadership skill ent\"}"
+    },
+    {
+      "at": 3005,
+      "line": "{\"type\":\"text-delta\",\"seq\":38,\"atMs\":3006,\"text\":\"ries, so I can't spe\"}"
+    },
+    {
+      "at": 3026,
+      "line": "{\"type\":\"text-delta\",\"seq\":39,\"atMs\":3027,\"text\":\"ak to other\"}"
+    },
+    {
+      "at": 3047,
+      "line": "{\"type\":\"text-delta\",\"seq\":40,\"atMs\":3048,\"text\":\" le\"}"
+    },
+    {
+      "at": 3072,
+      "line": "{\"type\":\"text-delta\",\"seq\":41,\"atMs\":3073,\"text\":\"adership are\"}"
+    },
+    {
+      "at": 3090,
+      "line": "{\"type\":\"text-delta\",\"seq\":42,\"atMs\":3091,\"text\":\"as.\"}"
+    },
+    {
+      "at": 3112,
+      "line": "{\"type\":\"text-delta\",\"seq\":43,\"atMs\":3113,\"text\":\" The returned role\"}"
+    },
+    {
+      "at": 3134,
+      "line": "{\"type\":\"text-delta\",\"seq\":44,\"atMs\":3135,\"text\":\" and project records are marked as sam\"}"
+    },
+    {
+      "at": 3155,
+      "line": "{\"type\":\"text-delta\",\"seq\":45,\"atMs\":3156,\"text\":\"ples, so check\"}"
+    },
+    {
+      "at": 3177,
+      "line": "{\"type\":\"text-delta\",\"seq\":46,\"atMs\":3178,\"text\":\" them before relying on them.\"}"
+    },
+    {
+      "at": 3202,
+      "line": "{\"type\":\"step-finish\",\"seq\":47,\"atMs\":3202,\"step\":2,\"finishReason\":\"stop\",\"usage\":{\"inputTokens\":2100,\"outputTokens\":335,\"cachedInputTokens\":0}}"
+    },
+    {
+      "at": 3202,
+      "line": "{\"type\":\"eval-result\",\"seq\":48,\"atMs\":3203,\"checks\":[{\"name\":\"schema\",\"pass\":true,\"detail\":\"2 outputs and 1 card re-parsed\"},{\"name\":\"grounding\",\"pass\":true,\"detail\":\"cited role-tech-lead, project-checkout; all returned\"},{\"name\":\"tool-use\",\"pass\":true,\"detail\":\"2 tool results\"},{\"name\":\"completion\",\"pass\":true,\"detail\":\"final reason stop · 2 / 4 steps · largest step 335 / 1200 tokens\"}],\"verdict\":\"verified\"}"
+    },
+    {
+      "at": 3202,
+      "line": "{\"type\":\"run-finish\",\"seq\":49,\"atMs\":3203,\"usage\":{\"inputTokens\":3823,\"outputTokens\":527,\"steps\":2,\"finishReason\":\"stop\"},\"totalMs\":3203}"
+    }
+  ]
+}

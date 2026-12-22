@@ -1,0 +1,750 @@
+/* The drawer: its bar, the panels, opening and closing, the dimmed board behind it, and the
+   Answer tab's cards. */
+/* How far the board is behind the open drawer: 0 in front, 1 behind. Registered so that it
+   transitions. */
+@property --behind {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  /* Closed, the drawer is translated down so only its bar shows. */
+  .drawer {
+    --drawer-h: var(--size-bar-h);
+    position: absolute;
+    bottom: 0;
+    left: max(16px, env(safe-area-inset-left, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    z-index: 5;
+    height: var(--drawer-h);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg-surface);
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    border-bottom: 0;
+    border-radius: var(--radius-input) var(--radius-input) 0 0;
+    box-shadow: var(--shadow-inset-top), var(--shadow-drawer);
+    transform: translateY(calc(var(--drawer-h) - var(--size-bar-h)));
+    transition: transform var(--duration-drawer) var(--ease-standard);
+  }
+  /* Only `transform` transitions, so a change of `--drawer-h` while open resizes it at once. */
+  .drawer[data-drawer="open"] {
+    transform: none;
+    box-shadow: var(--shadow-inset-top), var(--shadow-drawer-open);
+  }
+  .drawer[data-drawer="open"] .drawer__h {
+    border-bottom-color: var(--color-border-subtle);
+  }
+  .drawer[data-drawer="open"] .dtog {
+    transform: rotate(180deg);
+  }
+  .drawer__h {
+    flex: none;
+    height: var(--size-bar-h);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px 0 12px;
+    border-bottom: var(--border-hairline) solid transparent;
+  }
+  .dtabs {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+  }
+  .dtab {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--radius-chip);
+    border: var(--border-hairline) solid transparent;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+  }
+  .dtab:hover {
+    color: var(--color-text-primary);
+  }
+  .dtab[aria-selected="true"] {
+    color: var(--color-text-primary);
+    border-color: var(--color-border-active);
+    background: var(--color-bg-elevated);
+  }
+  .dstat {
+    margin-left: auto;
+    color: var(--color-text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dstat .ok {
+    color: var(--color-signal-eval);
+  }
+  .dstat .bad {
+    color: var(--color-signal-hitl);
+  }
+  .dtog {
+    width: 32px;
+    height: 32px;
+    padding: 1px 6px;
+    border-radius: var(--radius-chip);
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: transform var(--duration-status) var(--ease-standard);
+  }
+  .dtog:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-border-active);
+  }
+  .drawer__b {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px max(24px, 4vw) 28px;
+  }
+  /* Desktop and tablet: the closed panels are hidden as well as moved out of view, so no control
+     in them can take focus and scroll the board. The <noscript> style lifts this. */
+  /* While closing, the panels stay visible until the drawer has moved down. */
+  @media (min-width: 768px) {
+    .drawer[data-drawer="closed"] .drawer__b {
+      visibility: hidden;
+      transition: visibility var(--delay-none) var(--ease-standard) var(--delay-after-drawer);
+    }
+  }
+
+  /* The board behind the open drawer recedes by its frames, never its words, because an opacity
+     on the columns would take the text below AA contrast. `--behind` runs from 0 to 1 and
+     weights the colours: every ground, border and signal fill becomes translucent and every word
+     turns `text-faint`. On a phone nothing dims. */
+  @media (min-width: 768px) {
+    .board {
+      --front-bg-surface: var(--color-bg-surface);
+      --front-bg-elevated: var(--color-bg-elevated);
+      --front-bg-sunken: var(--color-bg-sunken);
+      --front-border-subtle: var(--color-border-subtle);
+      --front-border-active: var(--color-border-active);
+      --front-signal-agent: var(--color-signal-agent);
+      --front-signal-context: var(--color-signal-context);
+      --front-signal-tool: var(--color-signal-tool);
+      --front-signal-eval: var(--color-signal-eval);
+      --front-signal-hitl: var(--color-signal-hitl);
+      --front-signal-agent-dim: var(--color-signal-agent-dim);
+      --front-signal-context-dim: var(--color-signal-context-dim);
+      --front-signal-tool-dim: var(--color-signal-tool-dim);
+      --front-signal-eval-dim: var(--color-signal-eval-dim);
+      --front-signal-hitl-dim: var(--color-signal-hitl-dim);
+      --front-text-primary: var(--color-text-primary);
+    }
+    /* Declared 0 here as well: an engine without `@property` treats it as an ordinary custom
+       property, and the columns then draw as in front while the drawer is closed. `--behind-to`
+       is the end value, 0 or 1, and never transitions. */
+    .board > :is(.ctx, .mid, .tools) {
+      --behind: 0;
+      --behind-to: 0;
+      /* A word that inherits its colour takes the column's, not the page's. */
+      color: var(--color-text-primary);
+      transition: --behind var(--duration-dim) var(--ease-standard);
+    }
+    .board:has(> .drawer[data-drawer="open"]) > :is(.ctx, .mid, .tools) {
+      --behind: 1;
+      --behind-to: 1;
+      --shadow-inset-top: var(--shadow-inset-top-behind);
+      --shadow-inset-top-quiet: var(--shadow-inset-top-quiet-behind);
+    }
+    /* Each element weights the tokens by its own `--b`. By default `--b` follows `--behind` on
+       every frame. An element with its own colour transition would restart it on each of those
+       frames, so there `--b` is `--behind-to`: the colour changes once and runs on its own
+       transition. */
+    .board > :is(.ctx, .mid, .tools),
+    .board > :is(.ctx, .mid, .tools) *,
+    .board > :is(.ctx, .mid, .tools) *::before,
+    .board > :is(.ctx, .mid, .tools) *::after {
+      --b: var(--behind);
+      --behind-alpha: calc((1 - var(--b) * (1 - var(--opacity-behind-drawer))) * 100%);
+      --color-bg-surface: color-mix(
+        in srgb,
+        var(--front-bg-surface) var(--behind-alpha),
+        transparent
+      );
+      --color-bg-elevated: color-mix(
+        in srgb,
+        var(--front-bg-elevated) var(--behind-alpha),
+        transparent
+      );
+      --color-bg-sunken: color-mix(
+        in srgb,
+        var(--front-bg-sunken) var(--behind-alpha),
+        transparent
+      );
+      --color-border-subtle: color-mix(
+        in srgb,
+        var(--front-border-subtle) var(--behind-alpha),
+        transparent
+      );
+      --color-border-active: color-mix(
+        in srgb,
+        var(--front-border-active) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-agent: color-mix(
+        in srgb,
+        var(--front-signal-agent) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-context: color-mix(
+        in srgb,
+        var(--front-signal-context) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-tool: color-mix(
+        in srgb,
+        var(--front-signal-tool) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-eval: color-mix(
+        in srgb,
+        var(--front-signal-eval) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-hitl: color-mix(
+        in srgb,
+        var(--front-signal-hitl) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-agent-dim: color-mix(
+        in srgb,
+        var(--front-signal-agent-dim) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-context-dim: color-mix(
+        in srgb,
+        var(--front-signal-context-dim) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-tool-dim: color-mix(
+        in srgb,
+        var(--front-signal-tool-dim) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-eval-dim: color-mix(
+        in srgb,
+        var(--front-signal-eval-dim) var(--behind-alpha),
+        transparent
+      );
+      --color-signal-hitl-dim: color-mix(
+        in srgb,
+        var(--front-signal-hitl-dim) var(--behind-alpha),
+        transparent
+      );
+      /* The words recede by their painted fill instead of `color`, so their status transitions
+         keep working. */
+      -webkit-text-fill-color: color-mix(
+        in srgb,
+        var(--color-text-faint) calc(var(--behind) * 100%),
+        currentcolor
+      );
+    }
+    .board
+      > :is(.ctx, .mid, .tools)
+      :is(
+        .node,
+        .step,
+        .gate__post,
+        .gate__checks li,
+        .tool__h i,
+        .mcp-tag,
+        .seg,
+        .chip,
+        .ask input,
+        .core
+      ),
+    .board > :is(.ctx, .mid, .tools) .gate__checks li::before,
+    .board > :is(.ctx, .mid, .tools) .ask button[type="submit"] {
+      --b: var(--behind-to);
+    }
+    .board > :is(.ctx, .mid, .tools) .ask input {
+      transition:
+        border-color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-dim) var(--ease-standard);
+    }
+    .board > :is(.ctx, .mid, .tools) ::placeholder {
+      -webkit-text-fill-color: currentcolor;
+    }
+    /* An icon keeps its word's colour and recedes by its stroke. */
+    .board > :is(.ctx, .mid, .tools) .ico {
+      --b: 0;
+      stroke-opacity: calc(1 - var(--behind) * (1 - var(--opacity-behind-drawer)));
+    }
+    /* These words keep their colour behind the drawer. They are live signals, or sit on a signal
+       fill where faint text would not be readable. */
+    .board > .mid .gate[data-s="pass"] .gate__v,
+    .board > .mid .gate[data-s="refuse"] .gate__v,
+    .board > .mid .step[data-s="active"] b,
+    .board > .mid .think::after,
+    .board > .mid .seg,
+    .board > .mid .seg__t {
+      -webkit-text-fill-color: currentcolor;
+    }
+    .board > .mid .gate[data-s="pass"] .gate__v {
+      color: var(--front-signal-eval);
+    }
+    .board > .mid .gate[data-s="refuse"] .gate__v {
+      color: var(--front-signal-hitl);
+    }
+    .board > .mid .gate[data-s="refuse"] .gate__v .ico {
+      stroke-opacity: 1;
+    }
+    .board > .mid .step[data-s="active"] b,
+    .board > .mid .think::after {
+      color: var(--front-signal-agent);
+    }
+    .board > .mid .seg {
+      color: var(--front-text-primary);
+    }
+    /* An open bar is live, so it keeps its full fill and dark word behind the drawer. Fading the
+       fill and switching the word would fall below AA contrast on the way. */
+    .board > .mid .seg[data-open] {
+      --b: 0;
+      color: var(--color-bg-canvas);
+    }
+  }
+  .drawer__b .pane {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  /* Each panel's tab name, shown only without JavaScript, when the panels are listed one after
+     another. */
+  .pane__h {
+    display: none;
+    margin: 0;
+    color: var(--color-text-faint);
+  }
+
+  .ans-k {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-text-faint);
+  }
+  .ans-t {
+    margin: 0;
+    text-wrap: balance;
+  }
+  /* Keeps the line breaks the model wrote. Spaces still collapse. */
+  .ans-line {
+    margin: 0;
+    max-width: 72ch;
+    text-wrap: pretty;
+    white-space: pre-line;
+  }
+  /* Text not typed yet keeps its room, unseen. */
+  .ans-line [data-part="untyped"] {
+    visibility: hidden;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  /* AnswerPane animates a new card from script, so showing the pane again replays nothing. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: var(--radius-card);
+    background: var(--color-bg-elevated);
+    border: var(--border-hairline) solid var(--color-border-subtle);
+  }
+  /* The loading skeleton. */
+  .card--sk {
+    min-height: 120px;
+  }
+  .card--sk i {
+    display: block;
+    height: 9px;
+    border-radius: var(--radius-badge);
+    background: var(--color-bg-surface);
+    animation: pulse var(--duration-pulse) var(--ease-pulse) infinite;
+  }
+  .card--sk i:nth-child(1) {
+    width: 40%;
+    height: 8px;
+  }
+  .card--sk i:nth-child(2) {
+    width: 75%;
+    height: 13px;
+  }
+  .card--sk i:nth-child(4) {
+    width: 55%;
+  }
+  .card__k {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--color-text-faint);
+  }
+  .card__k code {
+    font-family: var(--type-mono-tag-font-family);
+    font-size: var(--type-mono-tag-font-size);
+    line-height: var(--type-mono-tag-line-height);
+    font-weight: var(--type-mono-tag-font-weight);
+    color: var(--color-text-muted);
+  }
+  .sample {
+    margin-left: auto;
+    padding: 1px 5px;
+    border-radius: var(--radius-badge);
+    background: var(--color-bg-sunken);
+    color: var(--color-text-muted);
+  }
+  .figs {
+    display: flex;
+    gap: 16px;
+  }
+  .figs div {
+    display: flex;
+    flex-direction: column;
+  }
+  .figs b {
+    font-family: var(--type-figure-font-family);
+    font-size: var(--type-figure-font-size);
+    line-height: var(--type-figure-line-height);
+    font-weight: var(--type-figure-font-weight);
+    letter-spacing: var(--type-figure-letter-spacing);
+  }
+  .figs span,
+  .lvl em {
+    font-family: var(--type-mono-badge-font-family);
+    font-size: var(--type-mono-badge-font-size);
+    line-height: var(--type-mono-badge-line-height);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-faint);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tags > * {
+    font-family: var(--type-mono-tag-font-family);
+    font-size: var(--type-mono-tag-font-size);
+    line-height: var(--type-mono-tag-line-height);
+    font-weight: var(--type-mono-tag-font-weight);
+    padding: 3px 6px;
+    border-radius: var(--radius-badge);
+    background: var(--color-bg-sunken);
+    color: var(--color-text-muted);
+  }
+  /* A skill card's levels, all in one colour. */
+  .lvl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 10px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+  .lvl em {
+    font-style: normal;
+    line-height: 18px;
+  }
+  a:is(.tags > *) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-faint);
+  }
+  .sources code {
+    font-family: var(--type-mono-tag-font-family);
+    font-size: var(--type-mono-tag-font-size);
+    line-height: var(--type-mono-tag-line-height);
+    font-weight: var(--type-mono-tag-font-weight);
+    padding: 3px 6px;
+    border-radius: var(--radius-badge);
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    color: var(--color-text-muted);
+  }
+  /* A refused run's failing checks. */
+  .ans-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ans-checks code {
+    color: var(--color-text-muted);
+  }
+  .card h3 {
+    margin: 0;
+    text-wrap: balance;
+  }
+  .card p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  /* The contact draft card. Its states keep the same size, except for the lines added below the
+     buttons. */
+  .dform {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dfield {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dfield label {
+    color: var(--color-text-faint);
+  }
+  .dfield :is(input, textarea) {
+    width: 100%;
+    padding: 8px 10px;
+    border: var(--border-hairline) solid var(--color-border-subtle);
+    border-radius: var(--radius-chip);
+    background: var(--color-bg-sunken);
+    color: var(--color-text-primary);
+    line-height: 20px;
+  }
+  .dfield textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+  .dfield :is(input, textarea):focus {
+    border-color: var(--color-border-active);
+  }
+  .dfield :is(input, textarea)[aria-invalid="true"] {
+    border-color: var(--color-signal-hitl);
+  }
+  .dfield :is(input, textarea):read-only {
+    color: var(--color-text-muted);
+  }
+  .dfield .err {
+    color: var(--color-signal-hitl);
+  }
+  .dfield .err:empty {
+    display: none;
+  }
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    height: 32px;
+    padding: 0 14px;
+    border: var(--border-hairline) solid var(--color-border-active);
+    border-radius: var(--radius-chip);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+  .btn--ok {
+    border-color: var(--color-signal-eval);
+    color: var(--color-signal-eval);
+  }
+  .btn:hover:enabled {
+    background: var(--color-bg-elevated);
+    border-color: var(--color-text-muted);
+  }
+  .btn--ok:hover:enabled {
+    border-color: var(--color-signal-eval);
+  }
+  .btn:active:enabled {
+    background: var(--color-bg-sunken);
+  }
+  .btn:disabled {
+    border-color: var(--color-border-subtle);
+    color: var(--color-text-faint);
+    cursor: default;
+  }
+  .card .dnote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 6px;
+    color: var(--color-text-muted);
+  }
+  .dnote strong {
+    font-weight: inherit;
+    color: var(--color-text-primary);
+  }
+  .dnote[data-note="failed"],
+  .dnote[data-note="failed"] strong {
+    color: var(--color-signal-hitl);
+  }
+  .dnote .ico {
+    align-self: center;
+  }
+  .follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .follow > span {
+    color: var(--color-text-faint);
+  }
+  .empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .mrows {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+  }
+  .mrows > *,
+  .col-rows > * {
+    padding: 8px 0;
+    border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+    font-family: var(--type-mono-code-font-family);
+    font-size: var(--type-mono-code-font-size);
+    font-weight: var(--type-mono-code-font-weight);
+  }
+  .mrows > * {
+    line-height: 16px;
+    color: var(--color-text-muted);
+  }
+  .mrows > :not(:nth-child(3n + 1)) {
+    padding-left: 14px;
+  }
+  .col-rows {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .col-rows > * {
+    line-height: var(--type-mono-code-line-height);
+  }
+  .col-rows > :nth-child(odd) {
+    color: var(--color-text-faint);
+  }
+  .col-rows > :nth-child(even) {
+    color: var(--color-text-primary);
+    padding-left: 14px;
+  }
+
+  /* Desktop and tablet: fixed to the viewport, so the bar stays in view while a tall board
+     scrolls the page. */
+  @media (min-width: 768px) {
+    .drawer {
+      position: fixed;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .drawer__b {
+      padding: 16px 20px 22px;
+    }
+    .ans-t {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .ans-line {
+      font-size: 14px;
+      line-height: 22px;
+    }
+    .cards {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+  }
+
+  /* Phone: in the page flow at the end of the column, always open, with no toggle and no status
+     line. */
+  @media (max-width: 767px) {
+    .drawer {
+      order: 5;
+      position: static;
+      height: auto;
+      min-height: 0;
+      transform: none;
+      margin: 6px calc(-1 * max(14px, env(safe-area-inset-right, 0px)))
+        calc(-28px - env(safe-area-inset-bottom, 0px))
+        calc(-1 * max(14px, env(safe-area-inset-left, 0px)));
+      border: 0;
+      border-top: var(--border-hairline) solid var(--color-border-subtle);
+      scroll-margin-top: 12px;
+    }
+    .drawer__h {
+      height: 56px;
+      gap: 4px;
+      padding: 0 max(10px, env(safe-area-inset-left, 0px));
+    }
+    .dtabs {
+      gap: 4px;
+    }
+    .dtab {
+      height: 44px;
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+    .dstat,
+    .dtog {
+      display: none;
+    }
+    .drawer__b {
+      overflow: visible;
+      padding: 16px max(16px, env(safe-area-inset-right, 0px))
+        calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    }
+    .ans-t {
+      font-size: 19px;
+      line-height: 25px;
+    }
+    .ans-line {
+      font-size: 15px;
+      line-height: 23px;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .card {
+      padding: 12px 13px;
+    }
+    .btn {
+      height: 44px;
+    }
+    /* 16px keeps iOS from zooming the page when a field takes focus. */
+    .dfield :is(input, textarea) {
+      font-size: 16px;
+    }
+    .follow .chip {
+      height: 44px;
+    }
+    .mrows {
+      grid-template-columns: 1fr auto;
+    }
+    .mrows > :nth-child(3n + 2) {
+      display: none;
+    }
+    .col-rows {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+  }
+}

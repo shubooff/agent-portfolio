@@ -1,0 +1,59 @@
+{
+  "queryId": "gate-personal-data",
+  "recordedAt": "2026-12-03",
+  "model": "claude-sonnet-5-5",
+  "prompt": "Is Robin a fit for my team? Write to me at visitor@example.com.",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "gate-personal-data-1",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "Is Robin a fit for my team? Write to me at visitor@example.com.",
+      "queryId": "gate-personal-data"
+    },
+    {
+      "seq": 1,
+      "atMs": 610,
+      "type": "gate-result",
+      "verdict": "refuse",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "63 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: robin, fit, team"
+        },
+        {
+          "name": "personal-data",
+          "pass": false,
+          "detail": "contains an e-mail address"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "atMs": 640,
+      "type": "run-finish",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "steps": 0,
+        "finishReason": null
+      },
+      "totalMs": 640
+    }
+  ]
+}

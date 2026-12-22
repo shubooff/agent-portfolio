@@ -1,0 +1,824 @@
+{
+  "queryId": "work",
+  "recordedAt": "2026-12-22",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What kind of work has Robin done?",
+  "events": [
+    {
+      "type": "run-start",
+      "seq": 0,
+      "atMs": 0,
+      "runId": "5b53cffa-37ba-4485-89f9-391c59ffb904",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What kind of work has Robin done?",
+      "queryId": "work"
+    },
+    {
+      "type": "gate-result",
+      "seq": 1,
+      "atMs": 1,
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "33 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: work, robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "type": "context-ready",
+      "seq": 2,
+      "atMs": 1,
+      "promptChars": 33,
+      "toolCount": 6
+    },
+    {
+      "type": "step-start",
+      "seq": 3,
+      "atMs": 878,
+      "step": 1
+    },
+    {
+      "type": "tool-call",
+      "seq": 4,
+      "atMs": 974,
+      "callId": "toolu_01EZfCJYRQqWqHMgguvmXPiE",
+      "step": 1,
+      "tool": "get_projects",
+      "input": {
+        "detail": false
+      }
+    },
+    {
+      "type": "tool-call",
+      "seq": 5,
+      "atMs": 1046,
+      "callId": "toolu_01GLjgZJesR9ggbTzfzhmZ5n",
+      "step": 1,
+      "tool": "get_roles",
+      "input": {}
+    },
+    {
+      "type": "tool-result",
+      "seq": 6,
+      "atMs": 1047,
+      "callId": "toolu_01EZfCJYRQqWqHMgguvmXPiE",
+      "tool": "get_projects",
+      "summary": "7 projects",
+      "durationMs": 3,
+      "itemCount": 7,
+      "sourceIds": [
+        "project-agent",
+        "project-knowledge-base",
+        "project-booking-migration",
+        "project-reporting-portal",
+        "project-component-libraries",
+        "project-storefronts",
+        "project-marketing-sites"
+      ]
+    },
+    {
+      "type": "block",
+      "seq": 7,
+      "atMs": 1048,
+      "block": {
+        "card": "project",
+        "id": "toolu_01EZfCJYRQqWqHMgguvmXPiE-0",
+        "sourceIds": ["project-agent"],
+        "sample": false,
+        "title": "agent://robin-vale",
+        "where": "Personal project · AI portfolio",
+        "role": "Architect and builder",
+        "year": "2026",
+        "text": "This site: an agent that answers questions about Robin from a folder of content files, shows every step of its run as it happens, and serves the same tools to other agents as a remote MCP server.",
+        "figures": [],
+        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 8,
+      "atMs": 1049,
+      "block": {
+        "card": "project",
+        "id": "toolu_01EZfCJYRQqWqHMgguvmXPiE-1",
+        "sourceIds": ["project-knowledge-base"],
+        "sample": false,
+        "title": "Harbour handbook assistant",
+        "where": "Ferry network · internal assistant",
+        "role": "Architect and builder",
+        "year": "2025",
+        "text": "An assistant that answers crew questions from the operations handbook. Every answer links to the page it came from, and people only get answers from documents they are allowed to open.",
+        "figures": [],
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 9,
+      "atMs": 1049,
+      "block": {
+        "card": "project",
+        "id": "toolu_01EZfCJYRQqWqHMgguvmXPiE-2",
+        "sourceIds": ["project-booking-migration"],
+        "sample": false,
+        "title": "Booking site migration",
+        "where": "Ferry network · online booking",
+        "role": "Staff engineer",
+        "year": "2024",
+        "text": "Robin led the move of a booking site from a single old application to Next.js, one route at a time, while the old site kept selling tickets.",
+        "figures": [],
+        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 10,
+      "atMs": 1049,
+      "block": {
+        "card": "project",
+        "id": "toolu_01EZfCJYRQqWqHMgguvmXPiE-3",
+        "sourceIds": ["project-reporting-portal"],
+        "sample": false,
+        "title": "Energy reporting portal",
+        "where": "Freelance · customer portal",
+        "role": "Full-stack engineer",
+        "year": "2022",
+        "text": "A portal where building managers see their energy use, and each customer sees only their own buildings. Robin designed and built it alone, from the database to the deployment.",
+        "figures": [],
+        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 11,
+      "atMs": 1049,
+      "block": {
+        "card": "project",
+        "id": "toolu_01EZfCJYRQqWqHMgguvmXPiE-4",
+        "sourceIds": ["project-component-libraries"],
+        "sample": false,
+        "title": "Tidewater design system",
+        "where": "Product company · design systems",
+        "role": "Senior software engineer",
+        "year": "2021",
+        "text": "A component library shared by four product teams, with design tokens for two brands, so new screens started from accessible parts instead of copies.",
+        "figures": [],
+        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 12,
+      "atMs": 1049,
+      "block": {
+        "card": "project",
+        "id": "toolu_01EZfCJYRQqWqHMgguvmXPiE-5",
+        "sourceIds": ["project-storefronts"],
+        "sample": false,
+        "title": "Independent bookshop storefronts",
+        "where": "Retail · agency work",
+        "role": "Senior software engineer",
+        "year": "2020",
+        "text": "Storefronts for a group of independent bookshops: shared code, one theme per shop, with search, checkout and click-and-collect.",
+        "figures": [],
+        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 13,
+      "atMs": 1049,
+      "block": {
+        "card": "project",
+        "id": "toolu_01EZfCJYRQqWqHMgguvmXPiE-6",
+        "sourceIds": ["project-marketing-sites"],
+        "sample": false,
+        "title": "Festival launch sites",
+        "where": "Studio work · campaigns",
+        "role": "Frontend engineer",
+        "year": "2019",
+        "text": "Launch sites for music and film festivals, built around motion: scroll-driven scenes, page transitions and a programme that editors changed in a headless CMS.",
+        "figures": [],
+        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 14,
+      "atMs": 1049,
+      "callId": "toolu_01GLjgZJesR9ggbTzfzhmZ5n",
+      "tool": "get_roles",
+      "summary": "3 roles",
+      "durationMs": 1,
+      "itemCount": 3,
+      "sourceIds": [
+        "role-ai-engineer",
+        "project-agent",
+        "project-knowledge-base",
+        "role-solutions-architect",
+        "project-booking-migration",
+        "role-full-stack",
+        "project-storefronts",
+        "project-reporting-portal",
+        "project-component-libraries"
+      ]
+    },
+    {
+      "type": "block",
+      "seq": 15,
+      "atMs": 1049,
+      "block": {
+        "card": "role",
+        "id": "toolu_01GLjgZJesR9ggbTzfzhmZ5n-0",
+        "sourceIds": ["role-ai-engineer", "project-agent", "project-knowledge-base"],
+        "sample": false,
+        "title": "AI engineer",
+        "period": {
+          "from": "2025",
+          "to": null
+        },
+        "scope": "agents, retrieval, evals and MCP servers",
+        "proof": [
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 16,
+      "atMs": 1050,
+      "block": {
+        "card": "role",
+        "id": "toolu_01GLjgZJesR9ggbTzfzhmZ5n-1",
+        "sourceIds": [
+          "role-solutions-architect",
+          "project-agent",
+          "project-knowledge-base",
+          "project-booking-migration"
+        ],
+        "sample": false,
+        "title": "Solutions architect",
+        "period": {
+          "from": "2024",
+          "to": null
+        },
+        "scope": "web platforms, data access and AI systems",
+        "proof": [
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          },
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 17,
+      "atMs": 1050,
+      "block": {
+        "card": "role",
+        "id": "toolu_01GLjgZJesR9ggbTzfzhmZ5n-2",
+        "sourceIds": [
+          "role-full-stack",
+          "project-storefronts",
+          "project-booking-migration",
+          "project-reporting-portal",
+          "project-component-libraries"
+        ],
+        "sample": false,
+        "title": "Full-stack engineer",
+        "period": {
+          "from": "2016",
+          "to": null
+        },
+        "scope": "React, Next.js, Node.js and PostgreSQL, storefronts to portals",
+        "proof": [
+          {
+            "id": "project-storefronts",
+            "title": "Independent bookshop storefronts",
+            "sample": false
+          },
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          },
+          {
+            "id": "project-reporting-portal",
+            "title": "Energy reporting portal",
+            "sample": false
+          },
+          {
+            "id": "project-component-libraries",
+            "title": "Tidewater design system",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "step-finish",
+      "seq": 18,
+      "atMs": 1052,
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2425,
+        "outputTokens": 51,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "step-start",
+      "seq": 19,
+      "atMs": 4252,
+      "step": 2
+    },
+    {
+      "type": "text-delta",
+      "seq": 20,
+      "atMs": 4257,
+      "text": "Robin's work is most"
+    },
+    {
+      "type": "text-delta",
+      "seq": 21,
+      "atMs": 4259,
+      "text": "ly web eng"
+    },
+    {
+      "type": "text-delta",
+      "seq": 22,
+      "atMs": 4259,
+      "text": "ineering in React"
+    },
+    {
+      "type": "text-delta",
+      "seq": 23,
+      "atMs": 4259,
+      "text": " and Next.js."
+    },
+    {
+      "type": "text-delta",
+      "seq": 24,
+      "atMs": 4259,
+      "text": " Since 2024"
+    },
+    {
+      "type": "text-delta",
+      "seq": 25,
+      "atMs": 4260,
+      "text": " it has also included AI syst"
+    },
+    {
+      "type": "text-delta",
+      "seq": 26,
+      "atMs": 4260,
+      "text": "ems and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 27,
+      "atMs": 4260,
+      "text": " architecture. The full-st"
+    },
+    {
+      "type": "text-delta",
+      "seq": 28,
+      "atMs": 4260,
+      "text": "ack role is"
+    },
+    {
+      "type": "text-delta",
+      "seq": 29,
+      "atMs": 4260,
+      "text": " listed from"
+    },
+    {
+      "type": "text-delta",
+      "seq": 30,
+      "atMs": 4260,
+      "text": " 2016, and the AI"
+    },
+    {
+      "type": "text-delta",
+      "seq": 31,
+      "atMs": 4261,
+      "text": " eng"
+    },
+    {
+      "type": "text-delta",
+      "seq": 32,
+      "atMs": 4261,
+      "text": "ineer and solutions architect"
+    },
+    {
+      "type": "text-delta",
+      "seq": 33,
+      "atMs": 4261,
+      "text": " roles from"
+    },
+    {
+      "type": "text-delta",
+      "seq": 34,
+      "atMs": 4261,
+      "text": " 2025 and 2024"
+    },
+    {
+      "type": "text-delta",
+      "seq": 35,
+      "atMs": 4261,
+      "text": " [role-full"
+    },
+    {
+      "type": "text-delta",
+      "seq": 36,
+      "atMs": 4261,
+      "text": "-stack] [role-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 37,
+      "atMs": 4261,
+      "text": "ai-engineer] [role"
+    },
+    {
+      "type": "text-delta",
+      "seq": 38,
+      "atMs": 4261,
+      "text": "-solutions-architect]."
+    },
+    {
+      "type": "text-delta",
+      "seq": 39,
+      "atMs": 4262,
+      "text": "\n\nThe newer"
+    },
+    {
+      "type": "text-delta",
+      "seq": 40,
+      "atMs": 4262,
+      "text": " work cent"
+    },
+    {
+      "type": "text-delta",
+      "seq": 41,
+      "atMs": 4262,
+      "text": "res on ass"
+    },
+    {
+      "type": "text-delta",
+      "seq": 42,
+      "atMs": 4262,
+      "text": "istants that"
+    },
+    {
+      "type": "text-delta",
+      "seq": 43,
+      "atMs": 4262,
+      "text": " answer from contro"
+    },
+    {
+      "type": "text-delta",
+      "seq": 44,
+      "atMs": 4262,
+      "text": "lled sources. The Har"
+    },
+    {
+      "type": "text-delta",
+      "seq": 45,
+      "atMs": 4262,
+      "text": "bour handbook assistant"
+    },
+    {
+      "type": "text-delta",
+      "seq": 46,
+      "atMs": 4262,
+      "text": " links every answer to its"
+    },
+    {
+      "type": "text-delta",
+      "seq": 47,
+      "atMs": 4263,
+      "text": " source page and only dra"
+    },
+    {
+      "type": "text-delta",
+      "seq": 48,
+      "atMs": 4263,
+      "text": "ws on"
+    },
+    {
+      "type": "text-delta",
+      "seq": 49,
+      "atMs": 4263,
+      "text": " documents the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 50,
+      "atMs": 4263,
+      "text": " person"
+    },
+    {
+      "type": "text-delta",
+      "seq": 51,
+      "atMs": 4263,
+      "text": " is"
+    },
+    {
+      "type": "text-delta",
+      "seq": 52,
+      "atMs": 4263,
+      "text": " allowed to open [project-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 53,
+      "atMs": 4263,
+      "text": "knowledge-base]."
+    },
+    {
+      "type": "text-delta",
+      "seq": 54,
+      "atMs": 4263,
+      "text": " The same"
+    },
+    {
+      "type": "text-delta",
+      "seq": 55,
+      "atMs": 4263,
+      "text": " Next.js base"
+    },
+    {
+      "type": "text-delta",
+      "seq": 56,
+      "atMs": 4264,
+      "text": " car"
+    },
+    {
+      "type": "text-delta",
+      "seq": 57,
+      "atMs": 4264,
+      "text": "ried"
+    },
+    {
+      "type": "text-delta",
+      "seq": 58,
+      "atMs": 4264,
+      "text": " the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 59,
+      "atMs": 4264,
+      "text": " earlier projects."
+    },
+    {
+      "type": "text-delta",
+      "seq": 60,
+      "atMs": 4264,
+      "text": " Robin led the boo"
+    },
+    {
+      "type": "text-delta",
+      "seq": 61,
+      "atMs": 4264,
+      "text": "king site mig"
+    },
+    {
+      "type": "text-delta",
+      "seq": 62,
+      "atMs": 4264,
+      "text": "ration one"
+    },
+    {
+      "type": "text-delta",
+      "seq": 63,
+      "atMs": 4265,
+      "text": " route at a time, and the old"
+    },
+    {
+      "type": "text-delta",
+      "seq": 64,
+      "atMs": 4265,
+      "text": " site kept selling tickets"
+    },
+    {
+      "type": "text-delta",
+      "seq": 65,
+      "atMs": 4265,
+      "text": " thro"
+    },
+    {
+      "type": "text-delta",
+      "seq": 66,
+      "atMs": 4265,
+      "text": "ughout [project-booking-"
+    },
+    {
+      "type": "text-delta",
+      "seq": 67,
+      "atMs": 4265,
+      "text": "migration].\n\nRob"
+    },
+    {
+      "type": "text-delta",
+      "seq": 68,
+      "atMs": 4265,
+      "text": "in has"
+    },
+    {
+      "type": "text-delta",
+      "seq": 69,
+      "atMs": 4265,
+      "text": " also wor"
+    },
+    {
+      "type": "text-delta",
+      "seq": 70,
+      "atMs": 4265,
+      "text": "ked across"
+    },
+    {
+      "type": "text-delta",
+      "seq": 71,
+      "atMs": 4265,
+      "text": " the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 72,
+      "atMs": 4266,
+      "text": " stack and on sh"
+    },
+    {
+      "type": "text-delta",
+      "seq": 73,
+      "atMs": 4266,
+      "text": "ared t"
+    },
+    {
+      "type": "text-delta",
+      "seq": 74,
+      "atMs": 4266,
+      "text": "ooling. They"
+    },
+    {
+      "type": "text-delta",
+      "seq": 75,
+      "atMs": 4266,
+      "text": " built the energy reporting port"
+    },
+    {
+      "type": "text-delta",
+      "seq": 76,
+      "atMs": 4266,
+      "text": "al alone, from the database to"
+    },
+    {
+      "type": "text-delta",
+      "seq": 77,
+      "atMs": 4266,
+      "text": " the deployment, and each"
+    },
+    {
+      "type": "text-delta",
+      "seq": 78,
+      "atMs": 4266,
+      "text": " customer sees only their own bu"
+    },
+    {
+      "type": "text-delta",
+      "seq": 79,
+      "atMs": 4266,
+      "text": "ildings [project-reporting"
+    },
+    {
+      "type": "text-delta",
+      "seq": 80,
+      "atMs": 4267,
+      "text": "-portal]. The T"
+    },
+    {
+      "type": "text-delta",
+      "seq": 81,
+      "atMs": 4267,
+      "text": "idewater design system g"
+    },
+    {
+      "type": "text-delta",
+      "seq": 82,
+      "atMs": 4267,
+      "text": "ave four product teams accessible"
+    },
+    {
+      "type": "text-delta",
+      "seq": 83,
+      "atMs": 4267,
+      "text": " parts to"
+    },
+    {
+      "type": "text-delta",
+      "seq": 84,
+      "atMs": 4267,
+      "text": " start from [project-component-lib"
+    },
+    {
+      "type": "text-delta",
+      "seq": 85,
+      "atMs": 4267,
+      "text": "raries]."
+    },
+    {
+      "type": "step-finish",
+      "seq": 86,
+      "atMs": 4268,
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 4116,
+        "outputTokens": 326,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "eval-result",
+      "seq": 87,
+      "atMs": 4269,
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "2 outputs and 10 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited role-full-stack, role-ai-engineer, role-solutions-architect, project-knowledge-base, project-booking-migration, project-reporting-portal, project-component-libraries; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "2 tool results"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 326 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "type": "run-finish",
+      "seq": 88,
+      "atMs": 4269,
+      "usage": {
+        "inputTokens": 6541,
+        "outputTokens": 377,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 4269
+    }
+  ]
+}

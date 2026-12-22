@@ -1,0 +1,458 @@
+/* The design tokens. Every colour, type style, duration and easing in the interface comes from here. */
+
+:root {
+  color-scheme: dark;
+
+  /* Colour. A signal colour marks a live state of the run, never decoration. */
+  --color-bg-canvas: #090a0c;
+  --color-bg-surface: #111317;
+  --color-bg-elevated: #181b21;
+  --color-bg-sunken: #0d0e11;
+  --color-border-subtle: #232730;
+  --color-border-active: #3b4252;
+  --color-text-primary: #f3f4f6;
+  --color-text-muted: #a3abb5;
+  --color-text-faint: #8f98a3;
+  --color-focus-ring: #8b949e;
+  --color-signal-agent: #f59e0b;
+  --color-signal-agent-dim: #6b5420;
+  --color-signal-context: #38bdf8;
+  --color-signal-context-dim: #1f4f68;
+  --color-signal-tool: #a78bfa;
+  --color-signal-tool-dim: #4a3f73;
+  --color-signal-eval: #10b981;
+  --color-signal-eval-dim: #135943;
+  --color-signal-hitl: #f43f5e;
+  --color-signal-hitl-dim: #672432;
+
+  /* Type: each family behind its self-hosted next/font variable. */
+  --font-sans: var(--font-geist-sans), Geist, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type: the styles. */
+  --type-display-font-family: var(--font-sans);
+  --type-display-font-size: 20px;
+  --type-display-line-height: 26px;
+  --type-display-font-weight: 600;
+  --type-display-letter-spacing: -0.02em;
+  --type-title-font-family: var(--font-sans);
+  --type-title-font-size: 18px;
+  --type-title-line-height: 22px;
+  --type-title-font-weight: 600;
+  --type-title-letter-spacing: -0.02em;
+  --type-body-font-family: var(--font-sans);
+  --type-body-font-size: 15px;
+  --type-body-line-height: 22px;
+  --type-body-font-weight: 400;
+  --type-body-letter-spacing: 0;
+  --type-body-answer-font-family: var(--font-sans);
+  --type-body-answer-font-size: 15px;
+  --type-body-answer-line-height: 24px;
+  --type-body-answer-font-weight: 400;
+  --type-body-answer-letter-spacing: 0;
+  --type-label-font-family: var(--font-sans);
+  --type-label-font-size: 13px;
+  --type-label-line-height: 18px;
+  --type-label-font-weight: 500;
+  --type-label-letter-spacing: 0;
+  --type-label-tool-font-family: var(--font-sans);
+  --type-label-tool-font-size: 14px;
+  --type-label-tool-line-height: 18px;
+  --type-label-tool-font-weight: 500;
+  --type-label-tool-letter-spacing: 0;
+  --type-chip-font-family: var(--font-sans);
+  --type-chip-font-size: 12px;
+  --type-chip-line-height: 16px;
+  --type-chip-font-weight: 500;
+  --type-chip-letter-spacing: 0;
+  --type-caption-font-family: var(--font-sans);
+  --type-caption-font-size: 12px;
+  --type-caption-line-height: 16px;
+  --type-caption-font-weight: 400;
+  --type-caption-letter-spacing: 0;
+  --type-think-font-family: var(--font-sans);
+  --type-think-font-size: 13px;
+  --type-think-line-height: 18px;
+  --type-think-font-weight: 400;
+  --type-think-letter-spacing: 0;
+  --type-card-title-font-family: var(--font-sans);
+  --type-card-title-font-size: 15px;
+  --type-card-title-line-height: 20px;
+  --type-card-title-font-weight: 600;
+  --type-card-title-letter-spacing: -0.01em;
+  --type-card-text-font-family: var(--font-sans);
+  --type-card-text-font-size: 13px;
+  --type-card-text-line-height: 19px;
+  --type-card-text-font-weight: 400;
+  --type-card-text-letter-spacing: 0;
+  --type-figure-font-family: var(--font-sans);
+  --type-figure-font-size: 18px;
+  --type-figure-line-height: 22px;
+  --type-figure-font-weight: 600;
+  --type-figure-letter-spacing: 0;
+  --type-rule-font-family: var(--font-sans);
+  --type-rule-font-size: 14px;
+  --type-rule-line-height: 21px;
+  --type-rule-font-weight: 400;
+  --type-rule-letter-spacing: 0;
+  --type-input-font-family: var(--font-sans);
+  --type-input-font-size: 17px;
+  --type-input-line-height: 24px;
+  --type-input-font-weight: 400;
+  --type-input-letter-spacing: 0;
+  --type-mono-uri-font-family: var(--font-mono);
+  --type-mono-uri-font-size: 13px;
+  --type-mono-uri-line-height: 16px;
+  --type-mono-uri-font-weight: 500;
+  --type-mono-uri-letter-spacing: 0;
+  --type-mono-tool-font-family: var(--font-mono);
+  --type-mono-tool-font-size: 12px;
+  --type-mono-tool-line-height: 16px;
+  --type-mono-tool-font-weight: 500;
+  --type-mono-tool-letter-spacing: 0;
+  --type-mono-telemetry-font-family: var(--font-mono);
+  --type-mono-telemetry-font-size: 11px;
+  --type-mono-telemetry-line-height: 15px;
+  --type-mono-telemetry-font-weight: 400;
+  --type-mono-telemetry-letter-spacing: 0;
+  --type-mono-badge-font-family: var(--font-mono);
+  --type-mono-badge-font-size: 10px;
+  --type-mono-badge-line-height: 12px;
+  --type-mono-badge-font-weight: 600;
+  --type-mono-badge-letter-spacing: 0.08em;
+  --type-mono-tag-font-family: var(--font-mono);
+  --type-mono-tag-font-size: 10px;
+  --type-mono-tag-line-height: 12px;
+  --type-mono-tag-font-weight: 500;
+  --type-mono-tag-letter-spacing: 0;
+  --type-mono-tag-mcp-font-family: var(--font-mono);
+  --type-mono-tag-mcp-font-size: 9px;
+  --type-mono-tag-mcp-line-height: 12px;
+  --type-mono-tag-mcp-font-weight: 600;
+  --type-mono-tag-mcp-letter-spacing: 0.08em;
+  --type-mono-code-font-family: var(--font-mono);
+  --type-mono-code-font-size: 12px;
+  --type-mono-code-line-height: 18px;
+  --type-mono-code-font-weight: 400;
+  --type-mono-code-letter-spacing: 0;
+  --type-mono-json-font-family: var(--font-mono);
+  --type-mono-json-font-size: 11px;
+  --type-mono-json-line-height: 18px;
+  --type-mono-json-font-weight: 400;
+  --type-mono-json-letter-spacing: 0;
+  --type-mono-ticket-font-family: var(--font-mono);
+  --type-mono-ticket-font-size: 11px;
+  --type-mono-ticket-line-height: 14px;
+  --type-mono-ticket-font-weight: 600;
+  --type-mono-ticket-letter-spacing: 0;
+
+  /* Space. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Radius. */
+  --radius-node: 12px;
+  --radius-card: 10px;
+  --radius-chip: 8px;
+  --radius-badge: 4px;
+  --radius-pill: 999px;
+  --radius-input: 14px;
+
+  /* Borders and wire strokes. */
+  --border-hairline: 1px;
+  --border-post: 2px;
+  --stroke-wire: 1.25;
+  --stroke-wire-lit: 2;
+
+  /* Shadows: black elevation only, never coloured, never animated. */
+  --shadow-inset-top: inset 0 1px 0 rgba(255,255,255,0.05);
+  --shadow-inset-top-quiet: inset 0 1px 0 rgba(255,255,255,0.019);
+  --shadow-inset-top-behind: inset 0 1px 0 rgba(255,255,255,0.025);
+  --shadow-inset-top-quiet-behind: inset 0 1px 0 rgba(255,255,255,0.0095);
+  --shadow-drawer: 0 -18px 40px rgba(0,0,0,0.45);
+  --shadow-drawer-open: 0 -24px 60px rgba(0,0,0,0.6);
+  --shadow-popover: 0 12px 28px rgba(0,0,0,0.5);
+  --shadow-ticket: 0 6px 18px rgba(0,0,0,0.5);
+
+  /* Fixed sizes. */
+  --size-bar-h: 52px;
+  --size-top-h: 56px;
+
+  /* Durations. */
+  --duration-fast: 120ms;
+  --duration-tip: 140ms;
+  --duration-status: 300ms;
+  --duration-dim: 400ms;
+  --duration-drawer: 520ms;
+  --duration-assemble: 520ms;
+  --duration-assemble-stagger: 55ms;
+  --duration-boot-lead: 260ms;
+  --duration-boot-line: 230ms;
+  --duration-boot-result: 160ms;
+  --duration-boot-bar: 260ms;
+  --duration-boot-hold: 650ms;
+  --duration-boot-fade: 600ms;
+  --duration-wire-draw: 900ms;
+  --duration-wire-stagger: 40ms;
+  --duration-gate-scan: 900ms;
+  --duration-tool-scan: 900ms;
+  --duration-sweep: 1100ms;
+  --duration-pulse: 1100ms;
+  --duration-pulse-offset: 160ms;
+  --duration-blink: 700ms;
+  --duration-card-land: 420ms;
+  --duration-stagger: 90ms;
+  --duration-ticket-short: 650ms;
+  --duration-ticket-call: 950ms;
+  --duration-ticket-result: 850ms;
+  --duration-ticket-answer: 800ms;
+  --duration-hold: 420ms;
+  --duration-trail-fade: 600ms;
+  --duration-heartbeat: 1700ms;
+  --duration-heartbeat-interval: 3400ms;
+  --duration-type-char: 14ms;
+
+  /* Delays, one per duration, so no delay is typed twice. */
+  --delay-none: 0ms;
+  --delay-after-fast: var(--duration-fast);
+  --delay-after-tip: var(--duration-tip);
+  --delay-after-status: var(--duration-status);
+  --delay-after-dim: var(--duration-dim);
+  --delay-after-drawer: var(--duration-drawer);
+  --delay-after-assemble: var(--duration-assemble);
+  --delay-after-assemble-stagger: var(--duration-assemble-stagger);
+  --delay-after-boot-lead: var(--duration-boot-lead);
+  --delay-after-boot-line: var(--duration-boot-line);
+  --delay-after-boot-result: var(--duration-boot-result);
+  --delay-after-boot-bar: var(--duration-boot-bar);
+  --delay-after-boot-hold: var(--duration-boot-hold);
+  --delay-after-boot-fade: var(--duration-boot-fade);
+  --delay-after-wire-draw: var(--duration-wire-draw);
+  --delay-after-wire-stagger: var(--duration-wire-stagger);
+  --delay-after-gate-scan: var(--duration-gate-scan);
+  --delay-after-tool-scan: var(--duration-tool-scan);
+  --delay-after-sweep: var(--duration-sweep);
+  --delay-after-pulse: var(--duration-pulse);
+  --delay-after-pulse-offset: var(--duration-pulse-offset);
+  --delay-after-blink: var(--duration-blink);
+  --delay-after-card-land: var(--duration-card-land);
+  --delay-after-stagger: var(--duration-stagger);
+  --delay-after-ticket-short: var(--duration-ticket-short);
+  --delay-after-ticket-call: var(--duration-ticket-call);
+  --delay-after-ticket-result: var(--duration-ticket-result);
+  --delay-after-ticket-answer: var(--duration-ticket-answer);
+  --delay-after-hold: var(--duration-hold);
+  --delay-after-trail-fade: var(--duration-trail-fade);
+  --delay-after-heartbeat: var(--duration-heartbeat);
+  --delay-after-heartbeat-interval: var(--duration-heartbeat-interval);
+  --delay-after-type-char: var(--duration-type-char);
+
+  /* Easings. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-packet: cubic-bezier(0.35, 0, 0.65, 1);
+  --ease-linear: linear;
+  --ease-pulse: ease-in-out;
+  --ease-blink: steps(2, jump-none);
+
+  /* Motion values. */
+  --opacity-quiet: 0.38;
+  --opacity-behind-drawer: 0.5;
+  --opacity-trail: 0.35;
+  --opacity-heartbeat: 0.35;
+  --value-ticket-dot-r: 4.5;
+  --value-ticket-lane: 44px;
+}
+
+/* The type classes, in Tailwind's components layer so a utility still overrides them. */
+@layer components {
+  .type-display {
+    font-family: var(--type-display-font-family);
+    font-size: var(--type-display-font-size);
+    line-height: var(--type-display-line-height);
+    font-weight: var(--type-display-font-weight);
+    letter-spacing: var(--type-display-letter-spacing);
+  }
+
+  .type-title {
+    font-family: var(--type-title-font-family);
+    font-size: var(--type-title-font-size);
+    line-height: var(--type-title-line-height);
+    font-weight: var(--type-title-font-weight);
+    letter-spacing: var(--type-title-letter-spacing);
+  }
+
+  .type-body {
+    font-family: var(--type-body-font-family);
+    font-size: var(--type-body-font-size);
+    line-height: var(--type-body-line-height);
+    font-weight: var(--type-body-font-weight);
+    letter-spacing: var(--type-body-letter-spacing);
+  }
+
+  .type-body-answer {
+    font-family: var(--type-body-answer-font-family);
+    font-size: var(--type-body-answer-font-size);
+    line-height: var(--type-body-answer-line-height);
+    font-weight: var(--type-body-answer-font-weight);
+    letter-spacing: var(--type-body-answer-letter-spacing);
+  }
+
+  .type-label {
+    font-family: var(--type-label-font-family);
+    font-size: var(--type-label-font-size);
+    line-height: var(--type-label-line-height);
+    font-weight: var(--type-label-font-weight);
+    letter-spacing: var(--type-label-letter-spacing);
+  }
+
+  .type-label-tool {
+    font-family: var(--type-label-tool-font-family);
+    font-size: var(--type-label-tool-font-size);
+    line-height: var(--type-label-tool-line-height);
+    font-weight: var(--type-label-tool-font-weight);
+    letter-spacing: var(--type-label-tool-letter-spacing);
+  }
+
+  .type-chip {
+    font-family: var(--type-chip-font-family);
+    font-size: var(--type-chip-font-size);
+    line-height: var(--type-chip-line-height);
+    font-weight: var(--type-chip-font-weight);
+    letter-spacing: var(--type-chip-letter-spacing);
+  }
+
+  .type-caption {
+    font-family: var(--type-caption-font-family);
+    font-size: var(--type-caption-font-size);
+    line-height: var(--type-caption-line-height);
+    font-weight: var(--type-caption-font-weight);
+    letter-spacing: var(--type-caption-letter-spacing);
+  }
+
+  .type-think {
+    font-family: var(--type-think-font-family);
+    font-size: var(--type-think-font-size);
+    line-height: var(--type-think-line-height);
+    font-weight: var(--type-think-font-weight);
+    letter-spacing: var(--type-think-letter-spacing);
+  }
+
+  .type-card-title {
+    font-family: var(--type-card-title-font-family);
+    font-size: var(--type-card-title-font-size);
+    line-height: var(--type-card-title-line-height);
+    font-weight: var(--type-card-title-font-weight);
+    letter-spacing: var(--type-card-title-letter-spacing);
+  }
+
+  .type-card-text {
+    font-family: var(--type-card-text-font-family);
+    font-size: var(--type-card-text-font-size);
+    line-height: var(--type-card-text-line-height);
+    font-weight: var(--type-card-text-font-weight);
+    letter-spacing: var(--type-card-text-letter-spacing);
+  }
+
+  .type-figure {
+    font-family: var(--type-figure-font-family);
+    font-size: var(--type-figure-font-size);
+    line-height: var(--type-figure-line-height);
+    font-weight: var(--type-figure-font-weight);
+    letter-spacing: var(--type-figure-letter-spacing);
+  }
+
+  .type-rule {
+    font-family: var(--type-rule-font-family);
+    font-size: var(--type-rule-font-size);
+    line-height: var(--type-rule-line-height);
+    font-weight: var(--type-rule-font-weight);
+    letter-spacing: var(--type-rule-letter-spacing);
+  }
+
+  .type-input {
+    font-family: var(--type-input-font-family);
+    font-size: var(--type-input-font-size);
+    line-height: var(--type-input-line-height);
+    font-weight: var(--type-input-font-weight);
+    letter-spacing: var(--type-input-letter-spacing);
+  }
+
+  .type-mono-uri {
+    font-family: var(--type-mono-uri-font-family);
+    font-size: var(--type-mono-uri-font-size);
+    line-height: var(--type-mono-uri-line-height);
+    font-weight: var(--type-mono-uri-font-weight);
+    letter-spacing: var(--type-mono-uri-letter-spacing);
+  }
+
+  .type-mono-tool {
+    font-family: var(--type-mono-tool-font-family);
+    font-size: var(--type-mono-tool-font-size);
+    line-height: var(--type-mono-tool-line-height);
+    font-weight: var(--type-mono-tool-font-weight);
+    letter-spacing: var(--type-mono-tool-letter-spacing);
+  }
+
+  .type-mono-telemetry {
+    font-family: var(--type-mono-telemetry-font-family);
+    font-size: var(--type-mono-telemetry-font-size);
+    line-height: var(--type-mono-telemetry-line-height);
+    font-weight: var(--type-mono-telemetry-font-weight);
+    letter-spacing: var(--type-mono-telemetry-letter-spacing);
+  }
+
+  .type-mono-badge {
+    font-family: var(--type-mono-badge-font-family);
+    font-size: var(--type-mono-badge-font-size);
+    line-height: var(--type-mono-badge-line-height);
+    font-weight: var(--type-mono-badge-font-weight);
+    letter-spacing: var(--type-mono-badge-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .type-mono-tag {
+    font-family: var(--type-mono-tag-font-family);
+    font-size: var(--type-mono-tag-font-size);
+    line-height: var(--type-mono-tag-line-height);
+    font-weight: var(--type-mono-tag-font-weight);
+    letter-spacing: var(--type-mono-tag-letter-spacing);
+  }
+
+  .type-mono-tag-mcp {
+    font-family: var(--type-mono-tag-mcp-font-family);
+    font-size: var(--type-mono-tag-mcp-font-size);
+    line-height: var(--type-mono-tag-mcp-line-height);
+    font-weight: var(--type-mono-tag-mcp-font-weight);
+    letter-spacing: var(--type-mono-tag-mcp-letter-spacing);
+  }
+
+  .type-mono-code {
+    font-family: var(--type-mono-code-font-family);
+    font-size: var(--type-mono-code-font-size);
+    line-height: var(--type-mono-code-line-height);
+    font-weight: var(--type-mono-code-font-weight);
+    letter-spacing: var(--type-mono-code-letter-spacing);
+  }
+
+  .type-mono-json {
+    font-family: var(--type-mono-json-font-family);
+    font-size: var(--type-mono-json-font-size);
+    line-height: var(--type-mono-json-line-height);
+    font-weight: var(--type-mono-json-font-weight);
+    letter-spacing: var(--type-mono-json-letter-spacing);
+  }
+
+  .type-mono-ticket {
+    font-family: var(--type-mono-ticket-font-family);
+    font-size: var(--type-mono-ticket-font-size);
+    line-height: var(--type-mono-ticket-line-height);
+    font-weight: var(--type-mono-ticket-font-weight);
+    letter-spacing: var(--type-mono-ticket-letter-spacing);
+  }
+}

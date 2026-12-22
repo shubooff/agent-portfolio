@@ -1,0 +1,19 @@
+$schema: ./node_modules/lefthook/schema.json
+
+assert_lefthook_installed: true
+
+# `corepack pnpm` always runs the version pinned in package.json, whichever pnpm is first on PATH.
+pre-commit:
+  jobs:
+    - name: format
+      glob: "*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc}"
+      run: corepack pnpm exec oxfmt {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: "*.{ts,tsx,js,jsx,mjs,cjs}"
+      run: corepack pnpm exec oxlint --deny-warnings {staged_files}
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: corepack pnpm typecheck

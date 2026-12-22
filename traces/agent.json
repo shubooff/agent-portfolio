@@ -1,0 +1,563 @@
+{
+  "queryId": "agent",
+  "recordedAt": "2026-12-22",
+  "model": "claude-sonnet-5-5",
+  "prompt": "How does this agent work?",
+  "events": [
+    {
+      "type": "run-start",
+      "seq": 0,
+      "atMs": 0,
+      "runId": "aac7640a-2d4c-49ae-8de6-e93381fca7ed",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "How does this agent work?",
+      "queryId": "agent"
+    },
+    {
+      "type": "gate-result",
+      "seq": 1,
+      "atMs": 0,
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "25 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: agent, work"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "type": "context-ready",
+      "seq": 2,
+      "atMs": 0,
+      "promptChars": 25,
+      "toolCount": 6
+    },
+    {
+      "type": "step-start",
+      "seq": 3,
+      "atMs": 1133,
+      "step": 1
+    },
+    {
+      "type": "tool-call",
+      "seq": 4,
+      "atMs": 2381,
+      "callId": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7",
+      "step": 1,
+      "tool": "get_projects",
+      "input": {
+        "detail": true
+      }
+    },
+    {
+      "type": "tool-call",
+      "seq": 5,
+      "atMs": 2419,
+      "callId": "toolu_01HvPSWhUWcwMKMz37iWPxUF",
+      "step": 1,
+      "tool": "get_lab",
+      "input": {}
+    },
+    {
+      "type": "tool-result",
+      "seq": 6,
+      "atMs": 2419,
+      "callId": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7",
+      "tool": "get_projects",
+      "summary": "7 projects",
+      "durationMs": 0,
+      "itemCount": 7,
+      "sourceIds": [
+        "project-agent",
+        "project-knowledge-base",
+        "project-booking-migration",
+        "project-reporting-portal",
+        "project-component-libraries",
+        "project-storefronts",
+        "project-marketing-sites"
+      ]
+    },
+    {
+      "type": "block",
+      "seq": 7,
+      "atMs": 2419,
+      "block": {
+        "card": "project",
+        "id": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7-0",
+        "sourceIds": ["project-agent"],
+        "sample": false,
+        "title": "agent://robin-vale",
+        "where": "Personal project · AI portfolio",
+        "role": "Architect and builder",
+        "year": "2026",
+        "text": "Next.js on Vercel with the AI SDK and Claude. A gate screens each question, every answer is checked against what the tools returned, runs are recorded and replayed with the same events as live ones, and a contact message is sent only after the visitor approves the draft.",
+        "figures": [],
+        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 8,
+      "atMs": 2419,
+      "block": {
+        "card": "project",
+        "id": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7-1",
+        "sourceIds": ["project-knowledge-base"],
+        "sample": false,
+        "title": "Harbour handbook assistant",
+        "where": "Ferry network · internal assistant",
+        "role": "Architect and builder",
+        "year": "2025",
+        "text": "Robin built the pipeline from document import to search and the agent on top of it. The hard part was tables: splitting them by page lost their headings, so each row now carries its own. A set of 120 real crew questions runs on every change, and a drop in correct sources blocks the release.",
+        "figures": [],
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 9,
+      "atMs": 2419,
+      "block": {
+        "card": "project",
+        "id": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7-2",
+        "sourceIds": ["project-booking-migration"],
+        "sample": false,
+        "title": "Booking site migration",
+        "where": "Ferry network · online booking",
+        "role": "Staff engineer",
+        "year": "2024",
+        "text": "A proxy sent each route to the old or the new site, so every step could be undone in a minute. The team agreed on the API contract first and built both sides against it. Search pages moved first because they had the most traffic and no payment risk; checkout moved last.",
+        "figures": [],
+        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 10,
+      "atMs": 2419,
+      "block": {
+        "card": "project",
+        "id": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7-3",
+        "sourceIds": ["project-reporting-portal"],
+        "sample": false,
+        "title": "Energy reporting portal",
+        "where": "Freelance · customer portal",
+        "role": "Full-stack engineer",
+        "year": "2022",
+        "text": "Access rules live in the database as row-level security, so a mistake in a page cannot show another customer's data. Reports are computed overnight and stored, because live queries over two years of meter readings were too slow.",
+        "figures": [],
+        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 11,
+      "atMs": 2419,
+      "block": {
+        "card": "project",
+        "id": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7-4",
+        "sourceIds": ["project-component-libraries"],
+        "sample": false,
+        "title": "Tidewater design system",
+        "where": "Product company · design systems",
+        "role": "Senior software engineer",
+        "year": "2021",
+        "text": "Each component has a documented keyboard behaviour and an automated accessibility check. Robin released the library as versioned packages with codemods for breaking changes, because teams upgraded at different speeds.",
+        "figures": [],
+        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 12,
+      "atMs": 2420,
+      "block": {
+        "card": "project",
+        "id": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7-5",
+        "sourceIds": ["project-storefronts"],
+        "sample": false,
+        "title": "Independent bookshop storefronts",
+        "where": "Retail · agency work",
+        "role": "Senior software engineer",
+        "year": "2020",
+        "text": "Robin built checkout and stock reservations. Two customers could buy the last copy at once, so a reservation now holds a book for ten minutes and then releases it. Product pages are static and only the stock count loads on demand.",
+        "figures": [],
+        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"]
+      }
+    },
+    {
+      "type": "block",
+      "seq": 13,
+      "atMs": 2420,
+      "block": {
+        "card": "project",
+        "id": "toolu_01PkEfP8YAuk2PZ6yhSEyDJ7-6",
+        "sourceIds": ["project-marketing-sites"],
+        "sample": false,
+        "title": "Festival launch sites",
+        "where": "Studio work · campaigns",
+        "role": "Frontend engineer",
+        "year": "2019",
+        "text": "Animations ran on transform and opacity only, so they stayed smooth on older phones, and each one had a still version for people who ask for less motion. Heavy scenes loaded only when they came near the screen.",
+        "figures": [],
+        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"]
+      }
+    },
+    {
+      "type": "tool-result",
+      "seq": 14,
+      "atMs": 2420,
+      "callId": "toolu_01HvPSWhUWcwMKMz37iWPxUF",
+      "tool": "get_lab",
+      "summary": "2 lab items",
+      "durationMs": 0,
+      "itemCount": 2,
+      "sourceIds": ["lab-reading-agent", "lab-trail-planner"]
+    },
+    {
+      "type": "block",
+      "seq": 15,
+      "atMs": 2420,
+      "block": {
+        "card": "lab",
+        "id": "toolu_01HvPSWhUWcwMKMz37iWPxUF-0",
+        "sourceIds": ["lab-reading-agent"],
+        "sample": false,
+        "title": "Reading agent",
+        "summary": "An agent that keeps notes on books and papers, links each note to the passage it came from, and asks a question about an old one every morning.",
+        "status": "building",
+        "href": null
+      }
+    },
+    {
+      "type": "block",
+      "seq": 16,
+      "atMs": 2420,
+      "block": {
+        "card": "lab",
+        "id": "toolu_01HvPSWhUWcwMKMz37iWPxUF-1",
+        "sourceIds": ["lab-trail-planner"],
+        "sample": false,
+        "title": "Trail planner",
+        "summary": "A route planner for day hikes that works offline: maps are packed per region, and the plan says when the last bus back leaves.",
+        "status": "building",
+        "href": "https://example.com/trail-planner"
+      }
+    },
+    {
+      "type": "step-finish",
+      "seq": 17,
+      "atMs": 2422,
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2421,
+        "outputTokens": 202,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "step-start",
+      "seq": 18,
+      "atMs": 4859,
+      "step": 2
+    },
+    {
+      "type": "text-delta",
+      "seq": 19,
+      "atMs": 4860,
+      "text": "This"
+    },
+    {
+      "type": "text-delta",
+      "seq": 20,
+      "atMs": 4861,
+      "text": " agent is one"
+    },
+    {
+      "type": "text-delta",
+      "seq": 21,
+      "atMs": 4861,
+      "text": " of Robin's own projects"
+    },
+    {
+      "type": "text-delta",
+      "seq": 22,
+      "atMs": 4861,
+      "text": ", list"
+    },
+    {
+      "type": "text-delta",
+      "seq": 23,
+      "atMs": 4862,
+      "text": "ed as [project-agent]"
+    },
+    {
+      "type": "text-delta",
+      "seq": 24,
+      "atMs": 4862,
+      "text": "."
+    },
+    {
+      "type": "text-delta",
+      "seq": 25,
+      "atMs": 4863,
+      "text": " Robin is"
+    },
+    {
+      "type": "text-delta",
+      "seq": 26,
+      "atMs": 4863,
+      "text": " the architect and builder."
+    },
+    {
+      "type": "text-delta",
+      "seq": 27,
+      "atMs": 4863,
+      "text": " It run"
+    },
+    {
+      "type": "text-delta",
+      "seq": 28,
+      "atMs": 4864,
+      "text": "s on Next.js on"
+    },
+    {
+      "type": "text-delta",
+      "seq": 29,
+      "atMs": 4864,
+      "text": " Vercel,"
+    },
+    {
+      "type": "text-delta",
+      "seq": 30,
+      "atMs": 4864,
+      "text": " using"
+    },
+    {
+      "type": "text-delta",
+      "seq": 31,
+      "atMs": 4864,
+      "text": " the AI SDK and"
+    },
+    {
+      "type": "text-delta",
+      "seq": 32,
+      "atMs": 4864,
+      "text": " Claude.\n\nA"
+    },
+    {
+      "type": "text-delta",
+      "seq": 33,
+      "atMs": 4865,
+      "text": " g"
+    },
+    {
+      "type": "text-delta",
+      "seq": 34,
+      "atMs": 4865,
+      "text": "ate screens each question before"
+    },
+    {
+      "type": "text-delta",
+      "seq": 35,
+      "atMs": 4865,
+      "text": " the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 36,
+      "atMs": 4865,
+      "text": " agent answers it"
+    },
+    {
+      "type": "text-delta",
+      "seq": 37,
+      "atMs": 4865,
+      "text": "."
+    },
+    {
+      "type": "text-delta",
+      "seq": 38,
+      "atMs": 4865,
+      "text": " Every answer is then"
+    },
+    {
+      "type": "text-delta",
+      "seq": 39,
+      "atMs": 4866,
+      "text": " checked against what the tools retur"
+    },
+    {
+      "type": "text-delta",
+      "seq": 40,
+      "atMs": 4866,
+      "text": "ned. This is why"
+    },
+    {
+      "type": "text-delta",
+      "seq": 41,
+      "atMs": 4866,
+      "text": " the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 42,
+      "atMs": 4866,
+      "text": " agent can"
+    },
+    {
+      "type": "text-delta",
+      "seq": 43,
+      "atMs": 4866,
+      "text": " only spe"
+    },
+    {
+      "type": "text-delta",
+      "seq": 44,
+      "atMs": 4867,
+      "text": "ak about what"
+    },
+    {
+      "type": "text-delta",
+      "seq": 45,
+      "atMs": 4867,
+      "text": " the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 46,
+      "atMs": 4867,
+      "text": " portfolio data"
+    },
+    {
+      "type": "text-delta",
+      "seq": 47,
+      "atMs": 4867,
+      "text": " cont"
+    },
+    {
+      "type": "text-delta",
+      "seq": 48,
+      "atMs": 4867,
+      "text": "ains.\n\nRun"
+    },
+    {
+      "type": "text-delta",
+      "seq": 49,
+      "atMs": 4868,
+      "text": "s are recorded and replay"
+    },
+    {
+      "type": "text-delta",
+      "seq": 50,
+      "atMs": 4868,
+      "text": "ed with the same events as live "
+    },
+    {
+      "type": "text-delta",
+      "seq": 51,
+      "atMs": 4868,
+      "text": "ones. A"
+    },
+    {
+      "type": "text-delta",
+      "seq": 52,
+      "atMs": 4868,
+      "text": " contact message is sent only after"
+    },
+    {
+      "type": "text-delta",
+      "seq": 53,
+      "atMs": 4868,
+      "text": " the visitor approves the dra"
+    },
+    {
+      "type": "text-delta",
+      "seq": 54,
+      "atMs": 4869,
+      "text": "ft, so the"
+    },
+    {
+      "type": "text-delta",
+      "seq": 55,
+      "atMs": 4869,
+      "text": " agent never sends anything it"
+    },
+    {
+      "type": "text-delta",
+      "seq": 56,
+      "atMs": 4869,
+      "text": "self."
+    },
+    {
+      "type": "step-finish",
+      "seq": 57,
+      "atMs": 4870,
+      "step": 2,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": 4104,
+        "outputTokens": 168,
+        "cachedInputTokens": 0
+      }
+    },
+    {
+      "type": "eval-result",
+      "seq": 58,
+      "atMs": 4871,
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "2 outputs and 9 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "cited project-agent; all returned"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "2 tool results"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 2 / 4 steps · largest step 202 / 1200 tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "type": "run-finish",
+      "seq": 59,
+      "atMs": 4871,
+      "usage": {
+        "inputTokens": 6525,
+        "outputTokens": 370,
+        "steps": 2,
+        "finishReason": "stop"
+      },
+      "totalMs": 4871
+    }
+  ]
+}

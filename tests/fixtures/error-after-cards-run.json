@@ -1,0 +1,249 @@
+{
+  "queryId": "work",
+  "recordedAt": "2026-12-19",
+  "model": "claude-sonnet-5-5",
+  "prompt": "What kind of work has Robin done?",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "error-after-cards-1",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "What kind of work has Robin done?",
+      "queryId": "work"
+    },
+    {
+      "seq": 1,
+      "atMs": 840,
+      "type": "gate-result",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "33 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: work, robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "atMs": 1180,
+      "type": "context-ready",
+      "promptChars": 33,
+      "toolCount": 6
+    },
+    {
+      "seq": 3,
+      "atMs": 1200,
+      "type": "step-start",
+      "step": 1
+    },
+    {
+      "seq": 4,
+      "atMs": 2050,
+      "type": "text-delta",
+      "text": "Needs roles, matching skills and proof from projects."
+    },
+    {
+      "seq": 5,
+      "atMs": 2400,
+      "type": "tool-call",
+      "callId": "c1",
+      "step": 1,
+      "tool": "get_roles",
+      "input": {
+        "role": "solutions architect"
+      }
+    },
+    {
+      "seq": 6,
+      "atMs": 2410,
+      "type": "tool-call",
+      "callId": "c2",
+      "step": 1,
+      "tool": "get_skills",
+      "input": {
+        "area": "Architecture"
+      }
+    },
+    {
+      "seq": 7,
+      "atMs": 2780,
+      "type": "tool-result",
+      "callId": "c1",
+      "tool": "get_roles",
+      "summary": "1 role",
+      "durationMs": 380,
+      "itemCount": 1,
+      "sourceIds": [
+        "role-solutions-architect",
+        "project-agent",
+        "project-knowledge-base",
+        "project-booking-migration"
+      ]
+    },
+    {
+      "seq": 8,
+      "atMs": 2790,
+      "type": "block",
+      "block": {
+        "card": "role",
+        "id": "c1-0",
+        "sourceIds": [
+          "role-solutions-architect",
+          "project-agent",
+          "project-knowledge-base",
+          "project-booking-migration"
+        ],
+        "sample": false,
+        "title": "Solutions architect",
+        "period": {
+          "from": "2024",
+          "to": null
+        },
+        "scope": "web platforms, data access and AI systems",
+        "proof": [
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          },
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "atMs": 2930,
+      "type": "tool-result",
+      "callId": "c2",
+      "tool": "get_skills",
+      "summary": "1 area · 6 skills",
+      "durationMs": 520,
+      "itemCount": 1,
+      "sourceIds": [
+        "skill-architecture",
+        "project-booking-migration",
+        "project-agent",
+        "project-knowledge-base"
+      ]
+    },
+    {
+      "seq": 10,
+      "atMs": 2940,
+      "type": "block",
+      "block": {
+        "card": "skill",
+        "id": "c2-0",
+        "sourceIds": [
+          "skill-architecture",
+          "project-booking-migration",
+          "project-agent",
+          "project-knowledge-base"
+        ],
+        "sample": false,
+        "area": "Architecture",
+        "items": [
+          {
+            "name": "Frontend architecture",
+            "level": "expert"
+          },
+          {
+            "name": "Step-by-step migrations",
+            "level": "strong"
+          },
+          {
+            "name": "API and schema design",
+            "level": "strong"
+          },
+          {
+            "name": "System design",
+            "level": "strong"
+          },
+          {
+            "name": "AI architecture",
+            "level": "working"
+          },
+          {
+            "name": "Event-driven systems",
+            "level": "learning"
+          }
+        ],
+        "proof": [
+          {
+            "id": "project-booking-migration",
+            "title": "Booking site migration",
+            "sample": false
+          },
+          {
+            "id": "project-agent",
+            "title": "agent://robin-vale",
+            "sample": false
+          },
+          {
+            "id": "project-knowledge-base",
+            "title": "Harbour handbook assistant",
+            "sample": false
+          }
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "atMs": 2950,
+      "type": "step-finish",
+      "step": 1,
+      "finishReason": "tool-calls",
+      "usage": {
+        "inputTokens": 2310,
+        "outputTokens": 82,
+        "cachedInputTokens": 1840
+      }
+    },
+    {
+      "seq": 12,
+      "atMs": 2960,
+      "type": "step-start",
+      "step": 2
+    },
+    {
+      "seq": 13,
+      "atMs": 4100,
+      "type": "text-delta",
+      "text": "Robin works as a solutions architect [role-solutions-architect], with the architecture skills"
+    },
+    {
+      "seq": 14,
+      "atMs": 4600,
+      "type": "run-error",
+      "message": "The model provider is having trouble. Try again in a moment."
+    }
+  ]
+}

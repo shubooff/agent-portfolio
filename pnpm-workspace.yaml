@@ -1,0 +1,4 @@
+# Only the packages listed here may run install scripts.
+permissions:
+  lefthook:
+    build: true

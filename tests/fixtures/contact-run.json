@@ -1,0 +1,136 @@
+{
+  "queryId": "contact",
+  "recordedAt": "2026-12-04",
+  "model": "claude-sonnet-5-5",
+  "prompt": "How do I contact Robin?",
+  "sample": true,
+  "events": [
+    {
+      "seq": 0,
+      "atMs": 0,
+      "type": "run-start",
+      "runId": "contact-1",
+      "mode": "replay",
+      "source": "web",
+      "prompt": "How do I contact Robin?",
+      "queryId": "contact"
+    },
+    {
+      "seq": 1,
+      "atMs": 1,
+      "type": "gate-result",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "length",
+          "pass": true,
+          "detail": "23 / 300 characters"
+        },
+        {
+          "name": "injection",
+          "pass": true,
+          "detail": "none of 13 listed phrases"
+        },
+        {
+          "name": "on-topic",
+          "pass": true,
+          "detail": "matched: contact, robin"
+        },
+        {
+          "name": "personal-data",
+          "pass": true,
+          "detail": "no e-mail, phone or card-like number"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "atMs": 1,
+      "type": "context-ready",
+      "promptChars": 23,
+      "toolCount": 6
+    },
+    {
+      "seq": 3,
+      "atMs": 2,
+      "type": "step-start",
+      "step": 1
+    },
+    {
+      "seq": 4,
+      "atMs": 2,
+      "type": "tool-call",
+      "callId": "c1",
+      "step": 1,
+      "tool": "draft_contact",
+      "input": {
+        "intent": "question"
+      }
+    },
+    {
+      "seq": 5,
+      "atMs": 3,
+      "type": "approval-request",
+      "callId": "c1",
+      "tool": "draft_contact",
+      "draft": {
+        "intent": "question",
+        "name": "",
+        "email": "",
+        "message": ""
+      }
+    },
+    {
+      "seq": 6,
+      "atMs": 3,
+      "type": "step-finish",
+      "step": 1,
+      "finishReason": "stop",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "cachedInputTokens": null
+      }
+    },
+    {
+      "seq": 7,
+      "atMs": 4,
+      "type": "eval-result",
+      "checks": [
+        {
+          "name": "schema",
+          "pass": true,
+          "detail": "1 output and 0 cards re-parsed"
+        },
+        {
+          "name": "grounding",
+          "pass": true,
+          "detail": "nothing cited and no tool returned ids"
+        },
+        {
+          "name": "tool-use",
+          "pass": true,
+          "detail": "a draft awaits a person"
+        },
+        {
+          "name": "completion",
+          "pass": true,
+          "detail": "final reason stop · 1 / 4 steps · no step reported its output tokens"
+        }
+      ],
+      "verdict": "verified"
+    },
+    {
+      "seq": 8,
+      "atMs": 4,
+      "type": "run-finish",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "steps": 1,
+        "finishReason": "stop"
+      },
+      "totalMs": 4
+    }
+  ]
+}
