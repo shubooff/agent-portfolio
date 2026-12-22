@@ -224,6 +224,7 @@
         ],
         "sample": false,
         "title": "Solutions architect",
+        "company": null,
         "period": {
           "from": "2024",
           "to": null
@@ -320,10 +321,11 @@
         "title": "Harbour handbook assistant",
         "where": "Ferry network · internal assistant",
         "role": "Architect and builder",
-        "year": "2025",
+        "period": { "from": "2025", "to": "2025" },
         "text": "Robin built the pipeline from document import to search and the agent on top of it. The hard part was tables: splitting them by page lost their headings, so each row now carries its own. A set of 120 real crew questions runs on every change, and a drop in correct sources blocks the release.",
         "figures": [],
-        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"],
+        "links": []
       }
     },
     {

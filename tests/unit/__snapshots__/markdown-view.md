@@ -104,7 +104,7 @@ Proof: project-storefronts, project-agent, project-reporting-portal
 
 ### agent://robin-vale [project-agent]
 
-Personal project · AI portfolio · Architect and builder · 2026
+Personal project · AI portfolio · Architect and builder · 2026–now
 
 This site: an agent that answers questions about Robin from a folder of content files, shows every step of its run as it happens, and serves the same tools to other agents as a remote MCP server.
 
@@ -120,7 +120,7 @@ Robin built the pipeline from document import to search and the agent on top of 
 
 ### Booking site migration [project-booking-migration]
 
-Ferry network · online booking · Staff engineer · 2024
+Ferry network · online booking · Staff engineer · 2024–2025
 
 Robin led the move of a booking site from a single old application to Next.js, one route at a time, while the old site kept selling tickets.
 
@@ -142,6 +142,8 @@ A component library shared by four product teams, with design tokens for two bra
 
 Each component has a documented keyboard behaviour and an automated accessibility check. Robin released the library as versioned packages with codemods for breaking changes, because teams upgraded at different speeds.
 
+Links: [Documentation](https://example.com/tidewater)
+
 ### Independent bookshop storefronts [project-storefronts]
 
 Retail · agency work · Senior software engineer · 2020
@@ -149,6 +151,8 @@ Retail · agency work · Senior software engineer · 2020
 Storefronts for a group of independent bookshops: shared code, one theme per shop, with search, checkout and click-and-collect.
 
 Robin built checkout and stock reservations. Two customers could buy the last copy at once, so a reservation now holds a book for ten minutes and then releases it. Product pages are static and only the stock count loads on demand.
+
+Links: [Website](https://example.com/paper-lantern)
 
 ### Festival launch sites [project-marketing-sites]
 
@@ -160,11 +164,11 @@ Animations ran on transform and opacity only, so they stayed smooth on older pho
 
 ## Roles
 
-| Role | Years | Scope | Proof |
-| --- | --- | --- | --- |
-| AI engineer [role-ai-engineer] | 2025–now | agents, retrieval, evals and MCP servers | project-agent, project-knowledge-base |
-| Solutions architect [role-solutions-architect] | 2024–now | web platforms, data access and AI systems | project-agent, project-knowledge-base, project-booking-migration |
-| Full-stack engineer [role-full-stack] | 2016–now | React, Next.js, Node.js and PostgreSQL, storefronts to portals | project-storefronts, project-booking-migration, project-reporting-portal, project-component-libraries |
+| Role | Company | Years | Scope | Proof |
+| --- | --- | --- | --- | --- |
+| AI engineer [role-ai-engineer] |  | 2025–now | agents, retrieval, evals and MCP servers | project-agent, project-knowledge-base |
+| Solutions architect [role-solutions-architect] | Northwind Ferries (fictional) | 2024–now | web platforms, data access and AI systems | project-agent, project-knowledge-base, project-booking-migration |
+| Full-stack engineer [role-full-stack] |  | 2016–now | React, Next.js, Node.js and PostgreSQL, storefronts to portals | project-storefronts, project-booking-migration, project-reporting-portal, project-component-libraries |
 
 ## Lab
 

@@ -14,11 +14,14 @@ import { Mark } from "./Mark";
 //
 // Phases:
 // - `off`: nothing shows.
-// - `play`: the lines arrive one by one. Any key, click or tap skips to the fade.
+// - `play`: the lines arrive one by one. Any key, click, tap or scroll skips to the fade. A
+//   replay takes no scroll.
 // - `fade`: the overlay fades while the board assembles behind it.
 // - `hold`: a still frame for tests, with no timer and no animation.
 // - `still`: a replay under reduced motion. Every line shows at once and any key or click closes
 //   it.
+
+const SKIPS = ["keydown", "wheel", "touchmove"] as const;
 
 export function BootOverlay(props: {
   readonly uri: string;
@@ -40,14 +43,16 @@ export function BootOverlay(props: {
   useEffect(() => sequence.mount(), [sequence]);
   useEffect(() => onRequest(sequence.replay), [onRequest, sequence]);
 
-  // The key is not consumed, so it also does its own work. A layout effect attaches the listener in
-  // the same task as the commit that shows the skip hint, so no key can arrive between the two.
+  // Nothing is consumed, so the key or the scroll also does its own work. `wheel` and `touchmove`
+  // say that the visitor scrolls, also where the page is too short to move. A layout effect attaches
+  // the listeners in the same task as the commit that shows the skip hint, so no key can arrive
+  // between the two.
   const listening = view.phase === "play" || view.phase === "still";
   useLayoutEffect(() => {
     if (!listening) return;
-    document.addEventListener("keydown", sequence.skip);
+    for (const type of SKIPS) document.addEventListener(type, sequence.skip, { passive: true });
     return () => {
-      document.removeEventListener("keydown", sequence.skip);
+      for (const type of SKIPS) document.removeEventListener(type, sequence.skip);
     };
   }, [listening, sequence]);
 

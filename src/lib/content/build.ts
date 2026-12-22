@@ -55,11 +55,9 @@ export interface Registry {
   readonly hasSamples: boolean;
 }
 
-// Projects by year and roles by their first year, newest first; everything else by id alone.
+// Projects and roles by their first year, newest first; everything else by id alone.
 function yearOf(item: ContentItem): string | undefined {
-  if (item.kind === "project") return item.year;
-  if (item.kind === "role") return item.period.from;
-  return undefined;
+  return item.kind === "project" || item.kind === "role" ? item.period.from : undefined;
 }
 
 // A total order, so /llms.txt, /resume and the Markdown view are byte-identical across builds.
@@ -184,7 +182,7 @@ function contentWords(items: readonly ContentItem[]): string[] {
       case "project":
         return [item.title, ...item.tags];
       case "role":
-        return [item.title];
+        return item.company === null ? [item.title] : [item.title, item.company];
       default:
         return [];
     }

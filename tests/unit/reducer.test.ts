@@ -108,6 +108,7 @@ const sample = {
       sourceIds: ["role-solutions-architect"],
       sample: false,
       title: "Solutions architect",
+      company: null,
       period: { from: "2022", to: null },
       scope: "teams",
       proof: [],

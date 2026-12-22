@@ -1,4 +1,5 @@
 import { test as playwright } from "@playwright/test";
+import { withoutFailsafe } from "./helpers/boot-failsafe";
 import { expect, type Page, test } from "./helpers/boot-seen";
 import { tokens } from "@/lib/motion/tokens";
 import { ContextCardIdSchema } from "@/lib/schema";
@@ -437,6 +438,7 @@ playwright.describe("after the boot at 1440", () => {
         attributeOldValue: true,
       });
     });
+    await withoutFailsafe(page);
     await page.goto("/");
     await expect
       .poll(

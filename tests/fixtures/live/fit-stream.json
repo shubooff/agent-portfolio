@@ -34,7 +34,7 @@
     },
     {
       "at": 1151,
-      "line": "{\"type\":\"block\",\"seq\":7,\"atMs\":1152,\"block\":{\"card\":\"role\",\"id\":\"toolu_018ha5PYMQE9z8HRap79qP8x-0\",\"sourceIds\":[\"role-tech-lead\",\"project-checkout\"],\"sample\":true,\"title\":\"Tech lead\",\"period\":{\"from\":\"2021\",\"to\":\"2024\"},\"scope\":\"e-commerce, teams of 4–8\",\"proof\":[{\"id\":\"project-checkout\",\"title\":\"Checkout rebuild\",\"sample\":true}]}}"
+      "line": "{\"type\":\"block\",\"seq\":7,\"atMs\":1152,\"block\":{\"card\":\"role\",\"id\":\"toolu_018ha5PYMQE9z8HRap79qP8x-0\",\"sourceIds\":[\"role-tech-lead\",\"project-checkout\"],\"sample\":true,\"title\":\"Tech lead\",\"company\":null,\"period\":{\"from\":\"2021\",\"to\":\"2024\"},\"scope\":\"e-commerce, teams of 4–8\",\"proof\":[{\"id\":\"project-checkout\",\"title\":\"Checkout rebuild\",\"sample\":true}]}}"
     },
     {
       "at": 1151,

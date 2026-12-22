@@ -4,9 +4,12 @@ import { describe, expect, it } from "vitest";
 import { BootScript } from "@/components/shell/BootScript";
 import {
   ASSEMBLY_ELEMENTS,
+  BOOT_FAILSAFE,
   BOOT_FRAME,
   BOOT_KEY,
+  BOOT_MARK,
   CLAIM_WORDS,
+  WELCOME_ATTRIBUTE,
   assemblyMs,
   barScale,
   bootLines,
@@ -130,14 +133,31 @@ describe("the boot's timing", () => {
     expect(barScale(12, 10)).toBe(1);
     expect(BOOT_FRAME).toEqual({ lines: 6, bar: 0.75 });
   });
+
+  it("lets a first visit reach the page after about a second", () => {
+    expect(holdEndsAt(bootLines(registry, release).length)).toBeLessThanOrEqual(1000);
+  });
 });
 
 // The head script runs in the browser before the first paint; here it runs against a stand-in
 // document with only what it touches.
 function runScript(
   states: readonly string[] | null,
-  page: { path?: string; search?: string; reduced?: boolean; seen?: boolean; storage?: boolean },
-): { boot: string | null; timers: number[]; fire: () => string | null; set: (v: string) => void } {
+  page: {
+    path?: string;
+    search?: string;
+    reduced?: boolean;
+    seen?: boolean;
+    storage?: boolean;
+    intro?: boolean;
+  },
+): {
+  boot: string | null;
+  timers: number[];
+  welcome: () => boolean;
+  fire: () => string | null;
+  set: (v: string) => void;
+} {
   const attributes = new Map<string, string>();
   const timers: Array<{ ms: number; fn: () => void }> = [];
   const document = {
@@ -163,11 +183,12 @@ function runScript(
     "sessionStorage",
     "setTimeout",
     "URLSearchParams",
-    bootScript(states),
+    bootScript(states, page.intro ?? true),
   )(document, location, matchMedia, sessionStorage, setTimeout, URLSearchParams);
   return {
     boot: attributes.get("data-boot") ?? null,
     timers: timers.map((timer) => timer.ms),
+    welcome: () => attributes.has(WELCOME_ATTRIBUTE),
     fire: () => {
       for (const timer of timers) timer.fn();
       return attributes.get("data-boot") ?? null;
@@ -182,11 +203,17 @@ describe("the head script", () => {
   it("sets data-boot on a first visit to /, and lets the board go if the island never takes over", () => {
     const page = runScript(null, {});
     expect(page.boot).toBe("");
-    expect(page.timers).toEqual([holdEndsAt(10) + tokens.duration["boot-line"]]);
+    expect(performance.getEntriesByName(BOOT_MARK).length).toBeGreaterThan(0);
+    expect(page.timers).toEqual([BOOT_FAILSAFE]);
+    expect(BOOT_FAILSAFE).toBeGreaterThan(holdEndsAt(10));
+    expect(page.welcome()).toBe(false);
     expect(page.fire()).toBeNull();
+    // The island, when it does arrive, still opens the welcome.
+    expect(page.welcome()).toBe(true);
     const taken = runScript(null, {});
     taken.set("play");
     expect(taken.fire()).toBe("play");
+    expect(taken.welcome()).toBe(false);
   });
 
   it("does nothing once the key is set, under reduced motion, or on another route", () => {
@@ -202,7 +229,7 @@ describe("the head script", () => {
   it("has no state route without the flag: a query string changes nothing", () => {
     expect(runScript(null, { search: "?state=boot" }).boot).toBe("");
     expect(runScript(null, { search: "?state=idle", seen: true }).boot).toBeNull();
-    expect(bootScript(null)).not.toContain("state");
+    expect(bootScript(null, true)).not.toContain("state");
   });
 
   it("with the flag, holds the frame for a state that boots and skips it for every other", () => {
@@ -214,15 +241,26 @@ describe("the head script", () => {
     expect(runScript(["boot"], {}).boot).toBe("");
   });
 
+  it("with the intro off, only a first visit's welcome is left of it", () => {
+    const first = runScript(null, { intro: false });
+    expect(first.boot).toBeNull();
+    expect(first.timers).toEqual([]);
+    expect(first.welcome()).toBe(true);
+    for (const page of [{ seen: true }, { reduced: true }, { path: "/resume" }]) {
+      expect(runScript(null, { ...page, intro: false }).welcome()).toBe(false);
+    }
+    expect(runScript(["boot"], { intro: false, search: "?state=boot" }).boot).toBe("hold");
+  });
+
   // The layout renders the script as the element's string child. React writes that child unescaped
   // but rewrites a `<script` or `</script` inside it (to `<\u0073cript`), which would change the
   // code and fail hydration, so the script must never hold one.
   it("holds no <script or </script, so React writes it into the page unchanged", () => {
     for (const states of [null, [...STATE_NAMES]]) {
-      expect(bootScript(states)).not.toMatch(/<\/?script/i);
+      expect(bootScript(states, true)).not.toMatch(/<\/?script/i);
     }
-    expect(renderToStaticMarkup(createElement(BootScript))).toBe(
-      `<script>${bootScript(null)}</script>`,
+    expect(renderToStaticMarkup(createElement(BootScript, { intro: true }))).toBe(
+      `<script>${bootScript(null, true)}</script>`,
     );
   });
 });

@@ -141,6 +141,31 @@ describe("llms.txt", () => {
     );
   });
 
+  it("gives a project's years and links and a role's company, in both texts", () => {
+    const from = build(
+      {
+        ...MINIMAL,
+        "/content/projects/p.ts": {
+          ...valid.project,
+          period: { from: "2023", to: null },
+          links: [{ label: "Website", href: "https://shop.example.com/a_(b) c" }],
+        },
+        "/content/roles/r.ts": { ...valid.role, company: "Example | AG" },
+      },
+      valid.config,
+    );
+    const { present } = valid.config.ui.answer;
+    const link = "[Website](https://shop.example.com/a_%28b%29%20c)";
+    const plain = llmsTxt(from, LOCAL);
+    expect(plain).toContain(`- Years: 2023–${present}\n`);
+    expect(plain).toContain(`- Links: ${link}\n`);
+    expect(plain).toContain(`${valid.role.title} · Example | AG · 2022–${present} · `);
+    const markdown = markdownView(from);
+    expect(markdown).toContain(` · 2023–${present}\n`);
+    expect(markdown).toContain(`Links: ${link}\n`);
+    expect(markdown).toContain(`| Example \\| AG | 2022–${present} |`);
+  });
+
   it("drops the marker and the note when nothing is a sample", () => {
     const real = build(
       {

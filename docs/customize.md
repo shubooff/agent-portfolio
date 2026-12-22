@@ -27,6 +27,9 @@ Each file in [`content/`](../content) exports one object: `about.ts`, and one fi
 
 - An `id` starts with its kind, such as `project-booking-migration`. The agent cites ids, so keep them stable.
 - `proof` lists the project ids that back up a role or a skill.
+- `period` holds the first and the last year of a project or a role. Use the same year twice for work that took one year, and `to: null` for work that goes on.
+- `links` on a project takes up to three addresses, such as the live site or the repository: `{ label: "Website", href: "https://…" }`. Answers and `/resume` show them. Leave it as `[]` when there is nothing public to open.
+- `company` on a role names the employer. It is public, so leave it as `null` when the company may not be named, or when the role spans several.
 - Mark unfinished text with `sample: true`. The page labels it, and `pnpm check:content` fails until none is left.
 - Leave `client` as `null` unless you may name the client.
 - `contact.email` in `about.ts` is public. The contact form shows it, so visitors can reach you even before you set up email sending. Set it to `null` to hide it.
@@ -64,6 +67,8 @@ The `try` card in `ui.welcome.cards` names a question, so remove that card too. 
 ## 5. The look
 
 Colors, type and motion are tokens in [`src/app/tokens.css`](../src/app/tokens.css) and [`src/lib/motion/tokens.ts`](../src/lib/motion/tokens.ts). The logo is one SVG path in [`src/lib/mark.ts`](../src/lib/mark.ts) and [`Mark.tsx`](../src/components/shell/Mark.tsx).
+
+A first visit starts with an intro of about one second, which any key, click or scroll skips. To open the page at once, with the welcome cards beside it, set `features.intro` to `false` in `agent.config.ts`. Clicking the name in the top bar still plays it.
 
 ## 6. Check and deploy
 

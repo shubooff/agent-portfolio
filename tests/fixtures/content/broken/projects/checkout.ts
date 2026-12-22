@@ -1,4 +1,4 @@
-// Deliberately broken: `year` must be four digits. A test loads this folder and expects the error
+// Deliberately broken: a year in `period` must be four digits. A test loads this folder and expects the error
 // to name this file and the field.
 export default {
   kind: "project",
@@ -7,10 +7,11 @@ export default {
   where: "European retailer · e-commerce",
   client: null,
   role: "Tech lead",
-  year: "22",
+  period: { from: "22", to: null },
   summary: "Rebuilt the checkout.",
   detail: "Rebuilt the checkout as a set of services.",
   figures: [],
   tags: [],
+  links: [],
   sample: true,
 };

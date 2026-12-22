@@ -2,6 +2,7 @@ import { Fragment, type ReactNode, type Ref } from "react";
 import type { AnswerCard, Ui } from "@/lib/schema";
 import type { AnswerPaneView, DraftView, PaneCard } from "@/lib/run/selectors";
 import { TypedText } from "@/components/board/TypedText";
+import { periodText } from "@/lib/period";
 
 // The Answer tab's views, without hooks, so the island and /e2e/states can both render them. Every
 // word comes from the config, a card or an event.
@@ -57,7 +58,8 @@ function CardBody(props: { card: AnswerCard; words: AnswerWords }): ReactNode {
         <>
           <h3 className="type-card-title">{card.title}</h3>
           <p className="type-card-text">
-            {card.period.from}–{card.period.to ?? words.present} · {card.scope}
+            {card.company === null ? null : `${card.company} · `}
+            {periodText(card.period, words.present)} · {card.scope}
           </p>
           <Proof titles={card.proof.map((proof) => proof.title)} words={words} />
         </>
@@ -83,6 +85,9 @@ function CardBody(props: { card: AnswerCard; words: AnswerWords }): ReactNode {
           <h3 className="type-card-title">
             {card.title} · {card.role}
           </h3>
+          <p className="type-caption">
+            {card.where} · {periodText(card.period, words.present)}
+          </p>
           <p className="type-card-text">{card.text}</p>
           {card.figures.length === 0 ? null : (
             <div className="figs">
@@ -94,10 +99,16 @@ function CardBody(props: { card: AnswerCard; words: AnswerWords }): ReactNode {
               ))}
             </div>
           )}
-          {card.tags.length === 0 ? null : (
+          {card.tags.length + card.links.length === 0 ? null : (
             <div className="tags">
               {card.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
+              ))}
+              {card.links.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                  <span className="sr-only">, {card.title}</span>
+                </a>
               ))}
             </div>
           )}

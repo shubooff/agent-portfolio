@@ -105,11 +105,12 @@ export const ProjectRowSchema = z.strictObject({
   title: ProjectSchema.shape.title,
   where: ProjectSchema.shape.where,
   role: ProjectSchema.shape.role,
-  year: ProjectSchema.shape.year,
+  period: ProjectSchema.shape.period,
   // The detail when the call asked for it, otherwise the summary.
   text: ProjectSchema.shape.detail,
   figures: ProjectSchema.shape.figures,
   tags: ProjectSchema.shape.tags,
+  links: ProjectSchema.shape.links,
   sample: SampleSchema,
 });
 
@@ -130,6 +131,7 @@ export const GetRolesInputSchema = z.strictObject({
 export const RoleRowSchema = z.strictObject({
   id: RoleSchema.shape.id,
   title: RoleSchema.shape.title,
+  company: RoleSchema.shape.company,
   period: RoleSchema.shape.period,
   scope: RoleSchema.shape.scope,
   proof: z.array(ProofSchema).max(4),

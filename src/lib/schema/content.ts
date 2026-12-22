@@ -11,6 +11,18 @@ export const LabIdSchema = IdSchema.regex(/^lab-/);
 
 const YearSchema = z.string().regex(/^\d{4}$/);
 
+// Years as written, never a computed duration. `to` is null for something that has not ended, and
+// equal to `from` for something that took one year.
+export const PeriodSchema = z
+  .strictObject({
+    from: YearSchema,
+    to: YearSchema.nullable(),
+  })
+  .refine((period) => period.to === null || period.to >= period.from, {
+    path: ["to"],
+    message: "the last year is before the first",
+  });
+
 export const PrincipleSchema = z.strictObject({
   id: PrincipleIdSchema,
   text: z.string().min(1).max(140),
@@ -55,6 +67,15 @@ export const ProjectFigureSchema = z.strictObject({
   label: z.string().min(1).max(40),
 });
 
+// An address a visitor can open from an answer.
+const WebUrlSchema = z.url({ protocol: /^https?$/ });
+
+// A website, a repository or an article. The visitor reads the label.
+export const ProjectLinkSchema = z.strictObject({
+  label: z.string().min(1).max(24),
+  href: WebUrlSchema,
+});
+
 export const ProjectSchema = z.strictObject({
   kind: z.literal("project"),
   id: ProjectIdSchema,
@@ -63,25 +84,27 @@ export const ProjectSchema = z.strictObject({
   // Null unless the client may be named in public.
   client: z.string().min(1).max(60).nullable(),
   role: z.string().min(1).max(60),
-  year: YearSchema,
+  period: PeriodSchema,
   summary: z.string().min(1).max(280),
   detail: z.string().min(1).max(400),
   figures: z.array(ProjectFigureSchema).max(3),
   tags: z.array(z.string().min(1).max(24)).max(8),
+  links: z
+    .array(ProjectLinkSchema)
+    .max(3)
+    .refine((links) => new Set(links.map((link) => link.href)).size === links.length, {
+      message: "an address is listed twice",
+    }),
   sample: SampleSchema,
-});
-
-// Two years as written, never a computed duration.
-export const RolePeriodSchema = z.strictObject({
-  from: YearSchema,
-  to: YearSchema.nullable(),
 });
 
 export const RoleSchema = z.strictObject({
   kind: z.literal("role"),
   id: RoleIdSchema,
   title: z.string().min(1).max(60),
-  period: RolePeriodSchema,
+  // Null for a role that spans several companies, or a company that may not be named.
+  company: z.string().min(1).max(60).nullable(),
+  period: PeriodSchema,
   scope: z.string().min(1).max(80),
   proof: z.array(ProjectIdSchema).max(4),
   sample: SampleSchema,
@@ -95,7 +118,7 @@ export const LabSchema = z.strictObject({
   title: z.string().min(1).max(60),
   summary: z.string().min(1).max(280),
   status: LabStatusSchema,
-  href: z.url().nullable(),
+  href: WebUrlSchema.nullable(),
   sample: SampleSchema,
 });
 
@@ -112,6 +135,7 @@ export type ContactBlock = z.infer<typeof ContactBlockSchema>;
 export type About = z.infer<typeof AboutSchema>;
 export type Skill = z.infer<typeof SkillSchema>;
 export type Project = z.infer<typeof ProjectSchema>;
+export type Period = z.infer<typeof PeriodSchema>;
 export type Role = z.infer<typeof RoleSchema>;
 export type Lab = z.infer<typeof LabSchema>;
 export type ContentItem = z.infer<typeof ContentItemSchema>;

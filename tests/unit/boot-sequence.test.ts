@@ -1,6 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSequence } from "@/components/shell/boot-sequence";
-import { ASSEMBLY_ELEMENTS, BOOT_KEY, assemblyMs, holdEndsAt, lineAt } from "@/lib/boot";
+import {
+  ASSEMBLY_ELEMENTS,
+  BOOT_KEY,
+  BOOT_MARK,
+  WELCOME_ATTRIBUTE,
+  assemblyMs,
+  holdEndsAt,
+  lineAt,
+} from "@/lib/boot";
 import { tokens } from "@/lib/motion/tokens";
 import { initialState } from "@/lib/run/state";
 import { type UiFields, initialUi } from "@/lib/ui/store";
@@ -11,22 +19,26 @@ import { type UiFields, initialUi } from "@/lib/ui/store";
 const LINES = 10;
 
 let attribute: string | null;
+let welcomes: boolean;
 let storage: Map<string, string>;
 let ui: UiFields;
 
 function stubPage(boot: string | null): void {
   attribute = boot;
+  welcomes = false;
   storage = new Map();
   ui = initialUi();
   vi.stubGlobal("window", globalThis);
   vi.stubGlobal("document", {
     documentElement: {
       getAttribute: (name: string) => (name === "data-boot" ? attribute : null),
+      hasAttribute: (name: string) => name === WELCOME_ATTRIBUTE && welcomes,
       setAttribute: (name: string, value: string) => {
         if (name === "data-boot") attribute = value;
       },
       removeAttribute: (name: string) => {
         if (name === "data-boot") attribute = null;
+        if (name === WELCOME_ATTRIBUTE) welcomes = false;
       },
     },
   });
@@ -42,8 +54,8 @@ function stubPage(boot: string | null): void {
 
 // A key whose `timeStamp` (milliseconds since the page's time origin, as a browser gives it) is
 // `at`: older or newer than the moment the sequence started.
-function keyAt(at: number): Event {
-  const event = new Event("keydown");
+function keyAt(at: number, type = "keydown"): Event {
+  const event = new Event(type);
   Object.defineProperty(event, "timeStamp", { value: at });
   return event;
 }
@@ -75,6 +87,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe("the boot sequence", () => {
@@ -381,5 +394,113 @@ describe("a replay and the live question in flight", () => {
     showing.replay();
     showing.replay();
     expect(stops).toBe(1);
+  });
+});
+
+// The overlay is on screen before the island is. The wait counts, so a slow phone is not kept behind
+// it for a second more.
+describe("an island that takes over late", () => {
+  function lateBy(ms: number): ReturnType<typeof sequence> {
+    stubPage("");
+    const start = performance.now();
+    vi.advanceTimersByTime(ms);
+    vi.spyOn(performance, "getEntriesByName").mockReturnValue([
+      { name: BOOT_MARK, startTime: start } as PerformanceEntry,
+    ]);
+    const boot = sequence();
+    boot.mount();
+    return boot;
+  }
+
+  it("shows the lines that are due at once and still ends on time", () => {
+    const boot = lateBy(500);
+    vi.advanceTimersByTime(0);
+    expect(boot.view().shown).toBe(
+      Array.from({ length: LINES }, (_, index) => lineAt(index)).filter((at) => at <= 500).length,
+    );
+    vi.advanceTimersByTime(holdEndsAt(LINES) - 501);
+    expect(boot.view().phase).toBe("play");
+    vi.advanceTimersByTime(1);
+    expect(boot.view().phase).toBe("fade");
+  });
+
+  it("holds the last line for boot-hold, however late it is", () => {
+    const boot = lateBy(holdEndsAt(LINES) + 50);
+    vi.advanceTimersByTime(tokens.duration["boot-hold"] - 1);
+    expect(boot.view()).toEqual({ phase: "play", shown: LINES });
+    vi.advanceTimersByTime(1);
+    expect(boot.view().phase).toBe("fade");
+  });
+
+  it("does not shorten a replay", () => {
+    stubPage(null);
+    vi.spyOn(performance, "getEntriesByName").mockReturnValue([
+      { name: BOOT_MARK, startTime: performance.now() } as PerformanceEntry,
+    ]);
+    const boot = sequence();
+    boot.mount();
+    vi.advanceTimersByTime(5000);
+    boot.replay();
+    vi.advanceTimersByTime(holdEndsAt(LINES) - 1);
+    expect(boot.view().phase).toBe("play");
+  });
+});
+
+describe("scrolling", () => {
+  it("skips a first visit's boot", () => {
+    for (const type of ["wheel", "touchmove"]) {
+      stubPage("");
+      const boot = sequence();
+      boot.mount();
+      boot.skip(keyAt(performance.now(), type));
+      expect(boot.view().phase, type).toBe("fade");
+    }
+  });
+
+  // The wheel or trackpad may still be running down when the visitor asks for the replay.
+  it("never skips a replay, which a key still does", () => {
+    stubPage(null);
+    const boot = sequence();
+    boot.mount();
+    boot.replay();
+    vi.advanceTimersByTime(20);
+    boot.skip(keyAt(performance.now(), "wheel"));
+    boot.skip(keyAt(performance.now(), "touchmove"));
+    expect(boot.view().phase).toBe("play");
+    boot.skip(keyAt(performance.now()));
+    expect(boot.view().phase).toBe("fade");
+  });
+
+  it("leaves the still list of a replay under reduced motion, which a key closes", () => {
+    stubPage(null);
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    const boot = sequence();
+    boot.mount();
+    boot.replay();
+    expect(boot.view().phase).toBe("still");
+    boot.skip(keyAt(performance.now(), "wheel"));
+    expect(boot.view().phase).toBe("still");
+    boot.skip(keyAt(performance.now()));
+    expect(boot.view().phase).toBe("off");
+  });
+});
+
+describe("a first visit that opens without the boot", () => {
+  it("still opens the welcome, once, and counts as seen", () => {
+    stubPage(null);
+    welcomes = true;
+    const boot = sequence();
+    boot.mount();
+    expect(boot.view().phase).toBe("off");
+    expect(ui.drawerOpen).toBe(true);
+    expect(storage.get(BOOT_KEY)).toBe("1");
+    expect(welcomes).toBe(false);
+  });
+
+  it("leaves the drawer closed on every other visit", () => {
+    stubPage(null);
+    sequence().mount();
+    expect(ui.drawerOpen).toBe(false);
+    expect(storage.has(BOOT_KEY)).toBe(false);
   });
 });

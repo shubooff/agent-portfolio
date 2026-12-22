@@ -375,6 +375,9 @@ export const AgentConfigSchema = z
       livePrompts: z.boolean(),
       mcp: z.boolean(),
       idleHeartbeat: z.boolean(),
+      // Whether a first visit starts with the intro. The brand button and `/replay` play it either
+      // way.
+      intro: z.boolean(),
     }),
     ui: UiSchema,
   })

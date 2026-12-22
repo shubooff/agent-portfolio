@@ -106,10 +106,11 @@
         "title": "agent://robin-vale",
         "where": "Personal project · AI portfolio",
         "role": "Architect and builder",
-        "year": "2026",
+        "period": { "from": "2026", "to": null },
         "text": "This site: an agent that answers questions about Robin from a folder of content files, shows every step of its run as it happens, and serves the same tools to other agents as a remote MCP server.",
         "figures": [],
-        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"]
+        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"],
+        "links": []
       }
     },
     {
@@ -124,10 +125,11 @@
         "title": "Harbour handbook assistant",
         "where": "Ferry network · internal assistant",
         "role": "Architect and builder",
-        "year": "2025",
+        "period": { "from": "2025", "to": "2025" },
         "text": "An assistant that answers crew questions from the operations handbook. Every answer links to the page it came from, and people only get answers from documents they are allowed to open.",
         "figures": [],
-        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"],
+        "links": []
       }
     },
     {
@@ -142,10 +144,11 @@
         "title": "Booking site migration",
         "where": "Ferry network · online booking",
         "role": "Staff engineer",
-        "year": "2024",
+        "period": { "from": "2024", "to": "2025" },
         "text": "Robin led the move of a booking site from a single old application to Next.js, one route at a time, while the old site kept selling tickets.",
         "figures": [],
-        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"]
+        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"],
+        "links": []
       }
     },
     {
@@ -160,10 +163,11 @@
         "title": "Energy reporting portal",
         "where": "Freelance · customer portal",
         "role": "Full-stack engineer",
-        "year": "2022",
+        "period": { "from": "2022", "to": "2022" },
         "text": "A portal where building managers see their energy use, and each customer sees only their own buildings. Robin designed and built it alone, from the database to the deployment.",
         "figures": [],
-        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"]
+        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"],
+        "links": []
       }
     },
     {
@@ -178,10 +182,11 @@
         "title": "Tidewater design system",
         "where": "Product company · design systems",
         "role": "Senior software engineer",
-        "year": "2021",
+        "period": { "from": "2021", "to": "2021" },
         "text": "A component library shared by four product teams, with design tokens for two brands, so new screens started from accessible parts instead of copies.",
         "figures": [],
-        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"]
+        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"],
+        "links": [{ "label": "Documentation", "href": "https://example.com/tidewater" }]
       }
     },
     {
@@ -196,10 +201,11 @@
         "title": "Independent bookshop storefronts",
         "where": "Retail · agency work",
         "role": "Senior software engineer",
-        "year": "2020",
+        "period": { "from": "2020", "to": "2020" },
         "text": "Storefronts for a group of independent bookshops: shared code, one theme per shop, with search, checkout and click-and-collect.",
         "figures": [],
-        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"]
+        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"],
+        "links": [{ "label": "Website", "href": "https://example.com/paper-lantern" }]
       }
     },
     {
@@ -214,10 +220,11 @@
         "title": "Festival launch sites",
         "where": "Studio work · campaigns",
         "role": "Frontend engineer",
-        "year": "2019",
+        "period": { "from": "2019", "to": "2019" },
         "text": "Launch sites for music and film festivals, built around motion: scroll-driven scenes, page transitions and a programme that editors changed in a headless CMS.",
         "figures": [],
-        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"]
+        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"],
+        "links": []
       }
     },
     {
@@ -251,6 +258,7 @@
         "sourceIds": ["role-ai-engineer", "project-agent", "project-knowledge-base"],
         "sample": false,
         "title": "AI engineer",
+        "company": null,
         "period": {
           "from": "2025",
           "to": null
@@ -285,6 +293,7 @@
         ],
         "sample": false,
         "title": "Solutions architect",
+        "company": "Northwind Ferries (fictional)",
         "period": {
           "from": "2024",
           "to": null
@@ -325,6 +334,7 @@
         ],
         "sample": false,
         "title": "Full-stack engineer",
+        "company": null,
         "period": {
           "from": "2016",
           "to": null

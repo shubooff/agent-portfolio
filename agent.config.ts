@@ -41,7 +41,7 @@ const tools = [
     name: "get_projects",
     title: "Projects",
     caption: "work, with details",
-    description: `${firstName}'s work: where, the role, the year, what it did and its figures. Pass detail: true for how each was built, the decisions behind it and what was hard; without it, each comes as a short summary.`,
+    description: `${firstName}'s work: where, the role, the years, what it did, its figures and links. Pass detail: true for how each was built, the decisions behind it and what was hard; without it, each comes as a short summary.`,
     returns: "projects",
     status: "built",
     mcp: "exposed",
@@ -51,7 +51,7 @@ const tools = [
     name: "get_roles",
     title: "Roles",
     caption: "held, with proof",
-    description: `The roles ${firstName} has held, with their years, scope and the projects that prove them.`,
+    description: `The roles ${firstName} has held, with the company where one is named, their years, scope and the projects that prove them.`,
     returns: "roles with proof",
     status: "built",
     mcp: "exposed",
@@ -281,7 +281,7 @@ const agentConfig: AgentConfig = parseOrThrow(
       { name: "replay", description: "replay the intro", action: { kind: "boot" } },
       { name: "help", description: "list these commands", action: { kind: "help" } },
     ],
-    features: { livePrompts: true, mcp: true, idleHeartbeat: true },
+    features: { livePrompts: true, mcp: true, idleHeartbeat: true, intro: true },
     ui: {
       top: {
         replayTitle: "Replay the intro",

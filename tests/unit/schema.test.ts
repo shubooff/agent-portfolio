@@ -546,9 +546,26 @@ describe("content kinds", () => {
     ok(AboutSchema, { ...about, contact: { ...about.contact, email: null } });
     bad(AboutSchema, { ...about, contact: { ...about.contact, email: "not-an-address" } });
     ok(ProjectSchema, { ...project, client: "Example AG" });
-    ok(RoleSchema, { ...role, period: { from: "2019", to: "2022" } });
+    ok(ProjectSchema, { ...project, links: [] });
+    ok(ProjectSchema, { ...project, period: { from: "2024", to: null } });
+    ok(RoleSchema, { ...role, company: "Example AG", period: { from: "2019", to: "2022" } });
     ok(LabSchema, { ...lab, href: "https://example.com/lab" });
     bad(LabSchema, { ...lab, href: "not a url" });
+  });
+
+  it("a period does not end before it starts", () => {
+    ok(ProjectSchema, { ...project, period: { from: "2024", to: "2024" } });
+    bad(ProjectSchema, { ...project, period: { from: "2024", to: "2023" } });
+    bad(RoleSchema, { ...role, period: { from: "2024", to: "2023" } });
+  });
+
+  it("a project links only to web pages", () => {
+    const link = (href: string) => ({ ...project, links: [{ label: "Website", href }] });
+    ok(ProjectSchema, link("https://example.com/case-study"));
+    bad(ProjectSchema, link("example.com"));
+    bad(ProjectSchema, link("javascript:alert(1)"));
+    bad(ProjectSchema, link("mailto:robin@example.com"));
+    bad(ProjectSchema, { ...project, links: [project.links[0], project.links[0]] });
   });
 
   it("holds its caps", () => {
@@ -559,7 +576,8 @@ describe("content kinds", () => {
       ...project,
       figures: Array.from({ length: 4 }, () => project.figures[0]),
     });
-    bad(ProjectSchema, { ...project, year: "25" });
+    bad(ProjectSchema, { ...project, period: { from: "25", to: null } });
+    bad(ProjectSchema, { ...project, links: Array.from({ length: 4 }, () => project.links[0]) });
     bad(ProjectSchema, { ...project, detail: "x".repeat(401) });
     bad(RoleSchema, { ...role, period: { from: "2022", to: "now" } });
     bad(RoleSchema, { ...role, extra: true });
@@ -1104,10 +1122,11 @@ const cards: AnswerCard[] = [
     title: project.title,
     where: project.where,
     role: project.role,
-    year: project.year,
+    period: project.period,
     text: project.detail,
     figures: project.figures,
     tags: project.tags,
+    links: project.links,
   },
   {
     card: "role",
@@ -1115,6 +1134,7 @@ const cards: AnswerCard[] = [
     sourceIds: ["role-tech-lead", "project-checkout"],
     sample: true,
     title: role.title,
+    company: role.company,
     period: role.period,
     scope: role.scope,
     proof: [{ id: "project-checkout", title: "Checkout rebuild", sample: true }],
@@ -1295,10 +1315,11 @@ describe("tool inputs and outputs", () => {
             title: project.title,
             where: project.where,
             role: project.role,
-            year: project.year,
+            period: project.period,
             text: project.detail,
             figures: project.figures,
             tags: project.tags,
+            links: project.links,
             sample: true,
           },
         ],
@@ -1312,6 +1333,7 @@ describe("tool inputs and outputs", () => {
           {
             id: role.id,
             title: role.title,
+            company: role.company,
             period: role.period,
             scope: role.scope,
             proof: [],

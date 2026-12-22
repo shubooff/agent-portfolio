@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/shell/JsonLd";
 import { siteOrigin } from "@/env";
 import { profilePage } from "@/lib/content/json-ld";
 import { registry } from "@/lib/content/registry";
-import type { Project, Skill } from "@/lib/schema";
+import type { Period, Project, Skill } from "@/lib/schema";
 import "./resume.css";
 
 // The plain résumé, a static page without JavaScript. Each item's element has the item's id, so a
@@ -31,6 +31,20 @@ function Heading({ id, text }: { id: string; text: string }): ReactNode {
   );
 }
 
+function Years({ period }: { period: Period }): ReactNode {
+  return (
+    <>
+      <time dateTime={period.from}>{period.from}</time>
+      {period.to === period.from ? null : (
+        <>
+          {" – "}
+          {period.to === null ? words.present : <time dateTime={period.to}>{period.to}</time>}
+        </>
+      )}
+    </>
+  );
+}
+
 function ProjectEntry({ project }: { project: Project }): ReactNode {
   return (
     <article id={project.id} className="cv__item">
@@ -38,7 +52,7 @@ function ProjectEntry({ project }: { project: Project }): ReactNode {
         {project.title} <Sample on={project.sample} />
       </h3>
       <p className="cv__meta type-caption">
-        {project.where} · {project.role} · <time dateTime={project.year}>{project.year}</time>
+        {project.where} · {project.role} · <Years period={project.period} />
       </p>
       <p className="type-card-text">{project.summary}</p>
       {project.figures.length > 0 ? (
@@ -50,6 +64,18 @@ function ProjectEntry({ project }: { project: Project }): ReactNode {
             </div>
           ))}
         </dl>
+      ) : null}
+      {project.links.length > 0 ? (
+        <ul className="cv__links type-label">
+          {project.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href}>
+                {link.label}
+                <span className="sr-only">, {project.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       ) : null}
     </article>
   );
@@ -142,13 +168,8 @@ export default function ResumePage(): ReactNode {
                   {role.title} <Sample on={role.sample} />
                 </h3>
                 <p className="cv__meta type-caption">
-                  <time dateTime={role.period.from}>{role.period.from}</time>
-                  {" – "}
-                  {role.period.to === null ? (
-                    words.present
-                  ) : (
-                    <time dateTime={role.period.to}>{role.period.to}</time>
-                  )}
+                  {role.company === null ? null : `${role.company} · `}
+                  <Years period={role.period} />
                 </p>
                 <p className="type-card-text">{role.scope}</p>
                 {role.proof.length > 0 ? (

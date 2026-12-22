@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }): React
       suppressHydrationWarning
     >
       <head>
-        <BootScript />
+        <BootScript intro={registry.config.features.intro} />
         <NoScriptStyle />
       </head>
       <body className="min-h-dvh font-sans antialiased">

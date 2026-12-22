@@ -41,55 +41,57 @@ Availability: Write through the form or by email
 
 - Where: Personal project · AI portfolio
 - Role: Architect and builder
-- Year: 2026
+- Years: 2026–now
 - Summary: This site: an agent that answers questions about Robin from a folder of content files, shows every step of its run as it happens, and serves the same tools to other agents as a remote MCP server.
 
 ### [project-knowledge-base] Harbour handbook assistant
 
 - Where: Ferry network · internal assistant
 - Role: Architect and builder
-- Year: 2025
+- Years: 2025
 - Summary: An assistant that answers crew questions from the operations handbook. Every answer links to the page it came from, and people only get answers from documents they are allowed to open.
 
 ### [project-booking-migration] Booking site migration
 
 - Where: Ferry network · online booking
 - Role: Staff engineer
-- Year: 2024
+- Years: 2024–2025
 - Summary: Robin led the move of a booking site from a single old application to Next.js, one route at a time, while the old site kept selling tickets.
 
 ### [project-reporting-portal] Energy reporting portal
 
 - Where: Freelance · customer portal
 - Role: Full-stack engineer
-- Year: 2022
+- Years: 2022
 - Summary: A portal where building managers see their energy use, and each customer sees only their own buildings. Robin designed and built it alone, from the database to the deployment.
 
 ### [project-component-libraries] Tidewater design system
 
 - Where: Product company · design systems
 - Role: Senior software engineer
-- Year: 2021
+- Years: 2021
 - Summary: A component library shared by four product teams, with design tokens for two brands, so new screens started from accessible parts instead of copies.
+- Links: [Documentation](https://example.com/tidewater)
 
 ### [project-storefronts] Independent bookshop storefronts
 
 - Where: Retail · agency work
 - Role: Senior software engineer
-- Year: 2020
+- Years: 2020
 - Summary: Storefronts for a group of independent bookshops: shared code, one theme per shop, with search, checkout and click-and-collect.
+- Links: [Website](https://example.com/paper-lantern)
 
 ### [project-marketing-sites] Festival launch sites
 
 - Where: Studio work · campaigns
 - Role: Frontend engineer
-- Year: 2019
+- Years: 2019
 - Summary: Launch sites for music and film festivals, built around motion: scroll-driven scenes, page transitions and a programme that editors changed in a headless CMS.
 
 ## Roles
 
 - [role-ai-engineer] AI engineer · 2025–now · agents, retrieval, evals and MCP servers · proof: project-agent, project-knowledge-base
-- [role-solutions-architect] Solutions architect · 2024–now · web platforms, data access and AI systems · proof: project-agent, project-knowledge-base, project-booking-migration
+- [role-solutions-architect] Solutions architect · Northwind Ferries (fictional) · 2024–now · web platforms, data access and AI systems · proof: project-agent, project-knowledge-base, project-booking-migration
 - [role-full-stack] Full-stack engineer · 2016–now · React, Next.js, Node.js and PostgreSQL, storefronts to portals · proof: project-storefronts, project-booking-migration, project-reporting-portal, project-component-libraries
 
 ## Lab

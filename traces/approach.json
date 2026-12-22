@@ -178,10 +178,11 @@
         "title": "agent://robin-vale",
         "where": "Personal project · AI portfolio",
         "role": "Architect and builder",
-        "year": "2026",
+        "period": { "from": "2026", "to": null },
         "text": "Next.js on Vercel with the AI SDK and Claude. A gate screens each question, every answer is checked against what the tools returned, runs are recorded and replayed with the same events as live ones, and a contact message is sent only after the visitor approves the draft.",
         "figures": [],
-        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"]
+        "tags": ["Next.js", "AI SDK", "Claude", "MCP", "TypeScript", "Zod"],
+        "links": []
       }
     },
     {
@@ -196,10 +197,11 @@
         "title": "Harbour handbook assistant",
         "where": "Ferry network · internal assistant",
         "role": "Architect and builder",
-        "year": "2025",
+        "period": { "from": "2025", "to": "2025" },
         "text": "Robin built the pipeline from document import to search and the agent on top of it. The hard part was tables: splitting them by page lost their headings, so each row now carries its own. A set of 120 real crew questions runs on every change, and a drop in correct sources blocks the release.",
         "figures": [],
-        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"]
+        "tags": ["Claude", "RAG", "PostgreSQL", "pgvector", "Evals", "Access control"],
+        "links": []
       }
     },
     {
@@ -214,10 +216,11 @@
         "title": "Booking site migration",
         "where": "Ferry network · online booking",
         "role": "Staff engineer",
-        "year": "2024",
+        "period": { "from": "2024", "to": "2025" },
         "text": "A proxy sent each route to the old or the new site, so every step could be undone in a minute. The team agreed on the API contract first and built both sides against it. Search pages moved first because they had the most traffic and no payment risk; checkout moved last.",
         "figures": [],
-        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"]
+        "tags": ["Next.js", "React", "TypeScript", "OpenAPI", "Design system", "SEO"],
+        "links": []
       }
     },
     {
@@ -232,10 +235,11 @@
         "title": "Energy reporting portal",
         "where": "Freelance · customer portal",
         "role": "Full-stack engineer",
-        "year": "2022",
+        "period": { "from": "2022", "to": "2022" },
         "text": "Access rules live in the database as row-level security, so a mistake in a page cannot show another customer's data. Reports are computed overnight and stored, because live queries over two years of meter readings were too slow.",
         "figures": [],
-        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"]
+        "tags": ["Next.js", "PostgreSQL", "Drizzle", "Auth.js", "TypeScript"],
+        "links": []
       }
     },
     {
@@ -250,10 +254,11 @@
         "title": "Tidewater design system",
         "where": "Product company · design systems",
         "role": "Senior software engineer",
-        "year": "2021",
+        "period": { "from": "2021", "to": "2021" },
         "text": "Each component has a documented keyboard behaviour and an automated accessibility check. Robin released the library as versioned packages with codemods for breaking changes, because teams upgraded at different speeds.",
         "figures": [],
-        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"]
+        "tags": ["React", "TypeScript", "Storybook", "Design tokens", "Accessibility", "npm"],
+        "links": [{ "label": "Documentation", "href": "https://example.com/tidewater" }]
       }
     },
     {
@@ -268,10 +273,11 @@
         "title": "Independent bookshop storefronts",
         "where": "Retail · agency work",
         "role": "Senior software engineer",
-        "year": "2020",
+        "period": { "from": "2020", "to": "2020" },
         "text": "Robin built checkout and stock reservations. Two customers could buy the last copy at once, so a reservation now holds a book for ten minutes and then releases it. Product pages are static and only the stock count loads on demand.",
         "figures": [],
-        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"]
+        "tags": ["Next.js", "React", "GraphQL", "Payments", "Core Web Vitals"],
+        "links": [{ "label": "Website", "href": "https://example.com/paper-lantern" }]
       }
     },
     {
@@ -286,10 +292,11 @@
         "title": "Festival launch sites",
         "where": "Studio work · campaigns",
         "role": "Frontend engineer",
-        "year": "2019",
+        "period": { "from": "2019", "to": "2019" },
         "text": "Animations ran on transform and opacity only, so they stayed smooth on older phones, and each one had a still version for people who ask for less motion. Heavy scenes loaded only when they came near the screen.",
         "figures": [],
-        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"]
+        "tags": ["GSAP", "React", "Next.js", "TypeScript", "Headless CMS"],
+        "links": []
       }
     },
     {

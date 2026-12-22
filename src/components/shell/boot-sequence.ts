@@ -2,8 +2,11 @@ import {
   ASSEMBLY_ELEMENTS,
   BOOT_FRAME,
   BOOT_KEY,
+  BOOT_MARK,
+  WELCOME_ATTRIBUTE,
   assemblyMs,
   holdEndsAt,
+  leftOf,
   lineAt,
 } from "@/lib/boot";
 import { tokens } from "@/lib/motion/tokens";
@@ -26,6 +29,12 @@ function markSeen(): void {
   } catch {
     // Storage refused: the boot plays again next time, which is harmless.
   }
+}
+
+// How long the overlay had been on screen when the island took over, in milliseconds.
+function waited(): number {
+  const mark = performance.getEntriesByName(BOOT_MARK)[0];
+  return mark === undefined ? 0 : performance.now() - mark.startTime;
 }
 
 function reducedMotion(): boolean {
@@ -59,9 +68,9 @@ export function createSequence(deps: Deps): {
 } {
   let view: View = OFF;
   let timers: number[] = [];
-  // The oldest key or click that may skip the sequence, by `event.timeStamp`. A replay sets it to
-  // its own start, so the click that asked for it never also skips it. The first boot accepts every
-  // key, because a key pressed before hydration makes React hydrate, and mount the island, inside
+  // The oldest key, click or scroll that may skip the sequence, by `event.timeStamp`. A replay sets
+  // it to its own start, so the click that asked for it never also skips it. The first boot accepts
+  // every key, because a key pressed before hydration makes React hydrate, and mount the island, inside
   // that key's own dispatch.
   let skipsFrom = Number.NEGATIVE_INFINITY;
   // Whether the last cleanup cut a playing sequence short. React's Strict Mode runs the mount
@@ -71,6 +80,9 @@ export function createSequence(deps: Deps): {
   // Whether a sequence has started and the board has not finished assembling. The phase cannot say
   // this: the overlay is `off` while the last part of the assembly still runs.
   let running = false;
+  // Whether scrolling skips too. Only the first boot takes it: a replay follows a click, and a wheel
+  // or trackpad may still send its last events then.
+  let scrollSkips = true;
   // A sequence cut while it plays marks the boot as seen a microtask later, and a remount of the
   // same instance cancels that. Strict Mode remounts synchronously, so its cleanup never marks the
   // boot as seen. A real unmount does.
@@ -117,16 +129,20 @@ export function createSequence(deps: Deps): {
   const play = (from: number): void => {
     clear();
     skipsFrom = from;
+    const first = from === Number.NEGATIVE_INFINITY;
+    scrollSkips = first;
+    const late = first ? waited() : 0;
     running = true;
     deps.setUi({ bootSeen: false });
     setBoot("play");
     show({ phase: "play", shown: 0 });
     for (let index = 0; index < deps.lines; index += 1) {
-      after(lineAt(index), () => {
+      after(leftOf(lineAt(index), late), () => {
         show({ phase: "play", shown: index + 1 });
       });
     }
-    after(holdEndsAt(deps.lines), finish);
+    // A late island still holds the last line long enough to see.
+    after(Math.max(leftOf(holdEndsAt(deps.lines), late), tokens.duration["boot-hold"]), finish);
   };
 
   // If the island unmounts before the assembly ends, <html> is left as a finished sequence leaves
@@ -155,6 +171,7 @@ export function createSequence(deps: Deps): {
   const still = (): void => {
     clear();
     skipsFrom = performance.now();
+    scrollSkips = false;
     deps.setUi({ bootSeen: false });
     show({ phase: "still", shown: deps.lines });
   };
@@ -176,7 +193,15 @@ export function createSequence(deps: Deps): {
       seenPending = false;
       if (state === "hold") show({ phase: "hold", shown: BOOT_FRAME.lines });
       else if (state === "" || state === "play" || resume) play(Number.NEGATIVE_INFINITY);
-      else deps.setUi({ bootSeen: true });
+      else {
+        deps.setUi({ bootSeen: true });
+        // The page opened without the boot, but on a first visit: the welcome still belongs to it.
+        if (document.documentElement.hasAttribute(WELCOME_ATTRIBUTE)) {
+          document.documentElement.removeAttribute(WELCOME_ATTRIBUTE);
+          markSeen();
+          welcome();
+        }
+      }
       return unmount;
     },
     // Ignored while a sequence shows or a run is in progress. A replay closes the drawer, because
@@ -196,6 +221,7 @@ export function createSequence(deps: Deps): {
     },
     skip: (event) => {
       if (event.timeStamp < skipsFrom) return;
+      if (!scrollSkips && (event.type === "wheel" || event.type === "touchmove")) return;
       if (view.phase === "play") finish();
       else if (view.phase === "still") {
         deps.setUi({ bootSeen: true });

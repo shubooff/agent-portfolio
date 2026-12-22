@@ -140,7 +140,7 @@ export const config: AgentConfig = {
     { name: "replay", description: "Boot again", action: { kind: "boot" } },
     { name: "help", description: "Commands", action: { kind: "help" } },
   ],
-  features: { livePrompts: false, mcp: true, idleHeartbeat: true },
+  features: { livePrompts: false, mcp: true, idleHeartbeat: true, intro: true },
   ui: {
     top: {
       replayTitle: "Replay",
@@ -344,11 +344,12 @@ export const project: Project = {
   where: "European retailer · e-commerce",
   client: null,
   role: "Tech lead",
-  year: "2025",
+  period: { from: "2025", to: "2025" },
   summary: "Rebuilt the checkout.",
   detail: "Rebuilt the checkout as a set of services.",
   figures: [{ value: "10×", label: "faster" }],
   tags: ["commerce"],
+  links: [{ label: "Website", href: "https://shop.example.com" }],
   sample: true,
 };
 
@@ -356,6 +357,7 @@ export const role: Role = {
   kind: "role",
   id: "role-tech-lead",
   title: "Tech lead",
+  company: null,
   period: { from: "2022", to: null },
   scope: "e-commerce, teams of 4–8",
   proof: ["project-checkout"],
@@ -442,6 +444,7 @@ export function webEvents(): AgentEvent[] {
         ],
         sample: false,
         title: "Solutions architect",
+        company: null,
         period: { from: "2025", to: null },
         scope: "web platforms, cloud and AI systems",
         proof: [

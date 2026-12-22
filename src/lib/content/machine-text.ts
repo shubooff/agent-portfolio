@@ -1,5 +1,6 @@
 import type { Registry } from "@/lib/content/build";
 import { MCP_PATH } from "@/lib/content/mcp-snippet";
+import { periodText } from "@/lib/period";
 import type { Lab, Project, Role, Skill } from "@/lib/schema";
 
 // The content as text for machines: `/llms.txt` and the Markdown view of `/`. Both follow the
@@ -24,23 +25,30 @@ function list(values: readonly string[]): string {
   return values.join(", ");
 }
 
-function period(role: Role, present: string): string {
-  return `${role.period.from}–${role.period.to ?? present}`;
-}
-
 function skillLine(skill: Skill): string {
   const items = list(skill.items.map((item) => `${item.name} (${item.level})`));
   const proof = skill.proof.length > 0 ? ` · proof: ${list(skill.proof)}` : "";
   return `- [${skill.id}] ${skill.area}: ${items}${proof}${mark(skill.sample)}`;
 }
 
+// Spaces and parentheses would end a Markdown link early, so the address carries their escapes.
+function markdownLink(link: { readonly label: string; readonly href: string }): string {
+  const href = new URL(link.href).href.replaceAll("(", "%28").replaceAll(")", "%29");
+  return `[${link.label}](${href})`;
+}
+
 function figures(project: Project): string {
   return list(project.figures.map((figure) => `${figure.value} ${figure.label}`));
 }
 
+function projectLinks(project: Project): string {
+  return list(project.links.map(markdownLink));
+}
+
 function roleLine(role: Role, present: string): string {
   const proof = role.proof.length > 0 ? ` · proof: ${list(role.proof)}` : "";
-  return `- [${role.id}] ${role.title} · ${period(role, present)} · ${role.scope}${proof}${mark(role.sample)}`;
+  const company = role.company === null ? "" : ` · ${role.company}`;
+  return `- [${role.id}] ${role.title}${company} · ${periodText(role.period, present)} · ${role.scope}${proof}${mark(role.sample)}`;
 }
 
 function labLine(item: Lab): string {
@@ -114,7 +122,7 @@ export function llmsTxt(registry: Registry, access: MachineAccess): string {
     ...sampleNote(registry),
     "## Links",
     "",
-    ...links.map((link) => `- [${link.label}](${link.href})`),
+    ...links.map((link) => `- ${markdownLink(link)}`),
     ...source,
     "",
     ...aboutLines(registry),
@@ -129,9 +137,10 @@ export function llmsTxt(registry: Registry, access: MachineAccess): string {
       "",
       `- Where: ${project.where}`,
       `- Role: ${project.role}`,
-      `- Year: ${project.year}`,
+      `- Years: ${periodText(project.period, present)}`,
       `- Summary: ${project.summary}`,
       ...(project.figures.length > 0 ? [`- Figures: ${figures(project)}`] : []),
+      ...(project.links.length > 0 ? [`- Links: ${projectLinks(project)}`] : []),
       "",
     ]),
     "## Roles",
@@ -186,7 +195,7 @@ export function markdownView(registry: Registry): string {
     ...registry.projects.flatMap((project) => [
       `### ${project.title} [${project.id}]${mark(project.sample)}`,
       "",
-      `${project.where} · ${project.role} · ${project.year}`,
+      `${project.where} · ${project.role} · ${periodText(project.period, present)}`,
       "",
       project.summary,
       "",
@@ -195,14 +204,15 @@ export function markdownView(registry: Registry): string {
       ...(project.figures.length > 0
         ? [...project.figures.map((figure) => `- **${figure.value}** ${figure.label}`), ""]
         : []),
+      ...(project.links.length > 0 ? [`Links: ${projectLinks(project)}`, ""] : []),
     ]),
     "## Roles",
     "",
-    "| Role | Years | Scope | Proof |",
-    "| --- | --- | --- | --- |",
+    "| Role | Company | Years | Scope | Proof |",
+    "| --- | --- | --- | --- | --- |",
     ...registry.roles.map(
       (role) =>
-        `| ${cell(role.title)} [${role.id}]${mark(role.sample)} | ${period(role, present)} | ${cell(role.scope)} | ${list(role.proof)} |`,
+        `| ${cell(role.title)} [${role.id}]${mark(role.sample)} | ${cell(role.company ?? "")} | ${periodText(role.period, present)} | ${cell(role.scope)} | ${list(role.proof)} |`,
     ),
     "",
     "## Lab",

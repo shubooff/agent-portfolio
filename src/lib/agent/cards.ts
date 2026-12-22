@@ -77,6 +77,7 @@ const builders: { readonly [K in ToolName]: CardBuilder<K> } = {
         sourceIds: [role.id, ...role.proof.map((proof) => proof.id)],
         sample: role.sample || role.proof.some((proof) => proof.sample),
         title: role.title,
+        company: role.company,
         period: role.period,
         scope: role.scope,
         proof: role.proof,

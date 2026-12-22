@@ -8,6 +8,14 @@ import type { Release } from "@/lib/release";
 // The sessionStorage key that says the boot has played in this tab.
 export const BOOT_KEY = "ag-boot";
 
+// Set on <html> when a first visit opens without the boot, because the setting is off or the failsafe
+// ended it before the island arrived. The island then opens the welcome pane as it mounts.
+export const WELCOME_ATTRIBUTE = "data-welcome";
+
+// The performance mark the head script sets as it shows the overlay, so the island can count the
+// time the visitor has already waited.
+export const BOOT_MARK = "ag-boot-start";
+
 // The part of the page a line is about; its value takes that part's colour. `null` keeps the plain
 // text colour.
 export type BootSignal = "agent" | "context" | "tool" | "eval";
@@ -91,6 +99,13 @@ export function holdEndsAt(rows: number): number {
   return lineAt(Math.max(rows - 1, 0)) + tokens.duration["boot-hold"];
 }
 
+// How much of a delay is left when the island takes over `late` milliseconds after the overlay
+// showed. The whole boot then still takes about a second, and a late island shows the lines that are
+// due at once.
+export function leftOf(delay: number, late: number): number {
+  return Math.max(delay - late, 0);
+}
+
 // The scale of the progress bar's fill after `shown` of `rows` rows.
 export function barScale(shown: number, rows: number): number {
   return rows === 0 ? 1 : Math.min(shown, rows) / rows;
@@ -106,8 +121,11 @@ export function assemblyMs(elements: number): number {
 // their indexes, so keep this count in step with it.
 export const ASSEMBLY_ELEMENTS = 19;
 
-// The inline script in the document head. It runs before the first paint and only sets `data-boot`
-// on <html>; CSS then shows the overlay. Without JavaScript it never runs, and the page is
+// When the head script lets the page go by itself, in milliseconds.
+export const BOOT_FAILSAFE = holdEndsAt(10) + tokens.duration["boot-line"];
+
+// The inline script in the document head. It runs before the first paint and only sets attributes on
+// <html>: with `data-boot`, CSS shows the overlay. Without JavaScript it never runs, and the page is
 // complete.
 //
 // - It runs on `/` only, not under reduced motion, and once per tab. A browser that refuses storage
@@ -116,18 +134,24 @@ export const ASSEMBLY_ELEMENTS = 19;
 //   when its preset says so.
 // - The timeout releases the page when the client bundle has not taken over by the end of the
 //   sequence, so a bundle that never arrives does not leave the page behind the overlay.
-export function bootScript(bootStates: readonly string[] | null): string {
-  const failsafe = holdEndsAt(10) + tokens.duration["boot-line"];
+// - With `intro` off no visit starts with the boot. A first one still gets the welcome.
+export function bootScript(bootStates: readonly string[] | null, intro: boolean): string {
   const route =
     bootStates === null
       ? ""
       : `var q=new URLSearchParams(location.search).get("state");` +
         `if(q!==null){if(${JSON.stringify(bootStates)}.indexOf(q)>=0)d.setAttribute("data-boot","hold");return}`;
-  return (
-    `(function(){var d=document.documentElement;if(location.pathname!=="/")return;${route}` +
+  const start = `(function(){var d=document.documentElement;if(location.pathname!=="/")return;${route}`;
+  const welcome = `d.setAttribute(${JSON.stringify(WELCOME_ATTRIBUTE)},"")`;
+  const firstVisit =
+    start +
     `if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;` +
     `var seen=false;try{seen=sessionStorage.getItem(${JSON.stringify(BOOT_KEY)})==="1"}catch(e){}` +
-    `if(seen)return;d.setAttribute("data-boot","");` +
-    `setTimeout(function(){if(d.getAttribute("data-boot")==="")d.removeAttribute("data-boot")},${failsafe})})()`
+    `if(seen)return;`;
+  if (!intro) return `${firstVisit}${welcome}})()`;
+  return (
+    firstVisit +
+    `d.setAttribute("data-boot","");performance.mark(${JSON.stringify(BOOT_MARK)});` +
+    `setTimeout(function(){if(d.getAttribute("data-boot")===""){d.removeAttribute("data-boot");${welcome}}},${BOOT_FAILSAFE})})()`
   );
 }

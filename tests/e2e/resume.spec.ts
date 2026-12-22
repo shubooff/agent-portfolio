@@ -95,6 +95,30 @@ for (const viewport of [
       }
     });
 
+    test("links each project's addresses, and gives a role's company and years", async ({
+      page,
+    }) => {
+      const registry = await contentRegistry();
+      await page.goto("/resume");
+      for (const project of registry.projects) {
+        const links = page.locator(`article#${project.id} a`);
+        await expect(links, project.id).toHaveText(
+          project.links.map((link) => `${link.label}, ${project.title}`),
+        );
+        for (const [n, link] of project.links.entries()) {
+          await expect(links.nth(n)).toHaveAttribute("href", link.href);
+        }
+        const { from, to } = project.period;
+        await expect(page.locator(`article#${project.id} time`)).toHaveText(
+          to === null || to === from ? [from] : [from, to],
+        );
+      }
+      for (const role of registry.roles) {
+        if (role.company === null) continue;
+        await expect(page.locator(`li#${role.id} .cv__meta`)).toContainText(role.company);
+      }
+    });
+
     test("tags every sample: the summary, about and each sample item", async ({ page }) => {
       const registry = await contentRegistry();
       await page.goto("/resume");

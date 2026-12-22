@@ -151,7 +151,7 @@ describe("a bad content file fails the load with its path and its field", () => 
     expect(() => build(fixtures)).toThrow(
       /\/tests\/fixtures\/content\/broken\/projects\/checkout\.ts: does not match its schema/,
     );
-    expect(() => build(fixtures)).toThrow(/year/);
+    expect(() => build(fixtures)).toThrow(/period\.from/);
   });
 
   it("rejects an unknown kind", () => {
@@ -239,13 +239,25 @@ describe("cross-references", () => {
 });
 
 describe("items, lookups and ordering", () => {
-  it("sorts by kind, then year descending, then id", () => {
+  it("sorts by kind, then first year descending, then id", () => {
     const ids = build(
       modules({
         ...fiveKinds,
-        "/content/projects/old.ts": { ...valid.project, id: "project-old", year: "2019" },
-        "/content/projects/new.ts": { ...valid.project, id: "project-new", year: "2026" },
-        "/content/projects/same.ts": { ...valid.project, id: "project-a", year: "2025" },
+        "/content/projects/old.ts": {
+          ...valid.project,
+          id: "project-old",
+          period: { from: "2019", to: null },
+        },
+        "/content/projects/new.ts": {
+          ...valid.project,
+          id: "project-new",
+          period: { from: "2026", to: null },
+        },
+        "/content/projects/same.ts": {
+          ...valid.project,
+          id: "project-a",
+          period: { from: "2025", to: null },
+        },
         "/content/roles/early.ts": {
           ...valid.role,
           id: "role-early",
@@ -337,6 +349,16 @@ describe("topic keywords", () => {
     for (const word of ["ｋａｆｋａ", "re\u00ADplay", "ﬁnance"]) {
       expect(keywords, word).not.toContain(word);
     }
+  });
+
+  it("take a role's company, so a visitor can ask about it", () => {
+    const { topicKeywords } = build(
+      modules({
+        ...fiveKinds,
+        "/content/roles/tech-lead.ts": { ...valid.role, company: "Northwind Ferries" },
+      }),
+    );
+    expect(topicKeywords).toContain("northwind");
   });
 
   it("leave out function words, so 'and' or 'use' never makes a question on-topic", () => {
